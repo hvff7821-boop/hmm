@@ -1,9 +1,13 @@
 /* 银龄智伴 PWA Service Worker
    职责：离线缓存 + 系统级定时提醒（页面关闭也能到点弹通知）
+   v3：HTML 改为「网络优先」，保证发版后老用户能拿到新版；
+       静态资源仍「缓存优先」，保证离线可用。
 */
-const CACHE = 'ylzb-v2';
+const CACHE = 'ylzb-v3';
 const SHELL = [
-  './', './index.html', './family.html', './js/relay.js', './manifest.json',
+  './', './index.html', './family.html',
+  './js/geo.js', './js/relay.js',
+  './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
@@ -11,7 +15,9 @@ const TAG_PREFIX = 'ylzb-remind-';
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -22,21 +28,59 @@ self.addEventListener('activate', e => {
   );
 });
 
-// 页面资源：缓存优先，失败再走网络
+function isHTML(req, url) {
+  return req.mode === 'navigate' ||
+    /\.html$/.test(url.pathname) ||
+    url.pathname.endsWith('/');
+}
+
+// 页面：网络优先（最多等 3 秒），拿不到再用缓存
+function networkFirst(req) {
+  return new Promise(resolve => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      caches.match(req).then(hit => resolve(hit || caches.match('./index.html')))
+        .catch(() => resolve(undefined));
+    }, 3000);
+
+    fetch(req).then(res => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      }
+      resolve(res);
+    }).catch(() => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      caches.match(req).then(hit => resolve(hit || caches.match('./index.html')))
+        .catch(() => resolve(undefined));
+    });
+  });
+}
+
+// 静态资源：缓存优先，失败再走网络
+function cacheFirst(req) {
+  return caches.match(req).then(hit => hit || fetch(req).then(res => {
+    if (res && res.ok) {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+    }
+    return res;
+  }).catch(() => hit));
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res && res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-      }
-      return res;
-    }).catch(() => hit))
-  );
+  e.respondWith(isHTML(req, url) ? networkFirst(req) : cacheFirst(req));
 });
 
 // 点击通知：聚焦或打开应用

@@ -97,6 +97,12 @@ header{background:linear-gradient(140deg,#16233A,#24425f);color:#fff;padding:22p
 footer{color:#98a2b3;font-size:.76rem;line-height:1.7;padding:6px 4px 20px}
 .flash{animation:fade .6s ease}
 @keyframes fade{from{background:#fffbe8}to{background:transparent}}
+.loc-row{display:flex;align-items:center;gap:12px;margin-top:4px}
+.loc-info{flex:1;min-width:0}
+.loc-acc{font-size:1.02rem;font-weight:700;color:#16233A}
+.loc-hint{font-size:.82rem;color:#8A94A6;margin-top:4px;line-height:1.5}
+.loc-btn{flex:none;background:#1F5F8B;color:#fff;border-radius:10px;padding:10px 16px;font-size:.92rem;font-weight:700;text-decoration:none}
+.loc-btn.off{background:#DDE3EA;color:#98A2B3;pointer-events:none}
 </style>
 </head>
 <body>
@@ -134,6 +140,17 @@ footer{color:#98a2b3;font-size:.76rem;line-height:1.7;padding:6px 4px 20px}
       <div class="stat" id="cardSee"><div class="k">最后在线</div><div class="v" id="seeNum">—</div><div class="n" id="seeNote">设备状态</div></div>
     </div>
 
+    <div class="card" id="locCard" style="display:none">
+      <h2>老人最后位置 <span id="locTime"></span></h2>
+      <div class="loc-row">
+        <div class="loc-info">
+          <div class="loc-acc" id="locAcc">—</div>
+          <div class="loc-hint" id="locHint">老人在软件里点“把我的位置发给家人”时会同步到这里</div>
+        </div>
+        <a class="loc-btn" id="locMap" href="#" target="_blank" rel="noopener">打开地图</a>
+      </div>
+    </div>
+
     <div class="card">
       <h2>今天的药 <span id="medTimeHint"></span></h2>
       <div id="medList"><div class="empty">还没有同步到用药清单</div></div>
@@ -156,7 +173,7 @@ footer{color:#98a2b3;font-size:.76rem;line-height:1.7;padding:6px 4px 20px}
     </div>
 
     <footer>
-      说明：本页只显示「银龄智伴」这个软件里产生的记录（吃药确认、血压、求助、打开次数），<b>不读取微信、不监听通话、不获取实时定位</b>。<br>
+      说明：本页只显示「银龄智伴」这个软件里产生的记录（吃药确认、血压、求助、打开次数），<b>不读取微信、不监听通话、不做后台持续定位</b>（只有老人主动点“发位置”时，位置才会同步到这里一次）。<br>
       数据经公共网络中转，仅家庭码可见，建议只在家人之间使用。老人手机关掉软件后不会继续上报。
     </footer>
   </div>
@@ -166,7 +183,7 @@ footer{color:#98a2b3;font-size:.76rem;line-height:1.7;padding:6px 4px 20px}
 <script>
 var S = {
   code:'', relay:null, timer:null,
-  data:{ name:'家里的老人', phone:'', meds:[], taken:{}, bp:[], events:[], lastSeen:0, opens:0, chats:0, start:0 }
+  data:{ name:'家里的老人', phone:'', meds:[], taken:{}, bp:[], events:[], lastSeen:0, opens:0, chats:0, start:0, loc:null }
 };
 var $ = function(id){ return document.getElementById(id); };
 function pad(n){ return String(n).padStart(2,'0'); }
@@ -257,6 +274,7 @@ function onEvent(ev){
     d.taken={};
     (ev.taken||[]).forEach(function(x){ d.taken[x.k]=x.ts; });
     d.bp=ev.bp||[];
+    if(ev.loc && ev.loc.lat && ev.loc.lng) d.loc=ev.loc;
     if(ev.start) d.start=ev.start;
     d.opens=ev.opens||0;
     d.chats=ev.chats||0;
@@ -280,6 +298,11 @@ function onEvent(ev){
     d.bp.unshift({date:new Date(ev.ts||Date.now()).toLocaleString('zh-CN'),h:ev.h,l:ev.l,status:ev.s||''});
     d.bp=d.bp.slice(0,10);
     push({t:'bp',h:ev.h,l:ev.l,s:ev.s,ts:ev.ts||Date.now()});
+  }else if(ev.t==='loc'){
+    if(ev.lat && ev.lng){
+      d.loc={lng:ev.lng,lat:ev.lat,acc:ev.acc||0,ts:ev.ts||Date.now()};
+      push({t:'loc',ts:ev.ts||Date.now()});
+    }
   }else if(ev.t==='sos'){
     push({t:'sos',ts:ev.ts||Date.now()});
   }else if(ev.t==='chat'){
@@ -296,6 +319,33 @@ function push(e){
   S.data.events=S.data.events.slice(0,60);
 }
 
+function amapUrl(lng,lat){ return 'https://uri.amap.com/marker?position='+lng+','+lat+'&name='+encodeURIComponent('老人所在位置')+'&src=yinlingzhiban&coordinate=gaode&callnative=0'; }
+function ago(ts){
+  var m=Math.round((Date.now()-ts)/60000);
+  if(m<1) return '刚刚';
+  if(m<60) return m+' 分钟前';
+  var h=Math.floor(m/60);
+  if(h<24) return h+' 小时前';
+  return Math.floor(h/24)+' 天前';
+}
+function renderLoc(d){
+  var card=$('locCard'); if(!card) return;
+  var loc=d.loc;
+  if(!loc || !loc.lat || !loc.lng){ card.style.display='none'; return; }
+  card.style.display='block';
+  $('locTime').textContent=ago(loc.ts||Date.now());
+  var a=loc.acc||0;
+  var txt = a<=30 ? '误差约 '+Math.round(a)+' 米，可以放心用'
+          : a<=100 ? '误差约 '+Math.round(a)+' 米，大致能用'
+          : '误差约 '+Math.round(a)+' 米，仅供参考';
+  $('locAcc').textContent=txt;
+  var mins=(Date.now()-(loc.ts||0))/60000;
+  $('locHint').textContent = mins>180
+    ? '这是 '+ago(loc.ts)+' 的位置，可能已经移动了；需要最新位置请让老人再点一次“发位置”。'
+    : '点右边直接在地图上看，可以导航过去。';
+  var btn=$('locMap'); btn.href=amapUrl(loc.lng,loc.lat); btn.className='loc-btn';
+}
+
 /* ---------- 渲染 ---------- */
 function render(flash){
   var d=S.data;
@@ -306,6 +356,9 @@ function render(flash){
   else if(gap<10*60000){ $('statusDot').className='dot'; setStatus('刚刚还在用（'+Math.max(1,Math.round(gap/60000))+' 分钟前）'); }
   else if(gap<3*3600000){ $('statusDot').className='dot off'; setStatus(Math.round(gap/60000)+' 分钟前在线'); }
   else { $('statusDot').className='dot dead'; setStatus('已经 '+Math.round(gap/3600000)+' 小时没有动静'); }
+
+  // 位置
+  renderLoc(d);
 
   // 用药
   var meds=d.meds||[], taken=d.taken||{};
@@ -399,6 +452,7 @@ function render(flash){
       if(e.t==='med'){ txt=(e.ok?'吃了 ':'未确认 ')+'<b>'+esc(e.name||'')+'</b>'+(e.dose?' · '+esc(e.dose):''); if(!e.ok) hot=true; }
       else if(e.t==='bp'){ txt='记录血压 <b>'+e.h+'/'+e.l+'</b> '+(e.s||''); }
       else if(e.t==='sos'){ txt='<b>打开了紧急求助页</b>'; hot=true; }
+      else if(e.t==='loc'){ txt='把位置发给了家人'; }
       else if(e.t==='chat'){ txt='和软件聊了会儿天'; }
       else if(e.t==='open'){ txt='打开了软件'; }
       else if(e.t==='sync'){ txt='同步了一次数据'; }
@@ -426,6 +480,7 @@ function refreshAll(){
   setTimeout(function(){ render(); if(S.relay) setStatus('已刷新'); }, 2500);
 }
 function copyReport(){
+ var _l=S.data.loc;
   var d=S.data, meds=d.meds||[], taken=d.taken||{};
   var lines=['【银龄智伴 · 今日情况】'+new Date().toLocaleDateString('zh-CN'),
     '老人：'+(d.name||'家里的老人')];
@@ -437,6 +492,9 @@ function copyReport(){
   lines.push('血压：'+(bp?(bp.h+'/'+bp.l+' '+(bp.status||'')+'（'+bp.date+'）'):'暂无记录'));
   lines.push('活动：打开 '+(d.opens||0)+' 次，聊天 '+(d.chats||0)+' 轮');
   lines.push('最后在线：'+(d.lastSeen?new Date(d.lastSeen).toLocaleString('zh-CN'):'未知'));
+  if(_l && _l.lat && _l.lng){
+    lines.push('最后位置：'+amapUrl(_l.lng,_l.lat)+'（'+( _l.acc?('误差约 '+Math.round(_l.acc)+' 米'):'精度未知')+'，'+ago(_l.ts)+'）');
+  }
   var txt=lines.join('\n');
   var done=false;
   try{
