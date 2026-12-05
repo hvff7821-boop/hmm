@@ -885,7 +885,7 @@ function markTaken(){
  var all=getMedLog(); var day=all[todayKey()]||{};
  day[medKey(currentReminder)]=Date.now();
  all[todayKey()]=day; store('medLog',JSON.stringify(all));
- careSend({t:'med',name:currentReminder.name,dose:currentReminder.dose,time:currentReminder.time,ok:1});
+ careSend({t:'med',id:currentReminder.id,name:currentReminder.name,dose:currentReminder.dose,time:currentReminder.time,ok:1});
  toast('已记下：'+currentReminder.name+' 吃过了');
  speak('好的，'+currentReminder.name+'已经记下了。');
  closeReminder(); renderCare();
@@ -893,7 +893,12 @@ function markTaken(){
 
 function buildSnapshot(){
  var day=getMedLog()[todayKey()]||{};
- var taken=Object.keys(day).map(function(k){ return {k:k,ts:day[k]}; });
+ var _meds=getMeds();
+ var taken=Object.keys(day).map(function(k){
+  var id=k.split('@')[0];
+  var mm=null; for(var i=0;i<_meds.length;i++){ if(_meds[i].id===id){ mm=_meds[i]; break; } }
+  return {k:k, ts:day[k], name:mm?mm.name:''};
+ });
  return {
   t:'snap', ts:Date.now(),
   name:store('elderName')||'家里的老人',

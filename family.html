@@ -173,6 +173,7 @@ function pad(n){ return String(n).padStart(2,'0'); }
 function hm(ts){ var d=new Date(ts); return pad(d.getHours())+':'+pad(d.getMinutes()); }
 function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 function mins(t){ var p=String(t).split(':'); return (+p[0])*60+(+p[1]||0); }
+function takenOf(m,taken){ return (taken||{})[(m.id||m.name)+'@'+m.time] || (taken||{})[(m.name||'')+'@'+m.time]; }
 function startMinute(){
   if(!S.data.start) return 0;
   var d0=new Date(S.data.start);
@@ -261,7 +262,7 @@ function onEvent(ev){
     d.chats=ev.chats||0;
     // 把"已确认吃药"还原成时间线，重开页面也能看到
     (ev.taken||[]).forEach(function(x){
-      var nm=String(x.k||'').split('@')[0];
+      var nm=x.name||String(x.k||'').split('@')[0];
       var exists=(d.events||[]).some(function(e){ return e.t==='med' && e.ts===x.ts; });
       if(!exists) d.events.unshift({t:'med',name:nm,ok:1,ts:x.ts});
     });
@@ -272,7 +273,7 @@ function onEvent(ev){
     d.events.sort(function(a,b){ return b.ts-a.ts; });
     d.events=d.events.slice(0,60);
   }else if(ev.t==='med'){
-    var key=(ev.name||'')+'@'+(ev.time||'');
+    var key=(ev.id||ev.name||'')+'@'+(ev.time||'');
     if(ev.ok){ d.taken[key]=ev.ts||Date.now(); }
     push({t:'med',name:ev.name,dose:ev.dose,time:ev.time,ok:ev.ok,ts:ev.ts||Date.now()});
   }else if(ev.t==='bp'){
@@ -313,15 +314,17 @@ function render(flash){
   meds.forEach(function(m){
     if(mins(m.time)<=nowMins() && mins(m.time)>=startM){
       due++;
-      if(taken[(m.name||m.id)+'@'+m.time]) done++;
+      if(takenOf(m,taken)) done++;
       else if(nowMins()-mins(m.time)>=15) miss.push(m);
     }
   });
   var medCard=$('cardMed');
   medCard.className='stat '+(miss.length?'bad':(due&&done===due?'ok':''));
-  $('medNum').innerHTML=(done||0)+'<small>次已确认</small>';
+  var doneAll=meds.filter(function(m){ return !!takenOf(m,taken); }).length;
+  $('medNum').innerHTML=doneAll+'<small>次已确认</small>';
   $('medNote').textContent = miss.length ? ('有 '+miss.length+' 次到点没确认')
-    : (due ? ('今天 '+due+' 次到点，都确认了') : ('共 '+meds.length+' 条提醒，还没到点'));
+    : (due ? ('今天 '+due+' 次到点，都确认了')
+           : ('共 '+meds.length+' 条提醒'+(doneAll?('，已确认 '+doneAll+' 次'):'，还没到点')));
 
   // 血压
   var bp=(d.bp||[])[0];
@@ -352,7 +355,7 @@ function render(flash){
   if(!meds.length){ list.innerHTML='<div class="empty">还没有同步到用药清单<br>让老人打开一次软件</div>'; }
   else{
     list.innerHTML=meds.map(function(m){
-      var k=(m.name||m.id)+'@'+m.time, tk=taken[k];
+      var tk=takenOf(m,taken);
       var st,cls;
       if(tk){ st='已确认'; cls='done'; }
       else if(mins(m.time)<startM && mins(m.time)<=nowMins()){ st='开启前'; cls='wait'; }
@@ -427,7 +430,7 @@ function copyReport(){
   var lines=['【银龄智伴 · 今日情况】'+new Date().toLocaleDateString('zh-CN'),
     '老人：'+(d.name||'家里的老人')];
   var ms=meds.map(function(m){
-    return m.time+' '+m.name+(taken[(m.name||m.id)+'@'+m.time]?' 已确认':' 未确认');
+    return m.time+' '+m.name+(takenOf(m,taken)?' 已确认':' 未确认');
   });
   lines.push('用药：'+(ms.length?('\n  '+ms.join('\n  ')):'暂无'));
   var bp=(d.bp||[])[0];
