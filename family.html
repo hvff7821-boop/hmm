@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>家属看护 · 银龄智伴</title>
+<meta name="theme-color" content="#16233A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#f2f4f7; --card:#fff; --ink:#16233A; --sub:#6b7688; --line:#e8ebf0;
+  --green:#12a05c; --amber:#e29a09; --red:#dc3b34; --blue:#1f6fb2;
+  --shadow:0 2px 10px rgba(22,35,58,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:40px}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
+a{text-decoration:none;color:inherit}
+
+/* ---------- 绑定页 ---------- */
+.pair{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px 22px}
+.pair h1{font-size:1.5rem;letter-spacing:.5px}
+.pair .lead{color:var(--sub);font-size:.95rem;margin:10px 0 26px;line-height:1.7}
+.pair label{font-size:.85rem;color:var(--sub);display:block;margin-bottom:8px}
+#codeInput{width:100%;font-size:1.7rem;letter-spacing:6px;text-align:center;font-weight:800;
+  padding:16px;border:2px solid var(--line);border-radius:14px;background:#fff;text-transform:uppercase}
+#codeInput:focus{outline:none;border-color:var(--blue)}
+.pair .go{margin-top:16px;width:100%;background:var(--ink);color:#fff;font-size:1.05rem;font-weight:700;padding:16px;border-radius:14px}
+.pair .hint{font-size:.85rem;color:var(--sub);margin-top:18px;line-height:1.7}
+.pair .err{color:var(--red);font-size:.9rem;margin-top:10px;min-height:22px}
+
+/* ---------- 顶部 ---------- */
+header{background:linear-gradient(140deg,#16233A,#24425f);color:#fff;padding:22px 20px 18px;border-radius:0 0 22px 22px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hname{font-size:1.45rem;font-weight:800;letter-spacing:.5px}
+.hsub{font-size:.82rem;color:#9fb2cc;margin-top:5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#39d98a;margin-right:6px;vertical-align:middle}
+.dot.off{background:#f0b429}
+.dot.dead{background:#ff6b63}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;font-size:.78rem;color:#cfe0f2;text-align:center;line-height:1.35}
+.badge b{display:block;font-size:.98rem;color:#fff;letter-spacing:2px;font-family:ui-monospace,Menlo,monospace}
+
+.wrap{padding:16px 16px 0;max-width:640px;margin:0 auto}
+
+/* ---------- 告警 ---------- */
+.alert{display:flex;gap:12px;align-items:flex-start;background:#fff;border-left:5px solid var(--red);
+  border-radius:12px;padding:14px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.alert.warn{border-left-color:var(--amber)}
+.alert .t{font-weight:700;font-size:.98rem}
+.alert .d{font-size:.85rem;color:var(--sub);margin-top:3px;line-height:1.55}
+.alert .ic{width:26px;height:26px;flex:none}
+
+/* ---------- 卡片 ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.stat .k{font-size:.78rem;color:var(--sub);letter-spacing:.5px}
+.stat .v{font-size:1.55rem;font-weight:800;margin-top:6px;line-height:1.2}
+.stat .v small{font-size:.8rem;font-weight:600;color:var(--sub);margin-left:3px}
+.stat .n{font-size:.78rem;color:var(--sub);margin-top:4px}
+.stat.ok .v{color:var(--green)}
+.stat.bad .v{color:var(--red)}
+.stat.warn .v{color:var(--amber)}
+
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h2{font-size:.95rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.card h2 span{font-size:.78rem;color:var(--sub);font-weight:500}
+
+/* 用药清单 */
+.med{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.med:last-child{border:0}
+.med .time{font-family:ui-monospace,Menlo,monospace;font-size:.9rem;color:var(--sub);width:48px;flex:none}
+.med .nm{flex:1;font-size:.95rem}
+.med .nm i{display:block;font-style:normal;font-size:.76rem;color:var(--sub);margin-top:2px}
+.tag{font-size:.75rem;padding:3px 9px;border-radius:20px;font-weight:600;flex:none}
+.tag.done{background:#e8f7ef;color:#0d7a45}
+.tag.miss{background:#fdeceb;color:#c0332c}
+.tag.wait{background:#f1f3f7;color:#6b7688}
+
+/* 时间线 */
+.tl{position:relative;padding-left:18px}
+.tl.empty-tl:before{display:none}
+.tl:before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ti{position:relative;padding:7px 0;font-size:.88rem;color:#33415c}
+.ti:before{content:"";position:absolute;left:-18px;top:13px;width:8px;height:8px;border-radius:50%;background:#c8d0dd;border:2px solid #fff}
+.ti.hot:before{background:var(--red)}
+.ti .tm{color:var(--sub);font-family:ui-monospace,Menlo,monospace;font-size:.8rem;margin-right:8px}
+
+/* 操作 */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts a,.acts button{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;padding:14px;border-radius:12px;
+  font-size:.92rem;font-weight:600;background:#fff;box-shadow:var(--shadow)}
+.acts .call{background:var(--ink);color:#fff}
+.acts .sms{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.acts .wide{grid-column:1/-1}
+
+.empty{text-align:center;color:var(--sub);font-size:.88rem;padding:18px 0;line-height:1.7}
+footer{color:#98a2b3;font-size:.76rem;line-height:1.7;padding:6px 4px 20px}
+.flash{animation:fade .6s ease}
+@keyframes fade{from{background:#fffbe8}to{background:transparent}}
+</style>
+</head>
+<body>
+
+<!-- 绑定页 -->
+<div class="pair" id="pairView">
+  <h1>家属看护</h1>
+  <p class="lead">输入老人手机上的<b>家庭码</b>，就能看到今天的用药、血压、求助记录。<br>只同步这个软件里的数据，不读取手机里的其他内容。</p>
+  <label for="codeInput">家庭码（8 位，如 7K3M-9Q4P）</label>
+  <input id="codeInput" maxlength="9" inputmode="text" autocomplete="off" placeholder="请输入家庭码">
+  <button class="go" onclick="doPair()">开始看护</button>
+  <div class="err" id="pairErr"></div>
+  <p class="hint">家庭码在老人手机的「到点提醒 → 家人看护」里。第一次用，先让老人点一下"开启家人看护"。</p>
+</div>
+
+<!-- 看板 -->
+<div id="dashView" style="display:none">
+  <header>
+    <div class="hrow">
+      <div>
+        <div class="hname" id="elderName">家里的老人</div>
+        <div class="hsub"><span class="dot" id="statusDot"></span><span id="statusText">等待数据…</span></div>
+      </div>
+      <div class="badge">家庭码<b id="codeShow">—</b></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div id="alerts"></div>
+
+    <div class="grid">
+      <div class="stat" id="cardMed"><div class="k">今日用药</div><div class="v" id="medNum">—</div><div class="n" id="medNote">等待同步</div></div>
+      <div class="stat" id="cardBP"><div class="k">最近血压</div><div class="v" id="bpNum">—</div><div class="n" id="bpNote">暂无记录</div></div>
+      <div class="stat" id="cardAct"><div class="k">今日活动</div><div class="v" id="actNum">—</div><div class="n" id="actNote">打开 + 聊天</div></div>
+      <div class="stat" id="cardSee"><div class="k">最后在线</div><div class="v" id="seeNum">—</div><div class="n" id="seeNote">设备状态</div></div>
+    </div>
+
+    <div class="card">
+      <h2>今天的药 <span id="medTimeHint"></span></h2>
+      <div id="medList"><div class="empty">还没有同步到用药清单</div></div>
+    </div>
+
+    <div class="card">
+      <h2>动态 <span>最近 20 条</span></h2>
+      <div class="tl" id="timeline"><div class="empty">还没有记录</div></div>
+    </div>
+
+    <div class="card">
+      <h2>联系老人</h2>
+      <div class="acts">
+        <a class="call" id="callBtn" href="#">打电话</a>
+        <a class="sms" id="smsBtn" href="#">发短信</a>
+        <button class="wide" onclick="copyReport()">复制今天的报告（可发微信）</button>
+        <button class="wide" onclick="refreshAll()" style="background:#eef1f5">刷新数据</button>
+        <button class="wide" onclick="unpair()" style="background:#fff;color:#98a2b3;box-shadow:none;font-size:.82rem">换一个家庭码</button>
+      </div>
+    </div>
+
+    <footer>
+      说明：本页只显示「银龄智伴」这个软件里产生的记录（吃药确认、血压、求助、打开次数），<b>不读取微信、不监听通话、不获取实时定位</b>。<br>
+      数据经公共网络中转，仅家庭码可见，建议只在家人之间使用。老人手机关掉软件后不会继续上报。
+    </footer>
+  </div>
+</div>
+
+<script src="./js/relay.js"></script>
+<script>
+var S = {
+  code:'', relay:null, timer:null,
+  data:{ name:'家里的老人', phone:'', meds:[], taken:{}, bp:[], events:[], lastSeen:0, opens:0, chats:0, start:0 }
+};
+var $ = function(id){ return document.getElementById(id); };
+function pad(n){ return String(n).padStart(2,'0'); }
+function hm(ts){ var d=new Date(ts); return pad(d.getHours())+':'+pad(d.getMinutes()); }
+function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function mins(t){ var p=String(t).split(':'); return (+p[0])*60+(+p[1]||0); }
+function startMinute(){
+  if(!S.data.start) return 0;
+  var d0=new Date(S.data.start);
+  if(d0.toDateString()!==new Date().toDateString()) return 0;
+  return d0.getHours()*60+d0.getMinutes();
+}
+function nowMins(){ var d=new Date(); return d.getHours()*60+d.getMinutes(); }
+
+/* ---------- 存取 ---------- */
+function load(){
+  try{
+    var raw=localStorage.getItem('ylzb_family_'+S.code);
+    if(raw){ var o=JSON.parse(raw); if(o && o.date===todayStr()){ S.data=o.data; } }
+    else if(raw){ var p=JSON.parse(raw); S.data=p.data; if(p.data) S.data.events=[]; }
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem('ylzb_family_'+S.code, JSON.stringify({date:todayStr(),data:S.data})); }catch(e){}
+}
+
+/* ---------- 绑定 ---------- */
+function doPair(){
+  var v=YLRelay.normCode($('codeInput').value);
+  if(v.length!==8){ $('pairErr').textContent='家庭码是 8 位，请再核对一下'; return; }
+  $('pairErr').textContent='';
+  S.code=v;
+  try{ localStorage.setItem('ylzb_family_code',v); }catch(e){}
+  start();
+}
+function unpair(){
+  if(S.relay){ try{ S.relay.close(); }catch(e){} }
+  try{ localStorage.removeItem('ylzb_family_code'); }catch(e){}
+  location.replace(location.pathname);
+}
+function start(){
+  $('pairView').style.display='none';
+  $('dashView').style.display='block';
+  $('codeShow').textContent=YLRelay.prettyCode(S.code);
+  load();
+  S.relay=new YLRelay.Relay({
+    role:'family', code:S.code,
+    onStatus:function(st){
+      if(st==='online'){
+        $('statusDot').className='dot';
+        setStatus('已连接，等待老人手机上报');
+        S.relay.askSnapshot();
+      }else if(st==='connecting'){
+        setStatus('正在连接…');
+      }else{
+        $('statusDot').className='dot off';
+        setStatus('网络不稳定，正在重连');
+      }
+    },
+    onEvent:onEvent
+  });
+  render();
+  S.timer=setInterval(function(){ render(); }, 30000);
+  // 一直要数据，直到收到为止（最多 6 次）
+  S.tries=0;
+  S.retry=setInterval(function(){
+    if((S.data.meds||[]).length || S.tries++>6){ clearInterval(S.retry); return; }
+    if(S.relay) S.relay.askSnapshot();
+    setStatus('正在同步老人手机上的数据…');
+  }, 3000);
+}
+
+function setStatus(t){ $('statusText').textContent=t; }
+
+/* ---------- 收事件 ---------- */
+function onEvent(ev){
+  if(!ev || !ev.t) return;
+  var d=S.data;
+  if(ev.name){ d.name=ev.name; }
+  if(typeof ev.phone==='string' && ev.phone) d.phone=ev.phone;
+  d.lastSeen=Date.now();
+
+  if(ev.t==='snap'){
+    d.name=ev.name||d.name;
+    d.phone=ev.phone||d.phone;
+    d.meds=ev.meds||[];
+    d.taken={};
+    (ev.taken||[]).forEach(function(x){ d.taken[x.k]=x.ts; });
+    d.bp=ev.bp||[];
+    if(ev.start) d.start=ev.start;
+    d.opens=ev.opens||0;
+    d.chats=ev.chats||0;
+    // 把"已确认吃药"还原成时间线，重开页面也能看到
+    (ev.taken||[]).forEach(function(x){
+      var nm=String(x.k||'').split('@')[0];
+      var exists=(d.events||[]).some(function(e){ return e.t==='med' && e.ts===x.ts; });
+      if(!exists) d.events.unshift({t:'med',name:nm,ok:1,ts:x.ts});
+    });
+    (ev.feed||[]).forEach(function(x){
+      var dup=(d.events||[]).some(function(e){ return e.ts===x.ts && e.t===x.t; });
+      if(!dup) d.events.push(x);
+    });
+    d.events.sort(function(a,b){ return b.ts-a.ts; });
+    d.events=d.events.slice(0,60);
+  }else if(ev.t==='med'){
+    var key=(ev.name||'')+'@'+(ev.time||'');
+    if(ev.ok){ d.taken[key]=ev.ts||Date.now(); }
+    push({t:'med',name:ev.name,dose:ev.dose,time:ev.time,ok:ev.ok,ts:ev.ts||Date.now()});
+  }else if(ev.t==='bp'){
+    d.bp.unshift({date:new Date(ev.ts||Date.now()).toLocaleString('zh-CN'),h:ev.h,l:ev.l,status:ev.s||''});
+    d.bp=d.bp.slice(0,10);
+    push({t:'bp',h:ev.h,l:ev.l,s:ev.s,ts:ev.ts||Date.now()});
+  }else if(ev.t==='sos'){
+    push({t:'sos',ts:ev.ts||Date.now()});
+  }else if(ev.t==='chat'){
+    d.chats=(d.chats||0)+1;
+    push({t:'chat',ts:ev.ts||Date.now()});
+  }else if(ev.t==='open'){
+    d.opens=(d.opens||0)+1;
+    push({t:'open',ts:ev.ts||Date.now()});
+  }
+  save(); render(true);
+}
+function push(e){
+  if(e.t!=='sync') S.data.events.unshift(e);
+  S.data.events=S.data.events.slice(0,60);
+}
+
+/* ---------- 渲染 ---------- */
+function render(flash){
+  var d=S.data;
+  $('elderName').textContent=d.name||'家里的老人';
+
+  var gap=Date.now()-(d.lastSeen||0);
+  if(!d.lastSeen){ $('statusDot').className='dot off'; setStatus('还没收到老人手机的数据'); }
+  else if(gap<10*60000){ $('statusDot').className='dot'; setStatus('刚刚还在用（'+Math.max(1,Math.round(gap/60000))+' 分钟前）'); }
+  else if(gap<3*3600000){ $('statusDot').className='dot off'; setStatus(Math.round(gap/60000)+' 分钟前在线'); }
+  else { $('statusDot').className='dot dead'; setStatus('已经 '+Math.round(gap/3600000)+' 小时没有动静'); }
+
+  // 用药
+  var meds=d.meds||[], taken=d.taken||{};
+  var due=0, done=0, miss=[];
+  var startM=startMinute();
+  meds.forEach(function(m){
+    if(mins(m.time)<=nowMins() && mins(m.time)>=startM){
+      due++;
+      if(taken[(m.name||m.id)+'@'+m.time]) done++;
+      else if(nowMins()-mins(m.time)>=15) miss.push(m);
+    }
+  });
+  var medCard=$('cardMed');
+  medCard.className='stat '+(miss.length?'bad':(due&&done===due?'ok':''));
+  $('medNum').innerHTML=(done||0)+'<small>次已确认</small>';
+  $('medNote').textContent = miss.length ? ('有 '+miss.length+' 次到点没确认')
+    : (due ? ('今天 '+due+' 次到点，都确认了') : ('共 '+meds.length+' 条提醒，还没到点'));
+
+  // 血压
+  var bp=(d.bp||[])[0];
+  if(bp){
+    $('bpNum').innerHTML=bp.h+'<small>/'+bp.l+'</small>';
+    var high=(+bp.h>=140||+bp.l>=90), low=(+bp.h<90||+bp.l<60);
+    $('bpNote').textContent=(bp.status||(high?'偏高':low?'偏低':'正常'))+' · '+String(bp.date).replace(/^\d+\/\d+\/\d+\s*/,'');
+    $('cardBP').className='stat '+(high?'bad':low?'warn':'ok');
+  }else{
+    $('bpNum').textContent='—'; $('bpNote').textContent='暂无记录'; $('cardBP').className='stat';
+  }
+
+  // 活动
+  var opens=d.opens||0, chats=d.chats||0;
+  $('actNum').textContent=opens+chats;
+  $('actNote').textContent='打开 '+opens+' 次 · 聊天 '+chats+' 轮';
+  $('cardAct').className='stat '+(opens+chats>0?'ok':'');
+
+  // 最后在线
+  var seeCard=$('cardSee');
+  if(!d.lastSeen){ $('seeNum').textContent='—'; $('seeNote').textContent='等待老人手机'; }
+  else if(gap<60*60000){ $('seeNum').textContent=Math.max(1,Math.round(gap/60000))+' 分钟前'; $('seeNote').textContent='手机上的软件是开着的'; seeCard.className='stat ok'; }
+  else if(gap<24*3600000){ $('seeNum').textContent=Math.round(gap/3600000)+' 小时前'; $('seeNote').textContent='今天用过'; seeCard.className='stat warn'; }
+  else { $('seeNum').textContent='超过 1 天'; $('seeNote').textContent='建议打个电话问问'; seeCard.className='stat bad'; }
+
+  // 用药清单
+  var list=$('medList');
+  if(!meds.length){ list.innerHTML='<div class="empty">还没有同步到用药清单<br>让老人打开一次软件</div>'; }
+  else{
+    list.innerHTML=meds.map(function(m){
+      var k=(m.name||m.id)+'@'+m.time, tk=taken[k];
+      var st,cls;
+      if(tk){ st='已确认'; cls='done'; }
+      else if(mins(m.time)<startM && mins(m.time)<=nowMins()){ st='开启前'; cls='wait'; }
+      else if(mins(m.time)>nowMins()){ st='等提醒'; cls='wait'; }
+      else if(nowMins()-mins(m.time)>=15){ st='未确认'; cls='miss'; }
+      else { st='等确认'; cls='wait'; }
+      return '<div class="med"><div class="time">'+m.time+'</div><div class="nm">'+esc(m.name)+'<i>一次 '+esc(m.dose||'')+'</i></div><span class="tag '+cls+'">'+st+'</span></div>';
+    }).join('');
+    $('medTimeHint').textContent=(startMinute()?('看护从 '+pad(Math.floor(startMinute()/60))+':'+pad(startMinute()%60)+' 开始'):'现在 '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()));
+  }
+
+  // 告警
+  var A=[];
+  miss.forEach(function(m){
+    A.push({lv:'red',t:m.time+' 的「'+m.name+'」还没确认',d:'已经过了 '+Math.round(nowMins()-mins(m.time))+' 分钟。可以打个电话提醒一下。'});
+  });
+  (d.events||[]).forEach(function(e){
+    if(e.t==='sos' && Date.now()-e.ts<24*3600000){
+      A.push({lv:'red',t:'老人按过紧急求助',d:hm(e.ts)+' 打开了求助页，建议马上打电话确认安全。'});
+    }
+  });
+  if(d.lastSeen && gap>6*3600000 && gap<7*24*3600000){
+    A.push({lv:'warn',t:'已经 '+Math.round(gap/3600000)+' 小时没有动静',d:'软件没打开过，也没有任何记录。有空打个电话。'});
+  }
+  if(!d.lastSeen){
+    A.push({lv:'warn',t:'还没收到数据',d:'请确认老人手机上已经点过「开启家人看护」，并且家庭码一致。'});
+  }
+  $('alerts').innerHTML=A.map(function(a){
+    return '<div class="alert '+(a.lv==='warn'?'warn':'')+'">'
+      +'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="'+(a.lv==='warn'?'#e29a09':'#dc3b34')+'" stroke-width="2.2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v5M12 17h.01"/></svg>'
+      +'<div><div class="t">'+esc(a.t)+'</div><div class="d">'+esc(a.d)+'</div></div></div>';
+  }).join('');
+
+  // 时间线
+  var tl=$('timeline'), evs=(d.events||[]).slice(0,20);
+  if(!evs.length){ tl.classList.add('empty-tl'); tl.innerHTML='<div class="empty">还没有记录</div>'; }
+  else{
+    tl.classList.remove('empty-tl');
+    tl.innerHTML=evs.map(function(e){
+      var txt='', hot=false;
+      if(e.t==='med'){ txt=(e.ok?'吃了 ':'未确认 ')+'<b>'+esc(e.name||'')+'</b>'+(e.dose?' · '+esc(e.dose):''); if(!e.ok) hot=true; }
+      else if(e.t==='bp'){ txt='记录血压 <b>'+e.h+'/'+e.l+'</b> '+(e.s||''); }
+      else if(e.t==='sos'){ txt='<b>打开了紧急求助页</b>'; hot=true; }
+      else if(e.t==='chat'){ txt='和软件聊了会儿天'; }
+      else if(e.t==='open'){ txt='打开了软件'; }
+      else if(e.t==='sync'){ txt='同步了一次数据'; }
+      return '<div class="ti'+(hot?' hot':'')+'"><span class="tm">'+hm(e.ts)+'</span>'+txt+'</div>';
+    }).join('');
+  }
+
+  // 联系
+  var phone=d.phone||'';
+  $('callBtn').href=phone?('tel:'+phone):'#';
+  $('callBtn').onclick=phone?null:function(e){ e.preventDefault(); alert('老人还没设置家人电话。可以让老人在「紧急求助」页设置一下。'); };
+  $('callBtn').textContent='打电话'; $('callBtn').title=phone?phone:'老人还没设置家人电话';
+  $('smsBtn').href=phone?('sms:'+phone):'#';
+  $('smsBtn').onclick=phone?null:function(e){ e.preventDefault(); alert('老人还没设置家人电话。'); };
+
+  if(flash){ var el=$('timeline'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+}
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+/* ---------- 操作 ---------- */
+function refreshAll(){
+  if(S.relay) S.relay.askSnapshot();
+  setStatus('正在向老人手机要最新数据…');
+  setTimeout(function(){ render(); if(S.relay) setStatus('已刷新'); }, 2500);
+}
+function copyReport(){
+  var d=S.data, meds=d.meds||[], taken=d.taken||{};
+  var lines=['【银龄智伴 · 今日情况】'+new Date().toLocaleDateString('zh-CN'),
+    '老人：'+(d.name||'家里的老人')];
+  var ms=meds.map(function(m){
+    return m.time+' '+m.name+(taken[(m.name||m.id)+'@'+m.time]?' 已确认':' 未确认');
+  });
+  lines.push('用药：'+(ms.length?('\n  '+ms.join('\n  ')):'暂无'));
+  var bp=(d.bp||[])[0];
+  lines.push('血压：'+(bp?(bp.h+'/'+bp.l+' '+(bp.status||'')+'（'+bp.date+'）'):'暂无记录'));
+  lines.push('活动：打开 '+(d.opens||0)+' 次，聊天 '+(d.chats||0)+' 轮');
+  lines.push('最后在线：'+(d.lastSeen?new Date(d.lastSeen).toLocaleString('zh-CN'):'未知'));
+  var txt=lines.join('\n');
+  var done=false;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); done=true; }
+  }catch(e){}
+  if(!done){
+    var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select();
+    try{ done=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(t);
+  }
+  alert(done?'报告已复制，可以直接粘贴到微信发给家人。':'复制失败，请截图这一页');
+}
+
+/* ---------- 启动 ---------- */
+(function boot(){
+  var hash=YLRelay.normCode(location.hash.replace('#',''));
+  var saved=YLRelay.normCode(localStorage.getItem('ylzb_family_code')||'');
+  var fromUrl=YLRelay.normCode(new URLSearchParams(location.search).get('code')||'');
+  var code=hash||fromUrl||saved;
+  if(code && code.length===8){
+    S.code=code; start();
+  }else{
+    $('pairView').style.display='flex';
+  }
+  $('codeInput').addEventListener('input',function(){
+    var v=YLRelay.normCode(this.value);
+    if(v.length>4) this.value=v.slice(0,4)+'-'+v.slice(4);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 /* 银龄智伴 PWA Service Worker
    职责：离线缓存 + 系统级定时提醒（页面关闭也能到点弹通知）
 */
-const CACHE = 'ylzb-v1';
+const CACHE = 'ylzb-v2';
 const SHELL = [
-  './', './index.html', './manifest.json',
+  './', './index.html', './family.html', './js/relay.js', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
