@@ -3,7 +3,7 @@
    v3：HTML 改为「网络优先」，保证发版后老用户能拿到新版；
        静态资源仍「缓存优先」，保证离线可用。
 */
-const CACHE = 'ylzb-v3';
+const CACHE = 'ylzb-v31';
 const SHELL = [
   './', './index.html', './family.html',
   './js/geo.js', './js/relay.js',
