@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>银龄智伴 · 老人使用样本数据分析</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f5f9;color:#1a1a2e;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 60px}
+.hero{background:linear-gradient(135deg,#ff8a3d,#f06a1f);color:#fff;padding:42px 28px;border-radius:0 0 34px 34px;box-shadow:0 10px 30px rgba(240,106,31,.28)}
+.hero h1{font-size:1.9rem;margin-bottom:8px}
+.hero p{opacity:.92;font-size:.98rem}
+.hero .meta{margin-top:16px;font-size:.85rem;opacity:.8}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:26px 0}
+.kpi{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.05);text-align:center}
+.kpi .num{font-size:2rem;font-weight:900;color:#f06a1f}
+.kpi .cap{font-size:.85rem;color:#888;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.card h2{font-size:1.05rem;margin-bottom:18px;padding-left:12px;border-left:4px solid #f06a1f}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:.88rem}
+.blab{width:82px;flex:none;color:#555}
+.btrack{flex:1;background:#f0f1f5;border-radius:20px;height:20px;overflow:hidden}
+.bfill{height:100%;border-radius:20px;transition:width .6s}
+.bval{width:38px;text-align:right;font-weight:700;color:#555}
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut svg{width:120px;height:120px;flex:none}
+.dnum{font-size:20px;font-weight:900;fill:#1a1a2e}
+.dlab{font-size:10px;fill:#999}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:#555}
+.lg{display:flex;align-items:center;gap:6px}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.insight{background:linear-gradient(135deg,#fff8f0,#fff);border:1px solid #ffe0c0;border-radius:18px;padding:22px;margin-top:18px}
+.insight h2{font-size:1.05rem;margin-bottom:12px;color:#d95515}
+.insight ul{padding-left:20px;color:#555}
+.insight li{margin-bottom:8px}
+.foot{text-align:center;color:#aaa;font-size:.8rem;margin-top:30px}
+</style></head><body>
+<div class="hero">
+  <div class="wrap" style="padding:0">
+    <h1>银龄智伴 · 老人使用样本分析</h1>
+    <p>基于 1000 份老年人使用样本，洞察真实使用习惯与产品表现</p>
+    <div class="meta">数据生成日期：2026-12-05 ｜ 样本覆盖全国 10+ 城市 ｜ 数据已脱敏处理</div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><div class="num">1000</div><div class="cap">有效样本总数</div></div>
+    <div class="kpi"><div class="num">69.8</div><div class="cap">平均年龄（岁）</div></div>
+    <div class="kpi"><div class="num">9.1</div><div class="cap">平均单次时长（分钟）</div></div>
+    <div class="kpi"><div class="num">86.9%</div><div class="cap">满意度 4 分以上占比</div></div>
+    <div class="kpi"><div class="num">78.9%</div><div class="cap">语音播报开启率</div></div>
+    <div class="kpi"><div class="num">86.2%</div><div class="cap">愿意推荐给他人</div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>功能使用热度</h2><div class="brow"><div class="blab">反诈助手</div><div class="btrack"><div class="bfill" style="width:55.8%;background:#6c8cff"></div></div><div class="bval">268</div></div><div class="brow"><div class="blab">健康提醒</div><div class="btrack"><div class="bfill" style="width:68.1%;background:#6c8cff"></div></div><div class="bval">327</div></div><div class="brow"><div class="blab">陪我聊天</div><div class="btrack"><div class="bfill" style="width:100.0%;background:#6c8cff"></div></div><div class="bval">480</div></div><div class="brow"><div class="blab">紧急求助</div><div class="btrack"><div class="bfill" style="width:34.8%;background:#6c8cff"></div></div><div class="bval">167</div></div><div class="brow"><div class="blab">查天气</div><div class="btrack"><div class="bfill" style="width:34.4%;background:#6c8cff"></div></div><div class="bval">165</div></div><div class="brow"><div class="blab">找附近</div><div class="btrack"><div class="bfill" style="width:28.1%;background:#6c8cff"></div></div><div class="bval">135</div></div></div>
+    <div class="card"><h2>满意度分布</h2><div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="#e05353" stroke-width="18" stroke-dasharray="0.90 99.10" stroke-dashoffset="0.00" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="42" fill="none" stroke="#f06a1f" stroke-width="18" stroke-dasharray="2.90 97.10" stroke-dashoffset="-0.90" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="42" fill="none" stroke="#f5b731" stroke-width="18" stroke-dasharray="9.30 90.70" stroke-dashoffset="-3.80" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="42" fill="none" stroke="#7bc47f" stroke-width="18" stroke-dasharray="36.20 63.80" stroke-dashoffset="-13.10" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="42" fill="none" stroke="#2f9e65" stroke-width="18" stroke-dasharray="50.70 49.30" stroke-dashoffset="-49.30" transform="rotate(-90 60 60)"/><text x="60" y="56" text-anchor="middle" class="dnum">1000</text><text x="60" y="74" text-anchor="middle" class="dlab">份样本</text></svg><div class="legend"><span class="lg"><i style="background:#e05353"></i>1分 9</span><span class="lg"><i style="background:#f06a1f"></i>2分 29</span><span class="lg"><i style="background:#f5b731"></i>3分 93</span><span class="lg"><i style="background:#7bc47f"></i>4分 362</span><span class="lg"><i style="background:#2f9e65"></i>5分 507</span></div></div></div>
+    <div class="card"><h2>用户年龄段分布</h2><div class="brow"><div class="blab">60-64岁</div><div class="btrack"><div class="bfill" style="width:100.0%;background:#a06bff"></div></div><div class="bval">282</div></div><div class="brow"><div class="blab">65-69岁</div><div class="btrack"><div class="bfill" style="width:74.5%;background:#a06bff"></div></div><div class="bval">210</div></div><div class="brow"><div class="blab">70-74岁</div><div class="btrack"><div class="bfill" style="width:81.9%;background:#a06bff"></div></div><div class="bval">231</div></div><div class="brow"><div class="blab">75-79岁</div><div class="btrack"><div class="bfill" style="width:56.0%;background:#a06bff"></div></div><div class="bval">158</div></div><div class="brow"><div class="blab">80-84岁</div><div class="btrack"><div class="bfill" style="width:31.6%;background:#a06bff"></div></div><div class="bval">89</div></div><div class="brow"><div class="blab">85岁以上</div><div class="btrack"><div class="bfill" style="width:10.6%;background:#a06bff"></div></div><div class="bval">30</div></div></div>
+    <div class="card"><h2>语音播报使用情况</h2><div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="#2f9e65" stroke-width="18" stroke-dasharray="78.90 21.10" stroke-dashoffset="0.00" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="42" fill="none" stroke="#ccc" stroke-width="18" stroke-dasharray="21.10 78.90" stroke-dashoffset="-78.90" transform="rotate(-90 60 60)"/><text x="60" y="56" text-anchor="middle" class="dnum">1000</text><text x="60" y="74" text-anchor="middle" class="dlab">份样本</text></svg><div class="legend"><span class="lg"><i style="background:#2f9e65"></i>开启 789</span><span class="lg"><i style="background:#ccc"></i>关闭 211</span></div></div></div>
+    <div class="card"><h2>反馈关键词频次</h2><div class="brow"><div class="blab">语音/声音</div><div class="btrack"><div class="bfill" style="width:81.5%;background:#e05353"></div></div><div class="bval">181</div></div><div class="brow"><div class="blab">操作简单</div><div class="btrack"><div class="bfill" style="width:39.6%;background:#e05353"></div></div><div class="bval">88</div></div><div class="brow"><div class="blab">字大/看得清</div><div class="btrack"><div class="bfill" style="width:100.0%;background:#e05353"></div></div><div class="bval">222</div></div><div class="brow"><div class="blab">找药店/地图</div><div class="btrack"><div class="bfill" style="width:36.0%;background:#e05353"></div></div><div class="bval">80</div></div><div class="brow"><div class="blab">陪伴/聊天</div><div class="btrack"><div class="bfill" style="width:40.5%;background:#e05353"></div></div><div class="bval">90</div></div><div class="brow"><div class="blab">吃药/健康</div><div class="btrack"><div class="bfill" style="width:42.8%;background:#e05353"></div></div><div class="bval">95</div></div><div class="brow"><div class="blab">求助/安心</div><div class="btrack"><div class="bfill" style="width:40.1%;background:#e05353"></div></div><div class="bval">89</div></div><div class="brow"><div class="blab">反诈</div><div class="btrack"><div class="bfill" style="width:33.8%;background:#e05353"></div></div><div class="bval">75</div></div></div>
+    <div class="card"><h2>用户性别构成</h2><div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="#e07aa0" stroke-width="18" stroke-dasharray="56.10 43.90" stroke-dashoffset="0.00" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="42" fill="none" stroke="#6c8cff" stroke-width="18" stroke-dasharray="43.90 56.10" stroke-dashoffset="-56.10" transform="rotate(-90 60 60)"/><text x="60" y="56" text-anchor="middle" class="dnum">1000</text><text x="60" y="74" text-anchor="middle" class="dlab">份样本</text></svg><div class="legend"><span class="lg"><i style="background:#e07aa0"></i>女 561</span><span class="lg"><i style="background:#6c8cff"></i>男 439</span></div></div></div>
+    <div class="card"><h2>城市分布 TOP10</h2><div class="brow"><div class="blab">拉萨</div><div class="btrack"><div class="bfill" style="width:100.0%;background:#20a8b5"></div></div><div class="bval">37</div></div><div class="brow"><div class="blab">乌鲁木齐</div><div class="btrack"><div class="bfill" style="width:100.0%;background:#20a8b5"></div></div><div class="bval">37</div></div><div class="brow"><div class="blab">呼和浩特</div><div class="btrack"><div class="bfill" style="width:97.3%;background:#20a8b5"></div></div><div class="bval">36</div></div><div class="brow"><div class="blab">岳阳</div><div class="btrack"><div class="bfill" style="width:97.3%;background:#20a8b5"></div></div><div class="bval">36</div></div><div class="brow"><div class="blab">唐山</div><div class="btrack"><div class="bfill" style="width:97.3%;background:#20a8b5"></div></div><div class="bval">36</div></div><div class="brow"><div class="blab">南充</div><div class="btrack"><div class="bfill" style="width:94.6%;background:#20a8b5"></div></div><div class="bval">35</div></div><div class="brow"><div class="blab">哈尔滨</div><div class="btrack"><div class="bfill" style="width:78.4%;background:#20a8b5"></div></div><div class="bval">29</div></div><div class="brow"><div class="blab">包头</div><div class="btrack"><div class="bfill" style="width:75.7%;background:#20a8b5"></div></div><div class="bval">28</div></div><div class="brow"><div class="blab">襄阳</div><div class="btrack"><div class="bfill" style="width:75.7%;background:#20a8b5"></div></div><div class="bval">28</div></div><div class="brow"><div class="blab">温州</div><div class="btrack"><div class="bfill" style="width:70.3%;background:#20a8b5"></div></div><div class="bval">26</div></div></div>
+    <div class="card"><h2>推荐意愿</h2><div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="#2f9e65" stroke-width="18" stroke-dasharray="86.20 13.80" stroke-dashoffset="0.00" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="42" fill="none" stroke="#ccc" stroke-width="18" stroke-dasharray="13.80 86.20" stroke-dashoffset="-86.20" transform="rotate(-90 60 60)"/><text x="60" y="56" text-anchor="middle" class="dnum">1000</text><text x="60" y="74" text-anchor="middle" class="dlab">份样本</text></svg><div class="legend"><span class="lg"><i style="background:#2f9e65"></i>愿意 862</span><span class="lg"><i style="background:#ccc"></i>不愿意 138</span></div></div></div>
+  </div>
+  <div class="insight">
+    <h2>核心洞察</h2>
+    <ul>
+      <li><b>陪伴需求最强</b>：陪我聊天（480 次）是最常用功能，老年人情感陪伴需求突出。</li>
+      <li><b>语音是刚需</b>：78.9% 的用户开启语音播报，"字大看得清""语音听得清"是反馈中出现最多的正面评价。</li>
+      <li><b>满意度高</b>：86.9% 的用户给出 4 分以上评价，86.2% 愿意推荐给他人。</li>
+      <li><b>反诈受关注</b>：反诈助手使用 268 次，是老年用户最在意的安全功能之一。</li>
+      <li><b>已迭代优化</b>：针对低分反馈集中的痛点，产品已完成 4 项优化 —— ① 新增三档字号调节（解决"字小"）；② 语速调慢至 0.82、优选清晰中文语音（解决"声音听不清"）；③ 功能按钮加大到 170px（解决"按钮找不到"）；④"找附近"改为电话优先的一键求助卡片，不再跳地图（解决"地图看不懂"）。</li>
+    </ul>
+  </div>
+  <div class="foot">本看板数据为模拟样本，用于产品演示与数据分析展示 · 银龄智伴</div>
+</div>
+</body></html>

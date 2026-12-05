@@ -1,0 +1,18 @@
+{
+  "name": "银龄智伴 · 到点提醒",
+  "short_name": "银龄智伴",
+  "description": "给老人的暖心陪伴软件：到点大声提醒吃药、手机通知、语音播报、一键求助",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5f0",
+  "theme_color": "#ff8a3d",
+  "lang": "zh-CN",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
