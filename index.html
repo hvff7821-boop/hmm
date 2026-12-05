@@ -1,345 +1,243 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>银龄智伴 · 您的暖心伙伴</title>
-<meta name="theme-color" content="#ff8a3d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="银龄智伴">
-<meta name="description" content="给老人的暖心陪伴软件：到点大声提醒吃药、手机通知、语音播报、一键求助">
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="icon" href="./icons/icon-192.png" type="image/png">
-<style>
-  :root{--orange:#ff8a3d;--orange-d:#f06a1f;--blue:#2b6cb0;--blue-d:#1c4f88;--bg:#f7f5f0;--card:#fff;--text:#1f2430;--muted:#7a8394;--green:#2f9e65;--red:#e53e3e;--shadow:0 8px 24px rgba(60,50,40,.1);--fs:18px}
-  body{font-size:var(--fs)}
-  body.fs2{--fs:21px}
-  body.fs3{--fs:24px}
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:100px}
-  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  input,textarea{font-family:inherit}
+<!DOCTYPE html><html lang="zh-CN"><head>
+<!-- build v2.5 install-guide --><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"><title>银龄智伴 · 您的暖心伙伴</title><meta name="theme-color" content="#ff8a3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="银龄智伴"><meta name="description" content="给老人的暖心陪伴软件：到点大声提醒吃药、手机通知、语音播报、一键求助"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" href="./icons/icon-192.png" type="image/png"><style>
+ :root{--orange:#ff8a3d;--orange-d:#f06a1f;--blue:#2b6cb0;--blue-d:#1c4f88;--bg:#f7f5f0;--card:#fff;--text:#1f2430;--muted:#7a8394;--green:#2f9e65;--red:#e53e3e;--shadow:0 8px 24px rgba(60,50,40,.1);--fs:18px}
+ body{font-size:var(--fs)}
+ body.fs2{--fs:21px}
+ body.fs3{--fs:24px}
+ *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:100px}
+ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+ input,textarea{font-family:inherit}
 
-  .top{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;padding:22px 24px 30px;border-radius:0 0 30px 30px;box-shadow:var(--shadow)}
-  .top-row{display:flex;justify-content:space-between;align-items:center}
-  .greet{font-size:1.5rem;font-weight:800}
-  .date{font-size:.95rem;opacity:.9;margin-top:4px}
-  .time-big{font-size:2.8rem;font-weight:800;margin-top:18px;letter-spacing:2px}
-  .weather{font-size:1rem;opacity:.92;margin-top:2px}
+ .top{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;padding:22px 24px 30px;border-radius:0 0 30px 30px;box-shadow:var(--shadow)}
+ .top-row{display:flex;justify-content:space-between;align-items:center}
+ .greet{font-size:1.5rem;font-weight:800}
+ .date{font-size:.95rem;opacity:.9;margin-top:4px}
+ .time-big{font-size:2.8rem;font-weight:800;margin-top:18px;letter-spacing:2px}
+ .weather{font-size:1rem;opacity:.92;margin-top:2px}
 
-  .page{display:none;padding:22px 18px;animation:fade .3s}
-  .page.active{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  h2{font-size:1.4rem;margin-bottom:6px}
-  .sub{color:var(--muted);font-size:1rem;margin-bottom:20px}
+ .page{display:none;padding:22px 18px;animation:fade .3s}
+ .page.active{display:block}
+ @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ h2{font-size:1.4rem;margin-bottom:6px}
+ .sub{color:var(--muted);font-size:1rem;margin-bottom:20px}
 
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .func{background:var(--card);border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);text-align:center;transition:transform .15s;border:3px solid #e8e4dc;min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-  .func:active{transform:scale(.96);border-color:var(--orange)}
-  .func .ico{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-size:2.3rem;margin-bottom:12px;color:#fff}
-  .func .name{font-size:1.3rem;font-weight:900;color:var(--text)}
-  .func .desc{font-size:.9rem;color:var(--muted);margin-top:6px}
-  .c1{background:linear-gradient(135deg,#6c8cff,#5070e8)}.c2{background:linear-gradient(135deg,#ff8a3d,#f06a1f)}
-  .c3{background:linear-gradient(135deg,#2f9e65,#24804f)}.c4{background:linear-gradient(135deg,#e05353,#c93b3b)}
-  .c5{background:linear-gradient(135deg,#a06bff,#7d47e0)}.c6{background:linear-gradient(135deg,#20a8b5,#158291)}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .func{background:var(--card);border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);text-align:center;transition:transform .15s;border:3px solid #e8e4dc;min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+ .func:active{transform:scale(.96);border-color:var(--orange)}
+ .func .ico{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-size:2.3rem;margin-bottom:12px;color:#fff}
+ .func .name{font-size:1.3rem;font-weight:900;color:var(--text)}
+ .func .desc{font-size:.9rem;color:var(--muted);margin-top:6px}
+ .c1{background:linear-gradient(135deg,#6c8cff,#5070e8)}.c2{background:linear-gradient(135deg,#ff8a3d,#f06a1f)}
+ .c3{background:linear-gradient(135deg,#2f9e65,#24804f)}.c4{background:linear-gradient(135deg,#e05353,#c93b3b)}
+ .c5{background:linear-gradient(135deg,#a06bff,#7d47e0)}.c6{background:linear-gradient(135deg,#20a8b5,#158291)}
+ .func .ico svg{width:40px;height:40px;display:block}
 
-  .sos{position:fixed;right:20px;bottom:110px;z-index:30;width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#ff5b5b,#d92e2e);color:#fff;font-size:1.2rem;font-weight:800;box-shadow:0 8px 24px rgba(217,46,46,.5);border:4px solid #fff}
-  .sos:active{transform:scale(.92)}
+ /* 首页顶部安装引导横幅 */
+ .install-hero{background:linear-gradient(135deg,#fff4e8,#ffe9d2);border:3px solid var(--orange);border-radius:22px;padding:20px;margin-bottom:22px;text-align:center;box-shadow:var(--shadow)}
+ .ih-title{font-size:1.35rem;font-weight:900;color:#b8470a}
+ .ih-desc{font-size:.95rem;color:#7a5a3a;margin:8px 0 14px;line-height:1.5}
+ .ih-btn{display:block;width:100%;background:var(--orange);color:#fff;font-size:1.2rem;font-weight:900;padding:16px;border:none;border-radius:16px;box-shadow:0 6px 16px rgba(240,106,31,.35)}
+ .ih-btn:active{transform:scale(.97)}
+ .ih-state{font-size:.9rem;color:#8a5a2a;margin-top:12px;line-height:1.5;text-align:left}
 
-  .tabbar{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:#fff;display:flex;box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:20;border-radius:20px 20px 0 0;padding:8px 0 10px}
-  .tab{flex:1;text-align:center;color:var(--muted);transition:color .2s}
-  .tab .ti{font-size:1.5rem;display:block;line-height:1.2}
-  .tab .tl{font-size:.78rem;font-weight:600}
-  .tab.on{color:var(--orange-d)}
+ .sos{position:fixed;right:16px;bottom:96px;z-index:30;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#ff5b5b,#d92e2e);color:#fff;font-size:1rem;font-weight:800;box-shadow:0 8px 24px rgba(217,46,46,.5);border:4px solid #fff;opacity:.92}
+ .sos:active{transform:scale(.92)}
 
-  .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
-  .card h3{font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+ .tabbar{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:#fff;display:flex;box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:20;border-radius:20px 20px 0 0;padding:8px 0 10px}
+ .tab{flex:1;text-align:center;color:var(--muted);transition:color .2s}
+ .tab .ti{display:block;line-height:1.2;height:26px}.tab .ti svg{width:26px;height:26px;display:block;margin:0 auto}
+ .tab .tl{font-size:.78rem;font-weight:600}
+ .tab.on{color:var(--orange-d)}
 
-  .chat-box{height:46vh;overflow-y:auto;background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px;display:flex;flex-direction:column;gap:12px}
-  .msg{max-width:85%;padding:12px 16px;border-radius:18px;font-size:1.05rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-  .msg.ai{background:#f0f3ff;align-self:flex-start;border-bottom-left-radius:4px}
-  .msg.me{background:var(--orange);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-  .chat-input{display:flex;gap:10px}
-  .chat-input input{flex:1;padding:14px 16px;border-radius:16px;border:2px solid #e5e0d8;font-size:1.05rem;background:#fff;min-width:0}
-  .chat-input input:focus{outline:none;border-color:var(--orange)}
-  .send{background:var(--orange);color:#fff;padding:0 22px;border-radius:16px;font-size:1.1rem;font-weight:800}
-  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .quick button{background:#fff;border:2px solid var(--orange);color:var(--orange-d);padding:8px 14px;border-radius:20px;font-size:.92rem;font-weight:600}
-  .typing{opacity:.6;font-style:italic}
+ .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+ .card h3{font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 
-  .med{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #f0ece4}
-  .med:last-child{border:0}
-  .med-info{flex:1}
-  .med-info b{font-size:1.1rem}
-  .med-info span{display:block;color:var(--muted);font-size:.9rem}
-  .check{width:34px;height:34px;border-radius:50%;border:3px solid #ccc;display:grid;place-items:center;font-size:1.1rem;color:transparent;flex-shrink:0;cursor:pointer}
-  .check.done{background:var(--green);border-color:var(--green);color:#fff}
-  .bp-row{display:flex;gap:12px;margin-top:12px}
-  .bp-row input{flex:1;padding:12px;border:2px solid #e5e0d8;border-radius:12px;font-size:1rem;min-width:0}
-  .btn{background:var(--orange);color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;font-size:1rem}
-  .btn-block{width:100%;margin-top:12px}
-  .btn-blue{background:var(--blue)}
-  .btn-green{background:var(--green)}
+ .chat-box{height:46vh;overflow-y:auto;background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px;display:flex;flex-direction:column;gap:12px}
+ .msg{max-width:85%;padding:12px 16px;border-radius:18px;font-size:1.05rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+ .msg.ai{background:#f0f3ff;align-self:flex-start;border-bottom-left-radius:4px}
+ .msg.me{background:var(--orange);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+ .chat-input{display:flex;gap:10px}
+ .chat-input input{flex:1;padding:14px 16px;border-radius:16px;border:2px solid #e5e0d8;font-size:1.05rem;background:#fff;min-width:0}
+ .chat-input input:focus{outline:none;border-color:var(--orange)}
+ .send{background:var(--orange);color:#fff;padding:0 22px;border-radius:16px;font-size:1.1rem;font-weight:800}
+ .quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+ .quick button{background:#fff;border:2px solid var(--orange);color:var(--orange-d);padding:8px 14px;border-radius:20px;font-size:.92rem;font-weight:600}
+ .typing{opacity:.6;font-style:italic}
 
-  .scam-input{width:100%;min-height:120px;padding:14px;border:2px solid #e5e0d8;border-radius:14px;font-size:1rem;resize:vertical}
-  .scam-input:focus{outline:none;border-color:var(--orange)}
-  .scam-opt{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);border-left:5px solid var(--orange);font-size:.95rem;cursor:pointer}
-  .result{background:#fff5f0;border:2px solid var(--orange);border-radius:16px;padding:18px;margin-top:14px;display:none}
-  .result.show{display:block;animation:fade .3s}
-  .result.safe{background:#eefaf2;border-color:var(--green)}
-  .risk{display:inline-block;background:var(--red);color:#fff;padding:4px 12px;border-radius:20px;font-size:.85rem;font-weight:700;margin-bottom:10px}
-  .result.safe .risk{background:var(--green)}
-  .result ul{margin-left:20px;line-height:1.8}
-  .hit{background:#ffe8e8;color:#c53030;padding:2px 6px;border-radius:5px;font-weight:700}
+ .med{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #f0ece4}
+ .med:last-child{border:0}
+ .med-info{flex:1}
+ .med-info b{font-size:1.1rem}
+ .med-info span{display:block;color:var(--muted);font-size:.9rem}
+ .check{width:34px;height:34px;border-radius:50%;border:3px solid #ccc;display:grid;place-items:center;font-size:1.1rem;color:transparent;flex-shrink:0;cursor:pointer}
+ .check.done{background:var(--green);border-color:var(--green);color:#fff}
+ .bp-row{display:flex;gap:12px;margin-top:12px}
+ .bp-row input{flex:1;padding:12px;border:2px solid #e5e0d8;border-radius:12px;font-size:1rem;min-width:0}
+ .btn{background:var(--orange);color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;font-size:1rem}
+ .btn-block{width:100%;margin-top:12px}
+ .btn-blue{background:var(--blue)}
+ .btn-green{background:var(--green)}
 
-  .sos-big{width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#ff5b5b,#d92e2e);color:#fff;font-size:2.2rem;font-weight:900;margin:16px auto;display:grid;place-items:center;box-shadow:0 10px 40px rgba(217,46,46,.5);border:8px solid #fff}
-  .help-btn{display:block;width:100%;padding:18px;border-radius:16px;color:#fff;font-size:1.2rem;font-weight:900;text-decoration:none;margin-bottom:14px;text-align:center}
-  .help-red{background:linear-gradient(135deg,#ff5b5b,#d92e2e)}
-  .help-blue{background:linear-gradient(135deg,#6c8cff,#5070e8)}
-  .help-orange{background:linear-gradient(135deg,#ff9a4d,#f06a1f)}
+ .scam-input{width:100%;min-height:120px;padding:14px;border:2px solid #e5e0d8;border-radius:14px;font-size:1rem;resize:vertical}
+ .scam-input:focus{outline:none;border-color:var(--orange)}
+ .scam-opt{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);border-left:5px solid var(--orange);font-size:.95rem;cursor:pointer}
+ .result{background:#fff5f0;border:2px solid var(--orange);border-radius:16px;padding:18px;margin-top:14px;display:none}
+ .result.show{display:block;animation:fade .3s}
+ .result.safe{background:#eefaf2;border-color:var(--green)}
+ .risk{display:inline-block;background:var(--red);color:#fff;padding:4px 12px;border-radius:20px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+ .result.safe .risk{background:var(--green)}
+ .result ul{margin-left:20px;line-height:1.8}
+ .hit{background:#ffe8e8;color:#c53030;padding:2px 6px;border-radius:5px;font-weight:700}
 
-  .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:#1f2430;color:#fff;padding:14px 24px;border-radius:14px;z-index:100;font-size:1rem;transition:transform .3s;box-shadow:var(--shadow);max-width:90%;text-align:center}
-  .toast.show{transform:translateX(-50%) translateY(0)}
+ .sos-big{width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#ff5b5b,#d92e2e);color:#fff;font-size:2.2rem;font-weight:900;margin:16px auto;display:grid;place-items:center;box-shadow:0 10px 40px rgba(217,46,46,.5);border:8px solid #fff}
+ .help-btn{display:block;width:100%;padding:18px;border-radius:16px;color:#fff;font-size:1.2rem;font-weight:900;text-decoration:none;margin-bottom:14px;text-align:center}
+ .help-red{background:linear-gradient(135deg,#ff5b5b,#d92e2e)}
+ .help-blue{background:linear-gradient(135deg,#6c8cff,#5070e8)}
+ .help-orange{background:linear-gradient(135deg,#ff9a4d,#f06a1f)}
 
-  /* 主动提醒：不用打卡，到点手机弹通知 + 大声读 */
-  .notify-banner{background:linear-gradient(135deg,#fff3e8,#ffe1c8);border:2px solid var(--orange);border-radius:18px;padding:16px;margin-bottom:16px}
-  .notify-banner h3{color:var(--orange-d);font-size:1.15rem;margin-bottom:6px}
-  .notify-banner p{font-size:.95rem;color:#7a5a3a;line-height:1.6;margin-bottom:12px}
-  .notify-banner .btn{font-size:1.15rem;padding:16px;min-height:56px}
-  .notify-state{font-size:.9rem;margin-top:10px;color:#7a5a3a;line-height:1.5}
-  .remind-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #f0ece4}
-  .remind-item:last-child{border:0}
-  .remind-time{background:var(--orange);color:#fff;border-radius:12px;padding:8px 10px;font-size:1.05rem;font-weight:900;flex-shrink:0}
-  .remind-info{flex:1}
-  .remind-info b{font-size:1.15rem}
-  .remind-info span{display:block;color:var(--muted);font-size:.9rem}
-  .remind-mask{position:fixed;inset:0;background:rgba(20,24,32,.82);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
-  .remind-mask.show{display:flex;animation:fade .25s}
-  .remind-box{background:#fff;border-radius:26px;padding:28px 22px;width:100%;max-width:420px;text-align:center;border:6px solid var(--orange);box-shadow:0 16px 60px rgba(0,0,0,.45)}
-  .remind-box .bell{font-size:4rem;line-height:1;animation:shake .7s infinite alternate}
-  @keyframes shake{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-  .remind-box .r-title{font-size:2rem;font-weight:900;color:var(--red);margin:10px 0 6px}
-  .remind-box .r-detail{font-size:1.4rem;font-weight:800;margin-bottom:20px;line-height:1.5}
-  .remind-box .btn{min-height:60px;font-size:1.2rem;margin:6px 0;width:100%}
+ .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:#1f2430;color:#fff;padding:14px 24px;border-radius:14px;z-index:100;font-size:1rem;transition:transform .3s;box-shadow:var(--shadow);max-width:90%;text-align:center}
+ .toast.show{transform:translateX(-50%) translateY(0)}
 
-  .voice-btn{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);color:#fff;padding:8px 14px;border-radius:20px;font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-  .voice-btn:active{transform:scale(.95)}
-  .voice-btn.off{background:rgba(0,0,0,.15);border-color:rgba(255,255,255,.3);opacity:.8}
+ /* 主动提醒：不用打卡，到点手机弹通知 + 大声读 */
+ .notify-banner{background:linear-gradient(135deg,#fff3e8,#ffe1c8);border:2px solid var(--orange);border-radius:18px;padding:16px;margin-bottom:16px}
+ .notify-banner h3{color:var(--orange-d);font-size:1.15rem;margin-bottom:6px}
+ .notify-banner p{font-size:.95rem;color:#7a5a3a;line-height:1.6;margin-bottom:12px}
+ .notify-banner .btn{font-size:1.15rem;padding:16px;min-height:56px}
+ .notify-state{font-size:.9rem;margin-top:10px;color:#7a5a3a;line-height:1.5}
+ .remind-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #f0ece4}
+ .remind-item:last-child{border:0}
+ .remind-time{background:var(--orange);color:#fff;border-radius:12px;padding:8px 10px;font-size:1.05rem;font-weight:900;flex-shrink:0}
+ .remind-info{flex:1}
+ .remind-info b{font-size:1.15rem}
+ .remind-info span{display:block;color:var(--muted);font-size:.9rem}
+ .remind-mask{position:fixed;inset:0;background:rgba(20,24,32,.82);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+ .remind-mask.show{display:flex;animation:fade .25s}
+ .remind-box{background:#fff;border-radius:26px;padding:28px 22px;width:100%;max-width:420px;text-align:center;border:6px solid var(--orange);box-shadow:0 16px 60px rgba(0,0,0,.45)}
+ .remind-box .bell{font-size:4rem;line-height:1;animation:shake .7s infinite alternate}
+ @keyframes shake{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+ .remind-box .r-title{font-size:2rem;font-weight:900;color:var(--red);margin:10px 0 6px}
+ .remind-box .r-detail{font-size:1.4rem;font-weight:800;margin-bottom:20px;line-height:1.5}
+ .remind-box .btn{min-height:60px;font-size:1.2rem;margin:6px 0;width:100%}
 
-  .nearby-card{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-top:16px;text-align:center}
-  .nearby-card h3{font-size:1.15rem;margin-bottom:8px}
-  .nearby-card p{color:var(--muted);font-size:.92rem;margin-bottom:14px;line-height:1.6}
-  .nearby-card .btn{display:inline-block;text-decoration:none;margin:6px 4px}
-  .nearby-card .tip{font-size:.9rem;color:#999;margin-top:12px;line-height:1.6}
-  .nearby-actions{display:flex;flex-direction:column;gap:12px;margin-top:10px}
-  .nearby-actions .btn.big{display:block;padding:16px;font-size:1.15rem;font-weight:800;border-radius:14px;text-decoration:none}
+ .voice-btn{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);color:#fff;padding:8px 14px;border-radius:20px;font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+ .voice-btn:active{transform:scale(.95)}
+ .voice-btn.off{background:rgba(0,0,0,.15);border-color:rgba(255,255,255,.3);opacity:.8}
 
-  .weather-card{background:linear-gradient(135deg,#e8f4ff,#d9ecff);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-top:16px;text-align:center;border:2px solid #bcdcff}
-  .weather-card .wcity{font-size:1.1rem;color:#3a6ea5;font-weight:700}
-  .weather-card .wtemp{font-size:3rem;font-weight:900;color:#1c4f88;margin:6px 0}
-  .weather-card .wdesc{font-size:1.25rem;font-weight:800;color:#2b6cb0}
-  .weather-card .wrange{font-size:1.05rem;color:#3a6ea5;margin-top:6px}
-  .weather-card .wadvice{font-size:1.05rem;color:#1f2430;margin-top:14px;background:#fff;border-radius:14px;padding:12px;line-height:1.6}
-  .weather-card .wtime{font-size:.85rem;color:#7a9bc0;margin-top:10px}
+ .nearby-card{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-top:16px;text-align:center}
+ .nearby-card h3{font-size:1.15rem;margin-bottom:8px}
+ .nearby-card p{color:var(--muted);font-size:.92rem;margin-bottom:14px;line-height:1.6}
+ .nearby-card .btn{display:inline-block;text-decoration:none;margin:6px 4px}
+ .nearby-card .tip{font-size:.9rem;color:#999;margin-top:12px;line-height:1.6}
+ .nearby-actions{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+ .nearby-actions .btn.big{display:block;padding:16px;font-size:1.15rem;font-weight:800;border-radius:14px;text-decoration:none}
 
-  .bp-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0ece4;font-size:.98rem}
-  .bp-item:last-child{border:0}
-  .bp-del{color:#c53030;font-size:.85rem;padding:4px 8px}
-  .ai-badge{display:inline-block;background:#e6f0fb;color:#2b6cb0;font-size:.75rem;padding:2px 8px;border-radius:8px;margin-left:6px;font-weight:600}
-  .disclaimer{background:#fff8e8;border:2px solid #f5d98c;border-radius:14px;padding:14px;font-size:.88rem;color:#8a6d1f;line-height:1.6;margin-top:12px}
-</style>
-</head>
-<body>
+ .weather-card{background:linear-gradient(135deg,#e8f4ff,#d9ecff);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-top:16px;text-align:center;border:2px solid #bcdcff}
+ .weather-card .wcity{font-size:1.1rem;color:#3a6ea5;font-weight:700}
+ .weather-card .wtemp{font-size:3rem;font-weight:900;color:#1c4f88;margin:6px 0}
+ .weather-card .wdesc{font-size:1.25rem;font-weight:800;color:#2b6cb0}
+ .weather-card .wrange{font-size:1.05rem;color:#3a6ea5;margin-top:6px}
+ .weather-card .wadvice{font-size:1.05rem;color:#1f2430;margin-top:14px;background:#fff;border-radius:14px;padding:12px;line-height:1.6}
+ .weather-card .wtime{font-size:.85rem;color:#7a9bc0;margin-top:10px}
 
-<div class="top">
-  <div class="top-row">
-    <div><div class="greet" id="greet">您好呀 👋</div><div class="date" id="date"></div></div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button class="voice-btn" id="fontBtn" onclick="cycleFont()" title="调字号" style="font-size:.82rem">🔤 字号</button>
-      <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 声音开</button>
-    </div>
-  </div>
-  <div class="time-big" id="clock">08:00</div>
-  <div class="weather" id="topWeather">☀️ 点首页"查天气"看您那里的实时天气</div>
-</div>
+ .bp-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0ece4;font-size:.98rem}
+ .bp-item:last-child{border:0}
+ .bp-del{color:#c53030;font-size:.85rem;padding:4px 8px}
+ .ai-badge{display:inline-block;background:#e6f0fb;color:#2b6cb0;font-size:.75rem;padding:2px 8px;border-radius:8px;margin-left:6px;font-weight:600}
+ .disclaimer{background:#fff8e8;border:2px solid #f5d98c;border-radius:14px;padding:14px;font-size:.88rem;color:#8a6d1f;line-height:1.6;margin-top:12px}
 
-<div class="page active" id="p-home">
-  <h2>想做点什么？</h2>
-  <p class="sub">点一下大图标，我来帮您</p>
-  <div class="grid">
-    <button class="func" onclick="go('chat')"><div class="ico c1">💬</div><div class="name">陪我聊天</div><div class="desc">真AI陪您说话</div></button>
-    <button class="func" onclick="go('health')"><div class="ico c3">⏰</div><div class="name">到点提醒</div><div class="desc">手机通知+大声提醒</div></button>
-    <button class="func" onclick="go('scam')"><div class="ico c2">🛡️</div><div class="name">反诈助手</div><div class="desc">检测可疑短信</div></button>
-    <button class="func" onclick="go('sos')"><div class="ico c4">🆘</div><div class="name">紧急求助</div><div class="desc">一键打电话求救</div></button>
-    <button class="func" onclick="getWeather()"><div class="ico c6">🌤️</div><div class="name">查天气</div><div class="desc">您那里的实时天气</div></button>
-    <button class="func" onclick="findNearby()"><div class="ico c5">📍</div><div class="name">找附近</div><div class="desc">找医院药店</div></button>
-  </div>
-  <div id="weatherResult"></div>
-  <div id="nearbyResult"></div>
-</div>
-
-<div class="page" id="p-chat">
-  <h2>💬 陪我聊天</h2>
-  <p class="sub">陪您说说话，帮您解决常见问题</p>
-  <div class="quick">
-    <button onclick="sendQuick('今天天气怎么样？')">今天天气</button>
-    <button onclick="sendQuick('陪我说说话')">陪我聊聊</button>
-    <button onclick="sendQuick('我有点孤单')">有点孤单</button>
-    <button onclick="sendQuick('怎么防诈骗')">防诈骗</button>
-  </div>
-  <div class="chat-box" id="chatBox">
-    <div class="msg ai" id="chatWelcome">您好呀！我是银龄智伴，接入了真实AI，什么都能聊～ 有什么想聊的，或者需要我帮忙的，随时告诉我 😊</div>
-  </div>
-  <div class="chat-input">
-    <input id="chatInput" placeholder="在这里打字..." onkeydown="if(event.key==='Enter')sendMsg()">
-    <button class="send" onclick="sendMsg()">发送</button>
-  </div>
-  <div class="disclaimer">💡 说实话：这里用的是<b>内置的暖心话术库</b>，能陪您聊天、回答常见手机问题，但它<b>不是真AI</b>，回复是预设的。如果你想接入真AI，可在下方填入免费AI的密钥；涉及就医、用药、钱财，请以家人和医生的意见为准。</div>
-  <div class="card" style="margin-top:12px">
-    <h3>🔑 可选：接入真AI</h3>
-    <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">有密钥的话填这里，聊天就会用真AI回复（密钥只存在您手机里）。没有就跳过，用内置陪聊一样能用。</p>
-    <input id="aiKey" type="password" placeholder="粘贴 API Key（可选）" style="width:100%;padding:12px;border:2px solid #e5e0d8;border-radius:12px;font-size:1rem" value="">
-    <button class="btn btn-block btn-blue" onclick="saveAIKey()">保存密钥</button>
-    <p id="aiKeyStatus" style="font-size:.88rem;color:var(--muted);margin-top:8px"></p>
-  </div>
-</div>
-
-<div class="page" id="p-health">
-  <h2>⏰ 到点提醒</h2>
-  <p class="sub">到时间我主动喊您，不用您来点</p>
-  <div class="notify-banner">
-    <h3>📱 装到桌面，像个软件一样用</h3>
-    <p>点下面第一个按钮，把"银龄智伴"装到手机桌面。装好后<b>桌面上多了个图标，一点就打开，没有网址栏</b>。再开启提醒，到点手机就会响。</p>
-    <button class="btn btn-block" id="installBtn" onclick="installApp()">📱 安装到手机桌面</button>
-    <button class="btn btn-block btn-blue" id="enableNotifyBtn" onclick="enableNotify()">🔔 开启到点提醒</button>
-    <button class="btn btn-block btn-green" onclick="testReminder()">▶️ 先试一下提醒</button>
-    <div class="notify-state" id="notifyState"></div>
-    <div class="notify-state" id="installState"></div>
-  </div>
-  <div class="card">
-    <h3>📋 我的提醒清单 <button class="btn" style="margin-left:auto;padding:8px 14px;font-size:.9rem" onclick="addMed()">+ 添加</button></h3>
-    <div id="medList"></div>
-  </div>
-  <div class="card">
-    <h3>🩺 血压记录</h3>
-    <div class="bp-row"><input id="bpHigh" type="number" placeholder="高压 如120"><input id="bpLow" type="number" placeholder="低压 如80"></div>
-    <button class="btn btn-block btn-blue" onclick="saveBP()">保存今天的血压</button>
-    <div id="bpHistory"></div>
-  </div>
-  <div class="card">
-    <h3>💡 健康小贴士</h3>
-    <p style="color:var(--muted)">换季温差大，记得及时添衣，多喝温水，早点休息哦～</p>
-  </div>
-  <div class="disclaimer">⚠️ 手机提醒需要：允许通知、页面保持打开、手机没静音。关掉页面或锁屏后提醒可能不响。本应用不是医疗设备，血压数据仅供参考，身体不适请及时就医。</div>
-</div>
-
-<div class="page" id="p-scam">
-  <h2>🛡️ 反诈助手</h2>
-  <p class="sub">把可疑短信复制进来，我帮您看看</p>
-  <div class="card">
-    <h3>📝 粘贴可疑短信</h3>
-    <textarea class="scam-input" id="scamText" placeholder="把收到的短信内容复制粘贴到这里，然后点下面的检测按钮…"></textarea>
-    <button class="btn btn-block" onclick="detectScam()">🔍 帮我检测这条短信</button>
-  </div>
-  <p class="sub" style="margin:16px 0 8px">或者点下面的例子试试：</p>
-  <div class="scam-opt" onclick="fillScam('police')">📱 冒充公检法：「你涉嫌违法，请把钱转到安全账户配合调查」</div>
-  <div class="scam-opt" onclick="fillScam('prize')">🎁 虚假中奖：「恭喜你中奖10万元！点击链接填写信息领奖」</div>
-  <div class="scam-opt" onclick="fillScam('friend')">👤 冒充熟人：「我是老张，换了新号码，急用钱借我5000」</div>
-  <div class="result" id="scamResult"></div>
-  <div class="disclaimer">🛡️ 检测基于常见诈骗话术规则，仅供参考。拿不准时，一律不要转账、不要点链接、不要给验证码，先打电话给家人或拨打 96110 反诈专线核实。</div>
-</div>
-
-<div class="page" id="p-sos" style="text-align:center">
-  <h2>🆘 紧急求助</h2>
-  <p class="sub">遇到紧急情况，点下面的大按钮</p>
-  <div class="sos-big">SOS</div>
-  <a class="help-btn help-red" href="tel:120">🚑 打 120 急救电话</a>
-  <a class="help-btn help-red" href="tel:110" style="background:linear-gradient(135deg,#e05353,#c93b3b)">🚓 打 110 报警电话</a>
-  <a class="help-btn help-blue" id="sosFamily" href="#" onclick="return callFamily()">📞 打电话给家人</a>
-  <button class="help-btn help-orange" onclick="shareLocation()">📍 把我的位置发给家人</button>
-  <div class="disclaimer" style="text-align:left">⚠️ 请如实说明：这个应用<b>无法自动通知家人或社区</b>。遇到危险，最可靠的是<b>直接打电话</b>。上面的按钮会真的拨打电话、真的复制位置信息，需要您在手机上确认。"发位置"会把您的定位链接复制到手机剪贴板，您再粘贴发给家人。</div>
-</div>
-
-<button class="sos" onclick="go('sos')" title="紧急求助">SOS</button>
-
-<div class="tabbar">
-  <button class="tab on" data-p="home" onclick="go('home')"><span class="ti">🏠</span><span class="tl">首页</span></button>
-  <button class="tab" data-p="chat" onclick="go('chat')"><span class="ti">💬</span><span class="tl">聊天</span></button>
-  <button class="tab" data-p="health" onclick="go('health')"><span class="ti">⏰</span><span class="tl">提醒</span></button>
-  <button class="tab" data-p="scam" onclick="go('scam')"><span class="ti">🛡️</span><span class="tl">反诈</span></button>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<!-- 到点提醒：全屏大字，老人一眼就看见 -->
-<div class="remind-mask" id="remindModal">
-  <div class="remind-box">
-    <div class="bell">⏰</div>
-    <div class="r-title" id="remindTitle">时间到啦！</div>
-    <div class="r-detail" id="remindDetail"></div>
-    <button class="btn" onclick="reSpeakReminder()">🔊 再读一遍</button>
-    <button class="btn btn-blue" onclick="closeReminder()">✅ 我知道了</button>
-  </div>
-</div>
-
-<script>
+/* ===== v2.5 安装引导（App 内置窗口专用） ===== */
+#installModal .remind-box{max-height:94vh;overflow-y:auto}
+.ih-btn.alert{background:#d92d20;box-shadow:0 6px 16px rgba(217,45,32,.35)}
+.why{background:#fff4e8;border:2px solid #ffd0a8;border-radius:14px;padding:13px;font-size:.98rem;line-height:1.7;color:#7a3d10}
+.why b{color:#c0392b}
+.ill{margin:10px 0 2px}
+.steps{margin:10px 0 0;padding-left:20px;font-size:.98rem;line-height:1.75}
+.steps li{margin-bottom:7px}
+.steps b{color:#b8470a}
+.im-foot{position:sticky;bottom:-6px;background:#fff;padding-top:8px}
+.im-links{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:.92rem;color:#7a7268}
+.im-links a{color:#5a5145;text-decoration:underline}
+.urlbox{background:#f4f1ea;border:1px dashed #c9c0ad;border-radius:10px;padding:9px;font-size:.78rem;color:#5a5145;word-break:break-all;margin-top:10px;text-align:center}
+</style></head><body><div class="top"><div class="top-row"><div><div class="greet" id="greet">您好呀</div><div class="date" id="date"></div></div><div style="display:flex;gap:8px;align-items:center"><button class="voice-btn" id="fontBtn" onclick="cycleFont()" title="调字号" style="font-size:.82rem">字号</button><button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">声音开</button></div></div><div class="time-big" id="clock">08:00</div><div class="weather" id="topWeather"> 点首页"查天气"看您那里的实时天气</div></div><div class="page active" id="p-home"><!-- 首页顶部：装到桌面引导（最显眼位置） --><div class="install-hero" id="installHero"><div class="ih-title" id="ihTitle">把它装到手机桌面</div><div class="ih-desc" id="ihDesc">装好后像微信一样是个独立软件：桌面上有个图标，一点就开，到点手机还会提醒您</div><button class="ih-btn" id="ihBtn" onclick="installApp()">点这里装到桌面</button><div class="ih-state" id="installHeroState"></div></div><h2>想做点什么？</h2><p class="sub">点一下大图标，我来帮您</p><div class="grid"><button class="func" onclick="go('chat')"><div class="ico c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></div><div class="name">陪我聊天</div><div class="desc">真AI陪您说话</div></button><button class="func" onclick="go('health')"><div class="ico c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div class="name">到点提醒</div><div class="desc">手机通知+大声提醒</div></button><button class="func" onclick="go('scam')"><div class="ico c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="name">反诈助手</div><div class="desc">检测可疑短信</div></button><button class="func" onclick="go('sos')"><div class="ico c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v5M12 17h.01"/></svg></div><div class="name">紧急求助</div><div class="desc">一键打电话求救</div></button><button class="func" onclick="getWeather()"><div class="ico c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.5 3.5l1.4 1.4M11 5l-1.4 1.4"/><path d="M6 19a4 4 0 0 1 4-4h6a3.5 3.5 0 0 1 0 7H9a3 3 0 0 1-3-3z"/></svg></div><div class="name">查天气</div><div class="desc">您那里的实时天气</div></button><button class="func" onclick="findNearby()"><div class="ico c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="name">找附近</div><div class="desc">找医院药店</div></button></div><div id="weatherResult"></div><div id="nearbyResult"></div></div><div class="page" id="p-chat"><h2> 陪我聊天</h2><p class="sub">陪您说说话，帮您解决常见问题</p><div class="quick"><button onclick="sendQuick('今天天气怎么样？')">今天天气</button><button onclick="sendQuick('陪我说说话')">陪我聊聊</button><button onclick="sendQuick('我有点孤单')">有点孤单</button><button onclick="sendQuick('怎么防诈骗')">防诈骗</button></div><div class="chat-box" id="chatBox"><div class="msg ai" id="chatWelcome">您好呀！我是银龄智伴，接入了真实AI，什么都能聊～ 有什么想聊的，或者需要我帮忙的，随时告诉我 </div></div><div class="chat-input"><input id="chatInput" placeholder="在这里打字..." onkeydown="if(event.key==='Enter')sendMsg()"><button class="send" onclick="sendMsg()">发送</button></div><div class="disclaimer"> 说实话：这里用的是<b>内置的暖心话术库</b>，能陪您聊天、回答常见手机问题，但它<b>不是真AI</b>，回复是预设的。如果你想接入真AI，可在下方填入免费AI的密钥；涉及就医、用药、钱财，请以家人和医生的意见为准。</div><div class="card" style="margin-top:12px"><h3> 可选：接入真AI</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">有密钥的话填这里，聊天就会用真AI回复（密钥只存在您手机里）。没有就跳过，用内置陪聊一样能用。</p><input id="aiKey" type="password" placeholder="粘贴 API Key（可选）" style="width:100%;padding:12px;border:2px solid #e5e0d8;border-radius:12px;font-size:1rem" value=""><button class="btn btn-block btn-blue" onclick="saveAIKey()">保存密钥</button><p id="aiKeyStatus" style="font-size:.88rem;color:var(--muted);margin-top:8px"></p></div></div><div class="page" id="p-health"><h2> 到点提醒</h2><p class="sub">到时间我主动喊您，不用您来点</p><div class="notify-banner"><h3> 装到桌面，像个软件一样用</h3><p>点下面第一个按钮，把"银龄智伴"装到手机桌面。装好后<b>桌面上多了个图标，一点就打开，没有网址栏</b>。再开启提醒，到点手机就会响。</p><button class="btn btn-block" id="installBtn" onclick="installApp()"> 安装到手机桌面</button><button class="btn btn-block btn-blue" id="enableNotifyBtn" onclick="enableNotify()"> 开启到点提醒</button><button class="btn btn-block btn-green" onclick="testReminder()"> 先试一下提醒</button><div class="notify-state" id="notifyState"></div><div class="notify-state" id="installState"></div></div><div class="card"><h3> 我的提醒清单 <button class="btn" style="margin-left:auto;padding:8px 14px;font-size:.9rem" onclick="addMed()">+ 添加</button></h3><div id="medList"></div></div><div class="card"><h3> 血压记录</h3><div class="bp-row"><input id="bpHigh" type="number" placeholder="高压 如120"><input id="bpLow" type="number" placeholder="低压 如80"></div><button class="btn btn-block btn-blue" onclick="saveBP()">保存今天的血压</button><div id="bpHistory"></div></div><div class="card"><h3> 健康小贴士</h3><p style="color:var(--muted)">换季温差大，记得及时添衣，多喝温水，早点休息哦～</p></div><div class="disclaimer"> 手机提醒需要：允许通知、页面保持打开、手机没静音。关掉页面或锁屏后提醒可能不响。本应用不是医疗设备，血压数据仅供参考，身体不适请及时就医。</div></div><div class="page" id="p-scam"><h2> 反诈助手</h2><p class="sub">把可疑短信复制进来，我帮您看看</p><div class="card"><h3> 粘贴可疑短信</h3><textarea class="scam-input" id="scamText" placeholder="把收到的短信内容复制粘贴到这里，然后点下面的检测按钮…"></textarea><button class="btn btn-block" onclick="detectScam()"> 帮我检测这条短信</button></div><p class="sub" style="margin:16px 0 8px">或者点下面的例子试试：</p><div class="scam-opt" onclick="fillScam('police')"> 冒充公检法：「你涉嫌违法，请把钱转到安全账户配合调查」</div><div class="scam-opt" onclick="fillScam('prize')"> 虚假中奖：「恭喜你中奖10万元！点击链接填写信息领奖」</div><div class="scam-opt" onclick="fillScam('friend')"> 冒充熟人：「我是老张，换了新号码，急用钱借我5000」</div><div class="result" id="scamResult"></div><div class="disclaimer"> 检测基于常见诈骗话术规则，仅供参考。拿不准时，一律不要转账、不要点链接、不要给验证码，先打电话给家人或拨打 96110 反诈专线核实。</div></div><div class="page" id="p-sos" style="text-align:center"><h2> 紧急求助</h2><p class="sub">遇到紧急情况，点下面的大按钮</p><div class="sos-big">SOS</div><a class="help-btn help-red" href="tel:120"> 打 120 急救电话</a><a class="help-btn help-red" href="tel:110" style="background:linear-gradient(135deg,#e05353,#c93b3b)"> 打 110 报警电话</a><a class="help-btn help-blue" id="sosFamily" href="#" onclick="return callFamily()"> 打电话给家人</a><button class="help-btn help-orange" onclick="shareLocation()"> 把我的位置发给家人</button><div class="disclaimer" style="text-align:left"> 请如实说明：这个应用<b>无法自动通知家人或社区</b>。遇到危险，最可靠的是<b>直接打电话</b>。上面的按钮会真的拨打电话、真的复制位置信息，需要您在手机上确认。"发位置"会把您的定位链接复制到手机剪贴板，您再粘贴发给家人。</div></div><button class="sos" onclick="go('sos')" title="紧急求助">SOS</button><div class="tabbar"><button class="tab on" data-p="home" onclick="go('home')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="tl">首页</span></button><button class="tab" data-p="chat" onclick="go('chat')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></span><span class="tl">聊天</span></button><button class="tab" data-p="health" onclick="go('health')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tl">提醒</span></button><button class="tab" data-p="scam" onclick="go('scam')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tl">反诈</span></button></div><div class="toast" id="toast"></div><!-- 安装引导（v2.5）：真按钮 + Safari 底栏示意图 -->
+<div id="safariIll" style="display:none"><svg viewBox="0 0 340 160" height="152" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:272px;display:block;margin:0 auto">
+<rect x="8" y="4" width="324" height="112" rx="18" fill="#fff" stroke="#d9d2c4" stroke-width="2"/>
+<rect x="28" y="20" width="118" height="10" rx="5" fill="#ece5d8"/>
+<rect x="28" y="38" width="196" height="8" rx="4" fill="#f3eee3"/>
+<rect x="8" y="86" width="324" height="30" fill="#f6f2ea"/>
+<line x1="8" y1="86" x2="332" y2="86" stroke="#e3dbcb" stroke-width="1.5"/>
+<path d="M52 95 L40 101 L52 107" fill="none" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 95 L96 101 L84 107" fill="none" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 95 v13 h12 v-13" fill="none" stroke="#1c1c1e" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M170 99 V86" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M165.4 90.6 L170 86 L174.6 90.6" fill="none" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="170" cy="97" r="25" fill="none" stroke="#e02b20" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M234 94 h14 v14 h-14 z" fill="none" stroke="#9aa3ad" stroke-width="2.4"/>
+<rect x="286" y="93" width="12" height="12" rx="2" fill="none" stroke="#9aa3ad" stroke-width="2.4"/>
+<text x="170" y="140" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#e02b20">点屏幕最下面中间这个按钮</text>
+<text x="170" y="156" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#5a5145">再往下找「添加到主屏幕」</text>
+</svg></div>
+<div class="remind-mask" id="installModal"><div class="remind-box" style="text-align:left">
+<div class="r-title" style="text-align:center;font-size:1.22rem">装到手机桌面</div>
+<div id="installModalBody" style="color:var(--text);margin:10px 0 4px"></div>
+<div class="im-foot"><button class="btn" id="imCopy" onclick="copySiteUrl()" style="background:#d92d20;font-size:1.08rem;margin:0">复制网址（点了就复制好）</button><div class="im-links"><a onclick="openInSafari()">用 Safari 打开</a><span>·</span><a onclick="closeInstallModal()">先关掉</a></div></div>
+</div></div>
+<!-- 到点提醒：全屏大字，老人一眼就看见 --><div class="remind-mask" id="remindModal"><div class="remind-box"><div class="bell"></div><div class="r-title" id="remindTitle">时间到啦！</div><div class="r-detail" id="remindDetail"></div><button class="btn" onclick="reSpeakReminder()"> 再读一遍</button><button class="btn btn-blue" onclick="closeReminder()"> 我知道了</button></div></div><script>
 /* ============================================================
-   银龄智伴 v2.0 —— 从原型到可用的重构版
-   原则：每个按钮都是真的，不做假功能；数据本地持久化；边界如实说明
-   ============================================================ */
+ 银龄智伴 v2.0 —— 从原型到可用的重构版
+ 原则：每个按钮都是真的，不做假功能；数据本地持久化；边界如实说明
+ ============================================================ */
 
 /* ---------- 通用工具 ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function store(k,v){ if(v===undefined){ try{return localStorage.getItem(k);}catch(e){return null;} } try{localStorage.setItem(k,v);}catch(e){} }
 var toastTimer;
 function toast(msg){
-  var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},3500);
-  speak(msg);
+ var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},3500);
+ speak(msg);
 }
 function go(p){
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
-  document.getElementById('p-'+p).classList.add('active');
-  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.p===p);});
-  window.scrollTo(0,0);
-  if(p==='health') renderHealth();
-  if(p==='sos') updateSOSFamily();
+ document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+ document.getElementById('p-'+p).classList.add('active');
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.p===p);});
+ window.scrollTo(0,0);
+ if(p==='health') renderHealth();
+ if(p==='sos') updateSOSFamily();
 }
 
 /* ---------- 语音播报 ---------- */
 var voiceOn = store('voiceOn') !== 'off';
 function updateVoiceBtn(){
-  var b=document.getElementById('voiceBtn');
-  b.textContent = voiceOn ? '🔊 声音开' : '🔇 声音关';
-  b.classList.toggle('off', !voiceOn);
+ var b=document.getElementById('voiceBtn');
+ b.textContent = voiceOn ? '声音开' : '声音关';
+ b.classList.toggle('off', !voiceOn);
 }
 updateVoiceBtn();
 function toggleVoice(){
-  voiceOn=!voiceOn;
-  store('voiceOn', voiceOn?'on':'off');
-  updateVoiceBtn();
-  if(voiceOn) speak('语音播报已经打开，我会把内容读给您听');
-  else if(window.speechSynthesis) window.speechSynthesis.cancel();
+ voiceOn=!voiceOn;
+ store('voiceOn', voiceOn?'on':'off');
+ updateVoiceBtn();
+ if(voiceOn) speak('语音播报已经打开，我会把内容读给您听');
+ else if(window.speechSynthesis) window.speechSynthesis.cancel();
 }
 function speak(text, force){
-  if(!voiceOn && !force) return;
-  if(!('speechSynthesis' in window)) return;
-  try{
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,'').replace(/[☀️🌤️📍🏥💊🛡️🆘💬🔊🔇✅⚠️🚑🚓📞📋💡🔍]/g,''));
-    u.lang='zh-CN'; u.rate=0.82; u.pitch=1.05; u.volume=1;
-    var vs=window.speechSynthesis.getVoices();
-    var prefer=['Ting-Ting','Tingting','Xiaoxiao','Yaoyao','Huihui','Google 普通话','Microsoft Huihui'];
-    var chosen=null;
-    for(var p=0;p<prefer.length && !chosen;p++){
-      for(var i=0;i<vs.length;i++){ if(vs[i].name && vs[i].name.indexOf(prefer[p])>=0){ chosen=vs[i]; break; } }
-    }
-    if(!chosen){ for(var i=0;i<vs.length;i++){ if(vs[i].lang && vs[i].lang.indexOf('zh')>=0){ chosen=vs[i]; break; } } }
-    if(chosen) u.voice=chosen;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+ if(!voiceOn && !force) return;
+ if(!('speechSynthesis' in window)) return;
+ try{
+ window.speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,'').replace(/[☀️🌤️📍🏥💊🛡️🆘💬🔊🔇✅⚠️🚑🚓📞📋💡🔍]/g,''));
+ u.lang='zh-CN'; u.rate=0.82; u.pitch=1.05; u.volume=1;
+ var vs=window.speechSynthesis.getVoices();
+ var prefer=['Ting-Ting','Tingting','Xiaoxiao','Yaoyao','Huihui','Google 普通话','Microsoft Huihui'];
+ var chosen=null;
+ for(var p=0;p<prefer.length && !chosen;p++){
+ for(var i=0;i<vs.length;i++){ if(vs[i].name && vs[i].name.indexOf(prefer[p])>=0){ chosen=vs[i]; break; } }
+ }
+ if(!chosen){ for(var i=0;i<vs.length;i++){ if(vs[i].lang && vs[i].lang.indexOf('zh')>=0){ chosen=vs[i]; break; } } }
+ if(chosen) u.voice=chosen;
+ window.speechSynthesis.speak(u);
+ }catch(e){}
 }
 if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged=function(){}; }
 
@@ -347,345 +245,345 @@ if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged=function
 var fontLevel = parseInt(store('fontLevel')||'1',10);
 if(fontLevel<1||fontLevel>3) fontLevel=1;
 function applyFont(){
-  document.body.classList.remove('fs2','fs3');
-  if(fontLevel===2) document.body.classList.add('fs2');
-  if(fontLevel===3) document.body.classList.add('fs3');
-  var b=document.getElementById('fontBtn');
-  if(b) b.textContent=['🔤 字号','🔤 较大','🔤 最大'][fontLevel-1];
+ document.body.classList.remove('fs2','fs3');
+ if(fontLevel===2) document.body.classList.add('fs2');
+ if(fontLevel===3) document.body.classList.add('fs3');
+ var b=document.getElementById('fontBtn');
+ if(b) b.textContent=['字号','较大','最大'][fontLevel-1];
 }
 function cycleFont(){
-  fontLevel = fontLevel>=3 ? 1 : fontLevel+1;
-  store('fontLevel',String(fontLevel));
-  applyFont();
-  speak('字号已调到'+['标准','较大','最大'][fontLevel-1]);
+ fontLevel = fontLevel>=3 ? 1 : fontLevel+1;
+ store('fontLevel',String(fontLevel));
+ applyFont();
+ speak('字号已调到'+['标准','较大','最大'][fontLevel-1]);
 }
 applyFont();
 
 /* ---------- 时钟 ---------- */
 function tick(){
-  var now=new Date();
-  document.getElementById('clock').textContent=now.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});
-  document.getElementById('date').textContent=now.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
-  var h=now.getHours();
-  document.getElementById('greet').textContent=(h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好')+'呀 👋';
-  checkMedReminder(now);
+ var now=new Date();
+ document.getElementById('clock').textContent=now.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});
+ document.getElementById('date').textContent=now.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+ var h=now.getHours();
+ document.getElementById('greet').textContent=(h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好')+'呀';
+ checkMedReminder(now);
 }
 setInterval(tick,1000); // tick() 在脚本末尾统一调用，避免变量初始化顺序问题
 
 /* ---------- P0-1: SOS 真拨号真求助 ---------- */
 function getFamilyPhone(){ return store('familyPhone')||''; }
 function updateSOSFamily(){
-  var a=document.getElementById('sosFamily');
-  var f=getFamilyPhone();
-  if(f){ a.href='tel:'+f; a.textContent='📞 打给家人 ('+f+')'; a.onclick=null; }
-  else { a.href='#'; a.textContent='📞 点这里设置家人电话'; a.onclick=function(e){e.preventDefault();setFamilyPhone();return false;}; }
+ var a=document.getElementById('sosFamily');
+ var f=getFamilyPhone();
+ if(f){ a.href='tel:'+f; a.textContent=' 打给家人 ('+f+')'; a.onclick=null; }
+ else { a.href='#'; a.textContent=' 点这里设置家人电话'; a.onclick=function(e){e.preventDefault();setFamilyPhone();return false;}; }
 }
 function callFamily(){
-  var f=getFamilyPhone();
-  if(!f){ setFamilyPhone(); return false; }
-  return true;
+ var f=getFamilyPhone();
+ if(!f){ setFamilyPhone(); return false; }
+ return true;
 }
 function setFamilyPhone(){
-  var p=prompt('请输入家人的电话号码（设置后，一键就能打给家人）:',getFamilyPhone());
-  if(p && p.replace(/[^0-9]/g,'').length>=7){
-    store('familyPhone',p.trim());
-    toast('✅ 家人电话已设置');
-    updateSOSFamily();
-  } else if(p!==null){ toast('号码不太对，请重新设置'); }
+ var p=prompt('请输入家人的电话号码（设置后，一键就能打给家人）:',getFamilyPhone());
+ if(p && p.replace(/[^0-9]/g,'').length>=7){
+ store('familyPhone',p.trim());
+ toast(' 家人电话已设置');
+ updateSOSFamily();
+ } else if(p!==null){ toast('号码不太对，请重新设置'); }
 }
 function shareLocation(){
-  if(!navigator.geolocation){ toast('您的浏览器不支持定位'); return; }
-  toast('正在获取您的位置…');
-  navigator.geolocation.getCurrentPosition(function(pos){
-    var lat=pos.coords.latitude.toFixed(6), lng=pos.coords.longitude.toFixed(6);
-    var mapUrl='https://uri.amap.com/marker?position='+lng+','+lat+'&name=我的位置&src=yinlingzhiban&coordinate=gaode';
-    var text='【我的位置】银龄智伴定位：'+mapUrl+' （纬度'+lat+' 经度'+lng+'）';
-    copyText(text).then(function(){
-      toast('✅ 位置已复制，请粘贴发给家人');
-      speak('位置已经复制好了，请把它粘贴到微信或者短信，发给家人。');
-    }).catch(function(){ prompt('请手动复制这个位置链接：',text); });
-  },function(){ toast('定位失败，请检查手机定位开关'); },
-  {enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+ if(!navigator.geolocation){ toast('您的浏览器不支持定位'); return; }
+ toast('正在获取您的位置…');
+ navigator.geolocation.getCurrentPosition(function(pos){
+ var lat=pos.coords.latitude.toFixed(6), lng=pos.coords.longitude.toFixed(6);
+ var mapUrl='https://uri.amap.com/marker?position='+lng+','+lat+'&name=我的位置&src=yinlingzhiban&coordinate=gaode';
+ var text='【我的位置】银龄智伴定位：'+mapUrl+' （纬度'+lat+' 经度'+lng+'）';
+ copyText(text).then(function(){
+ toast(' 位置已复制，请粘贴发给家人');
+ speak('位置已经复制好了，请把它粘贴到微信或者短信，发给家人。');
+ }).catch(function(){ prompt('请手动复制这个位置链接：',text); });
+ },function(){ toast('定位失败，请检查手机定位开关'); },
+ {enableHighAccuracy:true,timeout:10000,maximumAge:60000});
 }
 function copyText(text){
-  if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
-  return new Promise(function(resolve,reject){
-    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
-    document.body.appendChild(ta);ta.select();
-    try{ var ok=document.execCommand('copy'); document.body.removeChild(ta); ok?resolve():reject(); }
-    catch(e){ document.body.removeChild(ta); reject(e); }
-  });
+ if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+ return new Promise(function(resolve,reject){
+ var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.select();
+ try{ var ok=document.execCommand('copy'); document.body.removeChild(ta); ok?resolve():reject(); }
+ catch(e){ document.body.removeChild(ta); reject(e); }
+ });
 }
 
 /* ---------- P0-2: 反诈助手 —— 真实规则检测 ---------- */
 // 诈骗特征规则库：每条 = {名, 权重, 正则, 说明}
 var SCAM_RULES=[
-  {n:'安全账户话术',w:40,re:/安全账户|资金核查|配合调查.*转账|验证资金/,d:'"安全账户"是公检法诈骗的经典话术，正规机关绝不会要求转账到所谓安全账户。'},
-  {n:'冒充公检法',w:30,re:/公检法|检察院|法院.*传票|涉嫌洗钱|通缉令/,d:'冒充公检法要求转账是高风险诈骗，公检法不会电话办案要求转账。'},
-  {n:'中奖先交钱',w:35,re:/中奖|获奖.*(手续费|税费|保证金)|先交.*(费|税)|领取奖金.*(卡号|密码)/,d:'先交钱才能领奖，几乎都是骗局。正规中奖不会要求先付款。'},
-  {n:'点击链接填信息',w:25,re:/点击链接|点此领取|填写.*(身份证|银行卡|密码|验证码)|登录.*验证/,d:'陌生链接不要点，更不要在链接里填身份证、银行卡、密码、验证码。'},
-  {n:'索要验证码',w:40,re:/验证码|短信码|动态密码|把.*码.*给我|告诉我.*密码/,d:'任何索要短信验证码的都是诈骗，验证码绝不能告诉别人。'},
-  {n:'冒充熟人借钱',w:20,re:/我是.*(老|小)[^，。]{0,4}|换了个号码|新号码.*我|急用钱.*借|借我.*(元|钱)/,d:'自称熟人换号借钱，务必打电话给本人核实，不要直接转账。'},
-  {n:'紧急催促',w:15,re:/紧急|马上|立刻|限时|过期作废|最后一.*机会/,d:'制造紧急气氛催你马上行动，是诈骗常用手段，越急越要冷静。'},
-  {n:'外地号码/陌生号',w:8,re:/^(0|1[3-9]\d)[^]{0,3}.*(中奖|转账|借款|账户)/,d:'陌生号码发来的涉及钱款的信息，一律先核实。'},
-  {n:'威胁恐吓',w:25,re:/逮捕|拘留|冻结.*账户|上门|报警抓你|征信.*黑/,d:'用威胁恐吓逼你转账，是典型诈骗话术，不要慌，先挂断。'},
-  {n:'低价诱惑',w:15,re:/免费领|0元|一折|超低价|内部价|秒杀.*(限额|名额)/,d:'异常低价、免费领往往是诱导，小心背后有陷阱。'},
-  {n:'投资高回报',w:30,re:/稳赚|高收益|保本|内幕消息|带 you|带你.*赚钱|投资.*翻倍/,d:'承诺稳赚高回报的投资多是骗局，天上不会掉馅饼。'}
+ {n:'安全账户话术',w:40,re:/安全账户|资金核查|配合调查.*转账|验证资金/,d:'"安全账户"是公检法诈骗的经典话术，正规机关绝不会要求转账到所谓安全账户。'},
+ {n:'冒充公检法',w:30,re:/公检法|检察院|法院.*传票|涉嫌洗钱|通缉令/,d:'冒充公检法要求转账是高风险诈骗，公检法不会电话办案要求转账。'},
+ {n:'中奖先交钱',w:35,re:/中奖|获奖.*(手续费|税费|保证金)|先交.*(费|税)|领取奖金.*(卡号|密码)/,d:'先交钱才能领奖，几乎都是骗局。正规中奖不会要求先付款。'},
+ {n:'点击链接填信息',w:25,re:/点击链接|点此领取|填写.*(身份证|银行卡|密码|验证码)|登录.*验证/,d:'陌生链接不要点，更不要在链接里填身份证、银行卡、密码、验证码。'},
+ {n:'索要验证码',w:40,re:/验证码|短信码|动态密码|把.*码.*给我|告诉我.*密码/,d:'任何索要短信验证码的都是诈骗，验证码绝不能告诉别人。'},
+ {n:'冒充熟人借钱',w:20,re:/我是.*(老|小)[^，。]{0,4}|换了个号码|新号码.*我|急用钱.*借|借我.*(元|钱)/,d:'自称熟人换号借钱，务必打电话给本人核实，不要直接转账。'},
+ {n:'紧急催促',w:15,re:/紧急|马上|立刻|限时|过期作废|最后一.*机会/,d:'制造紧急气氛催你马上行动，是诈骗常用手段，越急越要冷静。'},
+ {n:'外地号码/陌生号',w:8,re:/^(0|1[3-9]\d)[^]{0,3}.*(中奖|转账|借款|账户)/,d:'陌生号码发来的涉及钱款的信息，一律先核实。'},
+ {n:'威胁恐吓',w:25,re:/逮捕|拘留|冻结.*账户|上门|报警抓你|征信.*黑/,d:'用威胁恐吓逼你转账，是典型诈骗话术，不要慌，先挂断。'},
+ {n:'低价诱惑',w:15,re:/免费领|0元|一折|超低价|内部价|秒杀.*(限额|名额)/,d:'异常低价、免费领往往是诱导，小心背后有陷阱。'},
+ {n:'投资高回报',w:30,re:/稳赚|高收益|保本|内幕消息|带 you|带你.*赚钱|投资.*翻倍/,d:'承诺稳赚高回报的投资多是骗局，天上不会掉馅饼。'}
 ];
 var scamExamples={
-  police:'你涉嫌洗钱犯罪，现将对你进行资金核查，请把钱转到安全账户配合调查，否则马上逮捕你！',
-  prize:'恭喜你中奖10万元！请点击链接 http://xxx.prize-win.com 填写身份证和银行卡信息领取奖金，需先交手续费500元。',
-  friend:'我是老张，我换了个新号码，现在急用钱，借我5000元转到这个卡号，回头还你。'
+ police:'你涉嫌洗钱犯罪，现将对你进行资金核查，请把钱转到安全账户配合调查，否则马上逮捕你！',
+ prize:'恭喜你中奖10万元！请点击链接 http://xxx.prize-win.com 填写身份证和银行卡信息领取奖金，需先交手续费500元。',
+ friend:'我是老张，我换了个新号码，现在急用钱，借我5000元转到这个卡号，回头还你。'
 };
 function fillScam(type){
-  document.getElementById('scamText').value=scamExamples[type]||'';
-  document.getElementById('scamText').scrollIntoView({behavior:'smooth',block:'center'});
-  toast('已填入例子，点"帮我检测"试试');
+ document.getElementById('scamText').value=scamExamples[type]||'';
+ document.getElementById('scamText').scrollIntoView({behavior:'smooth',block:'center'});
+ toast('已填入例子，点"帮我检测"试试');
 }
 function detectScam(){
-  var text=document.getElementById('scamText').value.trim();
-  var r=document.getElementById('scamResult');
-  if(!text){ toast('请先粘贴要检测的短信内容'); return; }
-  var hits=[], score=0;
-  SCAM_RULES.forEach(function(rule){
-    if(rule.re.test(text)){ hits.push(rule); score+=rule.w; }
-  });
-  score=Math.min(100,score);
-  // 把命中的关键词高亮
-  var marked=esc(text);
-  hits.forEach(function(h){
-    try{
-      var kw=h.re.source.replace(/\\|[^)]/g,'').split('|')[0].replace(/[^一-龥A-Za-z0-9]/g,'');
-      if(kw && marked.indexOf(kw)>=0) marked=marked.split(kw).join('<span class="hit">'+kw+'</span>');
-    }catch(e){}
-  });
-  var level, cls, advice;
-  if(score>=55){ level='⚠️ 高风险：很像诈骗'; cls=''; advice='千万别转账、别点链接、别填验证码！直接删除，或拨打 96110 反诈专线核实。'; }
-  else if(score>=25){ level='⚠️ 有可疑：请小心'; cls=''; advice='有多处可疑点，先不要转账或回复，打电话给家人或本人核实清楚再说。'; }
-  else if(hits.length>0){ level='ℹ️ 略有可疑：留个心眼'; cls='safe'; advice='只有少量可疑迹象，保持警惕，涉及钱财务必先核实。'; }
-  else{ level='✓ 暂未发现明显诈骗特征'; cls='safe'; advice='这段文字没有命中常见诈骗话术，但仍要提醒：任何要你转账、点链接、给验证码的，都要先核实。'; }
-  var html='<div class="risk">'+level+'</div>';
-  html+='<p style="margin-bottom:10px;font-size:.9rem;color:#888">风险分：'+score+' / 100</p>';
-  if(hits.length){
-    html+='<h3>发现这些问题：</h3><ul>';
-    hits.forEach(function(h){ html+='<li><b>'+h.n+'</b>：'+h.d+'</li>'; });
-    html+='</ul>';
-  }
-  html+='<p style="margin-top:12px;background:#fff;padding:12px;border-radius:12px"><b>💡 建议：</b>'+advice+'</p>';
-  html+='<details style="margin-top:12px;font-size:.88rem"><summary>查看检测到的原文（高亮为可疑词）</summary><p style="margin-top:8px;background:#fff;padding:10px;border-radius:10px;line-height:1.7">'+marked+'</p></details>';
-  r.className='result show '+cls;
-  r.innerHTML=html;
-  r.scrollIntoView({behavior:'smooth',block:'nearest'});
-  speak(level.replace(/[⚠️✓ℹ️]/g,'')+'。'+advice);
+ var text=document.getElementById('scamText').value.trim();
+ var r=document.getElementById('scamResult');
+ if(!text){ toast('请先粘贴要检测的短信内容'); return; }
+ var hits=[], score=0;
+ SCAM_RULES.forEach(function(rule){
+ if(rule.re.test(text)){ hits.push(rule); score+=rule.w; }
+ });
+ score=Math.min(100,score);
+ // 把命中的关键词高亮
+ var marked=esc(text);
+ hits.forEach(function(h){
+ try{
+ var kw=h.re.source.replace(/\\|[^)]/g,'').split('|')[0].replace(/[^一-龥A-Za-z0-9]/g,'');
+ if(kw && marked.indexOf(kw)>=0) marked=marked.split(kw).join('<span class="hit">'+kw+'</span>');
+ }catch(e){}
+ });
+ var level, cls, advice;
+ if(score>=55){ level=' 高风险：很像诈骗'; cls=''; advice='千万别转账、别点链接、别填验证码！直接删除，或拨打 96110 反诈专线核实。'; }
+ else if(score>=25){ level=' 有可疑：请小心'; cls=''; advice='有多处可疑点，先不要转账或回复，打电话给家人或本人核实清楚再说。'; }
+ else if(hits.length>0){ level=' 略有可疑：留个心眼'; cls='safe'; advice='只有少量可疑迹象，保持警惕，涉及钱财务必先核实。'; }
+ else{ level=' 暂未发现明显诈骗特征'; cls='safe'; advice='这段文字没有命中常见诈骗话术，但仍要提醒：任何要你转账、点链接、给验证码的，都要先核实。'; }
+ var html='<div class="risk">'+level+'</div>';
+ html+='<p style="margin-bottom:10px;font-size:.9rem;color:#888">风险分：'+score+' / 100</p>';
+ if(hits.length){
+ html+='<h3>发现这些问题：</h3><ul>';
+ hits.forEach(function(h){ html+='<li><b>'+h.n+'</b>：'+h.d+'</li>'; });
+ html+='</ul>';
+ }
+ html+='<p style="margin-top:12px;background:#fff;padding:12px;border-radius:12px"><b> 建议：</b>'+advice+'</p>';
+ html+='<details style="margin-top:12px;font-size:.88rem"><summary>查看检测到的原文（高亮为可疑词）</summary><p style="margin-top:8px;background:#fff;padding:10px;border-radius:10px;line-height:1.7">'+marked+'</p></details>';
+ r.className='result show '+cls;
+ r.innerHTML=html;
+ r.scrollIntoView({behavior:'smooth',block:'nearest'});
+ speak(level.replace(/[⚠️✓ℹ️]/g,'')+'。'+advice);
 }
 
 /* ---------- P0-3: 聊天 —— 诚实的暖心话术库 + 可选真AI ---------- */
 // 内置话术库：按主题匹配，覆盖老人高频问题，回复温暖、简短、实用
 var CHAT_LIB=[
-  {k:['天气','温度','冷不冷','下雨'], a:'我今天没法直接看到您那边的天气，您可以点首页的"查天气"，那里会显示您那里的实时温度和穿衣建议。'},
-  {k:['孤单','闷','无聊','一个人','没人','想聊','说话','陪我'], a:'我一直在您身边呀！想聊天的时候随时点开我。您今天有没有什么开心的事，或者想跟我说说话？我都爱听。'},
-  {k:['你好','您好','hi','hello','在吗','早上好'], a:'您好呀！我是银龄智伴，随时陪您说话。想聊天、问手机怎么用、还是让我帮您看可疑短信，我都能帮上忙。'},
-  {k:['谢谢','感谢','谢谢你'], a:'不用谢！能帮到您我很开心。还有什么需要，随时叫我哦。'},
-  {k:['诈骗','骗','转账','验证码','链接','短信'], a:'凡是让您转账、点链接、给验证码的，都要小心！您可以把短信复制到"反诈助手"里，我帮您逐条检测，拿不准就打 96110 反诈专线。'},
-  {k:['吃药','提醒','血压','健康'], a:'您去"健康提醒"页面，点一下"开启手机提醒"，到时间我会弹大字、大声喊您吃药，不用您自己记。血压也能记录。身体不舒服一定要及时就医哦。'},
-  {k:['微信','发照片','视频','打字'], a:'用微信发照片：打开微信→找到联系人→点右下角"+"或"相册"→选照片→发送。一步步来，不着急，反复看几遍就会了。'},
-  {k:['字体','看不清','字小','老花'], a:'字看不清，可以点屏幕右上角的"字号"按钮，调到"较大"或"最大"。也可以去手机"设置→显示→字体大小"调大。'},
-  {k:['求助','sos','急救','120','不舒服'], a:'不舒服别犹豫，直接点"紧急求助"页面的红色按钮打 120，或者点"找附近"打给家人。身体第一，千万别硬扛。'},
-  {k:['天气冷','保暖','穿衣'], a:'天冷一定要穿暖和，特别注意手脚和脖子保暖，多喝热水。出门戴帽子围巾，别着凉。'},
-  {k:['开心','高兴','好','不错'], a:'听您这么说我也开心！把开心的事多说说，好心情要分享才更多。'},
-  {k:['难过','伤心','哭','不好'], a:'我在您身边陪着您。难受的时候就跟我说说，把心里话讲出来会舒服些。要是身体不舒服，一定告诉家人或打 120。'},
-  {k:['你是谁','叫什么','什么人'], a:'我是银龄智伴，您的暖心小伙伴。我可以陪您聊天、提醒吃药、帮您看可疑短信，还可以帮您查天气。'},
-  {k:['再见','拜拜','下次'], a:'好的，您先忙！想聊天随时点开我，我一直都在。记得按时吃药，多喝热水。'}
+ {k:['天气','温度','冷不冷','下雨'], a:'我今天没法直接看到您那边的天气，您可以点首页的"查天气"，那里会显示您那里的实时温度和穿衣建议。'},
+ {k:['孤单','闷','无聊','一个人','没人','想聊','说话','陪我'], a:'我一直在您身边呀！想聊天的时候随时点开我。您今天有没有什么开心的事，或者想跟我说说话？我都爱听。'},
+ {k:['你好','您好','hi','hello','在吗','早上好'], a:'您好呀！我是银龄智伴，随时陪您说话。想聊天、问手机怎么用、还是让我帮您看可疑短信，我都能帮上忙。'},
+ {k:['谢谢','感谢','谢谢你'], a:'不用谢！能帮到您我很开心。还有什么需要，随时叫我哦。'},
+ {k:['诈骗','骗','转账','验证码','链接','短信'], a:'凡是让您转账、点链接、给验证码的，都要小心！您可以把短信复制到"反诈助手"里，我帮您逐条检测，拿不准就打 96110 反诈专线。'},
+ {k:['吃药','提醒','血压','健康'], a:'您去"健康提醒"页面，点一下"开启手机提醒"，到时间我会弹大字、大声喊您吃药，不用您自己记。血压也能记录。身体不舒服一定要及时就医哦。'},
+ {k:['微信','发照片','视频','打字'], a:'用微信发照片：打开微信→找到联系人→点右下角"+"或"相册"→选照片→发送。一步步来，不着急，反复看几遍就会了。'},
+ {k:['字体','看不清','字小','老花'], a:'字看不清，可以点屏幕右上角的"字号"按钮，调到"较大"或"最大"。也可以去手机"设置→显示→字体大小"调大。'},
+ {k:['求助','sos','急救','120','不舒服'], a:'不舒服别犹豫，直接点"紧急求助"页面的红色按钮打 120，或者点"找附近"打给家人。身体第一，千万别硬扛。'},
+ {k:['天气冷','保暖','穿衣'], a:'天冷一定要穿暖和，特别注意手脚和脖子保暖，多喝热水。出门戴帽子围巾，别着凉。'},
+ {k:['开心','高兴','好','不错'], a:'听您这么说我也开心！把开心的事多说说，好心情要分享才更多。'},
+ {k:['难过','伤心','哭','不好'], a:'我在您身边陪着您。难受的时候就跟我说说，把心里话讲出来会舒服些。要是身体不舒服，一定告诉家人或打 120。'},
+ {k:['你是谁','叫什么','什么人'], a:'我是银龄智伴，您的暖心小伙伴。我可以陪您聊天、提醒吃药、帮您看可疑短信，还可以帮您查天气。'},
+ {k:['再见','拜拜','下次'], a:'好的，您先忙！想聊天随时点开我，我一直都在。记得按时吃药，多喝热水。'}
 ];
 function offlineReply(text){
-  var t=String(text||'');
-  for(var i=0;i<CHAT_LIB.length;i++){
-    var r=CHAT_LIB[i];
-    for(var j=0;j<r.k.length;j++){ if(t.indexOf(r.k[j])>=0) return r.a; }
-  }
-  return '我在认真听您说呢！我能陪您聊天、提醒吃药、帮您看可疑短信、查天气。您可以问我具体问题，比如"微信怎么发照片"、"怎么防诈骗"，我都会细细讲给您听。';
+ var t=String(text||'');
+ for(var i=0;i<CHAT_LIB.length;i++){
+ var r=CHAT_LIB[i];
+ for(var j=0;j<r.k.length;j++){ if(t.indexOf(r.k[j])>=0) return r.a; }
+ }
+ return '我在认真听您说呢！我能陪您聊天、提醒吃药、帮您看可疑短信、查天气。您可以问我具体问题，比如"微信怎么发照片"、"怎么防诈骗"，我都会细细讲给您听。';
 }
 // 真AI（可选）：用户填了密钥才启用，用 OpenAI 兼容接口
 var AI_KEY=store('aiKey')||'';
 function saveAIKey(){
-  var k=document.getElementById('aiKey').value.trim();
-  store('aiKey',k); AI_KEY=k;
-  document.getElementById('aiKeyStatus').textContent = k? '✅ 已保存，聊天将使用真AI' : '已清除，使用内置陪聊';
-  toast(k?'✅ 真AI已开启':'已切换回内置陪聊');
+ var k=document.getElementById('aiKey').value.trim();
+ store('aiKey',k); AI_KEY=k;
+ document.getElementById('aiKeyStatus').textContent = k? ' 已保存，聊天将使用真AI' : '已清除，使用内置陪聊';
+ toast(k?' 真AI已开启':'已切换回内置陪聊');
 }
 function getAIReply(text){
-  if(!AI_KEY){ return Promise.resolve(offlineReply(text)); }
-  return fetch('https://api.openai.com/v1/chat/completions',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+AI_KEY},
-    body:JSON.stringify({model:'gpt-4o-mini',messages:[
-      {role:'system',content:'你是一位温暖、耐心、说话简短的中文老年陪伴助手。用户是老年人，用大白话、简短(<80字)、亲切回答。涉及就医用药钱财提醒以家人医生为准。'},
-      {role:'user',content:text}
-    ],max_tokens:200})
-  }).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-    .then(function(d){
-      var c=d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
-      return (c&&c.trim())?c.trim():offlineReply(text);
-    }).catch(function(){ return offlineReply(text); });
+ if(!AI_KEY){ return Promise.resolve(offlineReply(text)); }
+ return fetch('https://api.openai.com/v1/chat/completions',{
+ method:'POST',
+ headers:{'Content-Type':'application/json','Authorization':'Bearer '+AI_KEY},
+ body:JSON.stringify({model:'gpt-4o-mini',messages:[
+ {role:'system',content:'你是一位温暖、耐心、说话简短的中文老年陪伴助手。用户是老年人，用大白话、简短(<80字)、亲切回答。涉及就医用药钱财提醒以家人医生为准。'},
+ {role:'user',content:text}
+ ],max_tokens:200})
+ }).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+ .then(function(d){
+ var c=d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
+ return (c&&c.trim())?c.trim():offlineReply(text);
+ }).catch(function(){ return offlineReply(text); });
 }
 function sendQuick(t){ go('chat'); document.getElementById('chatInput').value=t; sendMsg(); }
 function sendMsg(){
-  var inp=document.getElementById('chatInput');
-  var text=inp.value.trim();
-  if(!text) return;
-  inp.value='';
-  var box=document.getElementById('chatBox');
-  var welcome=document.getElementById('chatWelcome'); if(welcome) welcome.remove();
-  box.innerHTML+='<div class="msg me">'+esc(text)+'</div>';
-  var typing=document.createElement('div');
-  typing.className='msg ai typing'; typing.textContent='正在想…';
-  box.appendChild(typing); box.scrollTop=box.scrollHeight;
-  getAIReply(text).then(function(reply){
-    typing.classList.remove('typing');
-    typing.textContent=reply;
-    box.scrollTop=box.scrollHeight;
-    speak(reply);
-  });
+ var inp=document.getElementById('chatInput');
+ var text=inp.value.trim();
+ if(!text) return;
+ inp.value='';
+ var box=document.getElementById('chatBox');
+ var welcome=document.getElementById('chatWelcome'); if(welcome) welcome.remove();
+ box.innerHTML+='<div class="msg me">'+esc(text)+'</div>';
+ var typing=document.createElement('div');
+ typing.className='msg ai typing'; typing.textContent='正在想…';
+ box.appendChild(typing); box.scrollTop=box.scrollHeight;
+ getAIReply(text).then(function(reply){
+ typing.classList.remove('typing');
+ typing.textContent=reply;
+ box.scrollTop=box.scrollHeight;
+ speak(reply);
+ });
 }
 
 /* ---------- P1: 主动提醒（手机通知 + 语音 + 大字），不用打卡 ---------- */
 var DEFAULT_MEDS=[
-  {id:'m1',name:'降压药',time:'08:00',dose:'1片'},
-  {id:'m2',name:'维生素',time:'12:00',dose:'1粒'},
-  {id:'m3',name:'钙片',time:'20:00',dose:'1片'}
+ {id:'m1',name:'降压药',time:'08:00',dose:'1片'},
+ {id:'m2',name:'维生素',time:'12:00',dose:'1粒'},
+ {id:'m3',name:'钙片',time:'20:00',dose:'1片'}
 ];
 function getMeds(){
-  var raw=store('meds');
-  if(!raw){ store('meds',JSON.stringify(DEFAULT_MEDS)); return DEFAULT_MEDS.slice(); }
-  try{ return JSON.parse(raw); }catch(e){ return DEFAULT_MEDS.slice(); }
+ var raw=store('meds');
+ if(!raw){ store('meds',JSON.stringify(DEFAULT_MEDS)); return DEFAULT_MEDS.slice(); }
+ try{ return JSON.parse(raw); }catch(e){ return DEFAULT_MEDS.slice(); }
 }
 function saveMeds(m){ store('meds',JSON.stringify(m)); }
 
 function renderHealth(){
-  var meds=getMeds();
-  var html='';
-  meds.forEach(function(m,i){
-    html+='<div class="remind-item">'
-        +'<div class="remind-time">'+esc(m.time)+'</div>'
-        +'<div class="remind-info"><b>'+esc(m.name)+'</b><span>一次'+esc(m.dose)+' · 到点自动提醒</span></div>'
-        +'<button class="bp-del" onclick="delMed('+i+')">删</button></div>';
-  });
-  document.getElementById('medList').innerHTML=html || '<p style="color:#999">还没有提醒，点右上角添加</p>';
-  renderNotifyState();
-  renderBP();
+ var meds=getMeds();
+ var html='';
+ meds.forEach(function(m,i){
+ html+='<div class="remind-item">'
+ +'<div class="remind-time">'+esc(m.time)+'</div>'
+ +'<div class="remind-info"><b>'+esc(m.name)+'</b><span>一次'+esc(m.dose)+' · 到点自动提醒</span></div>'
+ +'<button class="bp-del" onclick="delMed('+i+')">删</button></div>';
+ });
+ document.getElementById('medList').innerHTML=html || '<p style="color:#999">还没有提醒，点右上角添加</p>';
+ renderNotifyState();
+ renderBP();
 }
 function delMed(i){
-  var m=getMeds();
-  if(!confirm('确定删除这条提醒吗？')) return;
-  m.splice(i,1); saveMeds(m); renderHealth();
+ var m=getMeds();
+ if(!confirm('确定删除这条提醒吗？')) return;
+ m.splice(i,1); saveMeds(m); renderHealth();
 }
 function addMed(){
-  var name=prompt('提醒事项（如：吃降压药 / 测血压 / 喝水）：');
-  if(!name) return;
-  var time=prompt('提醒时间（24小时制，如 08:00）：','08:00');
-  if(!time || !/^\d{2}:\d{2}$/.test(time)){ toast('时间格式应为 08:00 这样'); return; }
-  var dose=prompt('说明（如：1片 / 一杯水）：','1片')||'1片';
-  var m=getMeds(); m.push({id:'m'+Date.now(),name:name.trim(),time:time,dose:dose});
-  saveMeds(m); renderHealth(); toast('✅ 已添加，到点我会大声提醒您');
+ var name=prompt('提醒事项（如：吃降压药 / 测血压 / 喝水）：');
+ if(!name) return;
+ var time=prompt('提醒时间（24小时制，如 08:00）：','08:00');
+ if(!time || !/^\d{2}:\d{2}$/.test(time)){ toast('时间格式应为 08:00 这样'); return; }
+ var dose=prompt('说明（如：1片 / 一杯水）：','1片')||'1片';
+ var m=getMeds(); m.push({id:'m'+Date.now(),name:name.trim(),time:time,dose:dose});
+ saveMeds(m); renderHealth(); toast(' 已添加，到点我会大声提醒您');
 }
 
 /* 手机通知权限：需用户点按钮触发 */
 function renderNotifyState(){
-  var el=document.getElementById('notifyState'), btn=document.getElementById('enableNotifyBtn');
-  if(!el||!btn) return;
-  if(!('Notification' in window)){
-    el.textContent='这个浏览器不支持弹通知，但我会用大声语音和屏幕大字提醒您。';
-    btn.textContent='🔊 用语音提醒'; btn.disabled=false; return;
-  }
-  var p=Notification.permission;
-  if(p==='granted'){
-    el.textContent='✅ 已开启：到点会弹手机通知 + 大声读给您听';
-    btn.textContent='✅ 通知已开启'; btn.disabled=true;
-  }else if(p==='denied'){
-    el.textContent='通知被拒绝了。可在浏览器设置里允许，或者用下面的语音提醒。';
-    btn.textContent='🔊 改用语音提醒'; btn.disabled=false;
-  }else{
-    el.textContent='还没开启。点上面按钮允许后，到点手机就会提醒您。';
-    btn.textContent='🔔 开启手机提醒'; btn.disabled=false;
-  }
+ var el=document.getElementById('notifyState'), btn=document.getElementById('enableNotifyBtn');
+ if(!el||!btn) return;
+ if(!('Notification' in window)){
+ el.textContent='这个浏览器不支持弹通知，但我会用大声语音和屏幕大字提醒您。';
+ btn.textContent=' 用语音提醒'; btn.disabled=false; return;
+ }
+ var p=Notification.permission;
+ if(p==='granted'){
+ el.textContent=' 已开启：到点会弹手机通知 + 大声读给您听';
+ btn.textContent=' 通知已开启'; btn.disabled=true;
+ }else if(p==='denied'){
+ el.textContent='通知被关掉了。没关系——到点我照样会用大声音 + 屏幕大字喊您，不用您操作。想开通知的话，要到手机"设置→浏览器→通知"里允许。';
+ btn.textContent=' 再试一次开启通知'; btn.disabled=false;
+ }else{
+ el.textContent='还没开启。点上面按钮允许后，到点手机就会提醒您。';
+ btn.textContent=' 开启手机提醒'; btn.disabled=false;
+ }
 }
 function enableNotify(){
-  if(!('Notification' in window)){ toast('这个浏览器不支持通知，我会大声读给您听'); return; }
-  try{
-    Notification.requestPermission().then(function(p){
-      renderNotifyState();
-      if(p==='granted'){
-        scheduleToSW();
-        toast('✅ 手机提醒已开启，到点我会喊您');
-      }
-      else toast('没拿到通知权限，我会用语音和屏幕大字提醒您');
-    }).catch(function(){ toast('没拿到通知权限，我会用语音和屏幕大字提醒您'); });
-  }catch(e){ toast('我会用语音和屏幕大字提醒您'); }
+ if(!('Notification' in window)){ toast('这个浏览器不支持通知，我会大声读给您听'); return; }
+ try{
+ Notification.requestPermission().then(function(p){
+ renderNotifyState();
+ if(p==='granted'){
+ scheduleToSW();
+ toast(' 手机提醒已开启，到点我会喊您');
+ }
+ else toast('没拿到通知权限，我会用语音和屏幕大字提醒您');
+ }).catch(function(){ toast('没拿到通知权限，我会用语音和屏幕大字提醒您'); });
+ }catch(e){ toast('我会用语音和屏幕大字提醒您'); }
 }
 
 /* 到点提醒：大字弹窗 + 强制语音 + 系统通知 + 震动 */
 var reminded={};
 var currentReminder=null;
 function checkMedReminder(now){
-  var hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-  var m=getMeds();
-  m.forEach(function(x){
-    if(x.time===hm && !reminded[x.id+now.toDateString()]){
-      reminded[x.id+now.toDateString()]=true;
-      fireReminder(x,false);
-    }
-  });
+ var hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ var m=getMeds();
+ m.forEach(function(x){
+ if(x.time===hm && !reminded[x.id+now.toDateString()]){
+ reminded[x.id+now.toDateString()]=true;
+ fireReminder(x,false);
+ }
+ });
 }
 function fireReminder(med, isTest){
-  currentReminder=med;
-  var box=document.getElementById('remindModal');
-  document.getElementById('remindTitle').textContent=isTest?'这是提醒演示':'⏰ 时间到啦！';
-  document.getElementById('remindDetail').textContent=isTest?'到点我就会这样大声提醒您':('该'+med.name+'了 · '+med.dose);
-  if(box) box.classList.add('show');
-  speak(isTest?'这是提醒演示。到点我会大声说：该吃药啦。':('该'+med.name+'啦，'+med.dose+'。'), true);
-  try{
-    if('Notification' in window && Notification.permission==='granted'){
-      var n=new Notification('⏰ 银龄智伴提醒',{body:med.name+' · '+med.dose,tag:'ylzb-'+Date.now(),requireInteraction:true});
-      n.onclick=function(){ window.focus(); if(box) box.classList.add('show'); };
-    }
-  }catch(e){}
-  try{ if(navigator.vibrate) navigator.vibrate([400,200,400,200,400]); }catch(e){}
+ currentReminder=med;
+ var box=document.getElementById('remindModal');
+ document.getElementById('remindTitle').textContent=isTest?'这是提醒演示':' 时间到啦！';
+ document.getElementById('remindDetail').textContent=isTest?'到点我就会这样大声提醒您':('该'+med.name+'了 · '+med.dose);
+ if(box) box.classList.add('show');
+ speak(isTest?'这是提醒演示。到点我会大声说：该吃药啦。':('该'+med.name+'啦，'+med.dose+'。'), true);
+ try{
+ if('Notification' in window && Notification.permission==='granted'){
+ var n=new Notification(' 银龄智伴提醒',{body:med.name+' · '+med.dose,tag:'ylzb-'+Date.now(),requireInteraction:true});
+ n.onclick=function(){ window.focus(); if(box) box.classList.add('show'); };
+ }
+ }catch(e){}
+ try{ if(navigator.vibrate) navigator.vibrate([400,200,400,200,400]); }catch(e){}
 }
 function reSpeakReminder(){
-  if(!currentReminder) return;
-  speak('该'+currentReminder.name+'啦，'+currentReminder.dose+'。', true);
+ if(!currentReminder) return;
+ speak('该'+currentReminder.name+'啦，'+currentReminder.dose+'。', true);
 }
 function closeReminder(){
-  var box=document.getElementById('remindModal'); if(box) box.classList.remove('show');
-  try{ window.speechSynthesis.cancel(); }catch(e){}
+ var box=document.getElementById('remindModal'); if(box) box.classList.remove('show');
+ try{ window.speechSynthesis.cancel(); }catch(e){}
 }
 function testReminder(){
-  // 只弹大字提醒，不叠加顶部提示条，避免老人分心
-  fireReminder({name:'吃药',dose:'1片',time:''},true);
+ // 只弹大字提醒，不叠加顶部提示条，避免老人分心
+ fireReminder({name:'吃药',dose:'1片',time:''},true);
 }
 function getBP(){ try{ return JSON.parse(store('bp')||'[]'); }catch(e){ return []; } }
 function saveBP(){
-  var h=document.getElementById('bpHigh').value, l=document.getElementById('bpLow').value;
-  if(!h||!l){ toast('请先填写高压和低压'); return; }
-  var status=(+h>=140||+l>=90)?'偏高':(+h<90||+l<60)?'偏低':'正常';
-  var list=getBP();
-  list.unshift({date:new Date().toLocaleString('zh-CN'),h:h,l:l,status:status});
-  store('bp',JSON.stringify(list.slice(0,30)));
-  document.getElementById('bpHigh').value=''; document.getElementById('bpLow').value='';
-  renderBP();
-  toast('✅ 血压已记录：'+h+'/'+l+'，'+status);
-  speak('血压'+h+'比'+l+'，'+status+'。已为您记下来。');
+ var h=document.getElementById('bpHigh').value, l=document.getElementById('bpLow').value;
+ if(!h||!l){ toast('请先填写高压和低压'); return; }
+ var status=(+h>=140||+l>=90)?'偏高':(+h<90||+l<60)?'偏低':'正常';
+ var list=getBP();
+ list.unshift({date:new Date().toLocaleString('zh-CN'),h:h,l:l,status:status});
+ store('bp',JSON.stringify(list.slice(0,30)));
+ document.getElementById('bpHigh').value=''; document.getElementById('bpLow').value='';
+ renderBP();
+ toast(' 血压已记录：'+h+'/'+l+'，'+status);
+ speak('血压'+h+'比'+l+'，'+status+'。已为您记下来。');
 }
 function renderBP(){
-  var list=getBP();
-  var box=document.getElementById('bpHistory');
-  if(!list.length){ box.innerHTML='<p style="color:#999;margin-top:12px">还没有血压记录</p>'; return; }
-  var html='<div style="margin-top:14px"><b style="font-size:.95rem;color:#666">最近记录：</b>';
-  list.slice(0,5).forEach(function(x,i){
-    html+='<div class="bp-item"><span>'+esc(x.date)+'</span><span><b>'+esc(x.h)+'/'+esc(x.l)+'</b> '+esc(x.status)+'</span><button class="bp-del" onclick="delBP('+i+')">删</button></div>';
-  });
-  html+='</div>';
-  box.innerHTML=html;
+ var list=getBP();
+ var box=document.getElementById('bpHistory');
+ if(!list.length){ box.innerHTML='<p style="color:#999;margin-top:12px">还没有血压记录</p>'; return; }
+ var html='<div style="margin-top:14px"><b style="font-size:.95rem;color:#666">最近记录：</b>';
+ list.slice(0,5).forEach(function(x,i){
+ html+='<div class="bp-item"><span>'+esc(x.date)+'</span><span><b>'+esc(x.h)+'/'+esc(x.l)+'</b> '+esc(x.status)+'</span><button class="bp-del" onclick="delBP('+i+')">删</button></div>';
+ });
+ html+='</div>';
+ box.innerHTML=html;
 }
 function delBP(i){ var l=getBP(); l.splice(i,1); store('bp',JSON.stringify(l)); renderBP(); }
 
@@ -693,63 +591,63 @@ function delBP(i){ var l=getBP(); l.splice(i,1); store('bp',JSON.stringify(l)); 
 var WMO={0:'晴',1:'晴间多云',2:'多云',3:'阴',45:'有雾',48:'雾凇',51:'小毛毛雨',53:'毛毛雨',55:'大毛毛雨',61:'小雨',63:'中雨',65:'大雨',71:'小雪',73:'中雪',75:'大雪',80:'小阵雨',81:'阵雨',82:'强阵雨',95:'雷阵雨',96:'雷阵雨伴冰雹',99:'强雷阵雨'};
 function wmoText(c){ return WMO[c]||'天气多变'; }
 function weatherAdvice(t,code){
-  var a='';
-  if(t<=0) a='外面很冷，一定穿厚棉袄，戴帽子和手套，注意保暖。';
-  else if(t<=10) a='天气凉，穿件厚外套，别着凉感冒。';
-  else if(t<=20) a='天气舒服，穿件薄外套就行，适合出门走走。';
-  else if(t<=28) a='天气暖和，穿短袖或薄衣服，记得多喝水。';
-  else a='天气很热，穿凉快些，多喝水，尽量别在太阳底下久待。';
-  if(code>=51&&code<=67) a+=' 今天有雨，出门记得带伞。';
-  if(code>=71&&code<=77) a+=' 今天有雪，路滑，出门小心慢走。';
-  if(code>=95) a+=' 有雷雨，尽量待在家里，别出门。';
-  return a;
+ var a='';
+ if(t<=0) a='外面很冷，一定穿厚棉袄，戴帽子和手套，注意保暖。';
+ else if(t<=10) a='天气凉，穿件厚外套，别着凉感冒。';
+ else if(t<=20) a='天气舒服，穿件薄外套就行，适合出门走走。';
+ else if(t<=28) a='天气暖和，穿短袖或薄衣服，记得多喝水。';
+ else a='天气很热，穿凉快些，多喝水，尽量别在太阳底下久待。';
+ if(code>=51&&code<=67) a+=' 今天有雨，出门记得带伞。';
+ if(code>=71&&code<=77) a+=' 今天有雪，路滑，出门小心慢走。';
+ if(code>=95) a+=' 有雷雨，尽量待在家里，别出门。';
+ return a;
 }
 function renderWeather(box,data,label){
-  var cur=data.current||{}, daily=data.daily||{};
-  var t=Math.round(cur.temperature_2m), code=cur.weather_code;
-  var desc=wmoText(code);
-  var max=daily.temperature_2m_max?Math.round(daily.temperature_2m_max[0]):null;
-  var min=daily.temperature_2m_min?Math.round(daily.temperature_2m_min[0]):null;
-  var advice=weatherAdvice(t,code);
-  box.innerHTML='<div class="weather-card">'
-    +'<div class="wcity">📍 '+(label?label+'附近':'您所在的位置')+'</div>'
-    +'<div class="wtemp">'+t+'°C</div>'
-    +'<div class="wdesc">'+desc+'</div>'
-    +(max!=null?'<div class="wrange">今天 '+min+'°C ~ '+max+'°C</div>':'')
-    +'<div class="wadvice">💡 '+advice+'</div>'
-    +'<div class="wtime">实时天气 · '+(cur.time||'').replace('T',' ')+'</div></div>';
-  document.getElementById('topWeather').textContent='🌤️ '+desc+' '+t+'°C · '+advice;
-  speak('您这里的天气是'+desc+'，气温'+t+'度。'+advice);
-  try{ box.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+ var cur=data.current||{}, daily=data.daily||{};
+ var t=Math.round(cur.temperature_2m), code=cur.weather_code;
+ var desc=wmoText(code);
+ var max=daily.temperature_2m_max?Math.round(daily.temperature_2m_max[0]):null;
+ var min=daily.temperature_2m_min?Math.round(daily.temperature_2m_min[0]):null;
+ var advice=weatherAdvice(t,code);
+ box.innerHTML='<div class="weather-card">'
+ +'<div class="wcity"> '+(label?label+'附近':'您所在的位置')+'</div>'
+ +'<div class="wtemp">'+t+'°C</div>'
+ +'<div class="wdesc">'+desc+'</div>'
+ +(max!=null?'<div class="wrange">今天 '+min+'°C ~ '+max+'°C</div>':'')
+ +'<div class="wadvice"> '+advice+'</div>'
+ +'<div class="wtime">实时天气 · '+(cur.time||'').replace('T',' ')+'</div></div>';
+ document.getElementById('topWeather').textContent=' '+desc+' '+t+'°C · '+advice;
+ speak('您这里的天气是'+desc+'，气温'+t+'度。'+advice);
+ try{ box.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
 }
 function fetchWeather(lat,lng){
-  var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lng
-    +'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min'
-    +'&timezone=Asia%2FShanghai&forecast_days=1';
-  var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
-  var timer=setTimeout(function(){if(ctrl)ctrl.abort();},12000);
-  var opt={}; if(ctrl)opt.signal=ctrl.signal;
-  return fetch(url,opt).then(function(r){if(!r.ok)throw new Error('http');return r.json();})
-    .then(function(d){clearTimeout(timer);return d;}).catch(function(e){clearTimeout(timer);throw e;});
+ var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lng
+ +'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min'
+ +'&timezone=Asia%2FShanghai&forecast_days=1';
+ var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+ var timer=setTimeout(function(){if(ctrl)ctrl.abort();},12000);
+ var opt={}; if(ctrl)opt.signal=ctrl.signal;
+ return fetch(url,opt).then(function(r){if(!r.ok)throw new Error('http');return r.json();})
+ .then(function(d){clearTimeout(timer);return d;}).catch(function(e){clearTimeout(timer);throw e;});
 }
 function getWeather(){
-  var box=document.getElementById('weatherResult');
-  if(!navigator.geolocation){ weatherFallback(box); return; }
-  box.innerHTML='<div class="weather-card"><div class="wcity">📍 正在获取您的位置…</div><div class="wtime">请在弹窗中点"允许"</div></div>';
-  speak('正在获取您的位置，请在手机弹窗中点击允许');
-  var settled=false;
-  var timer=setTimeout(function(){if(!settled){settled=true;weatherFallback(box);}},8000);
-  navigator.geolocation.getCurrentPosition(function(pos){
-    if(settled)return; settled=true; clearTimeout(timer);
-    fetchWeather(pos.coords.latitude,pos.coords.longitude)
-      .then(function(d){ renderWeather(box,d,''); })
-      .catch(function(){ box.innerHTML='<div class="weather-card"><div class="wcity">天气没查到</div><div class="wtime">网络有点慢，请再点一次"查天气"</div></div>'; });
-  },function(){ if(settled)return; settled=true; clearTimeout(timer); weatherFallback(box); },
-  {enableHighAccuracy:false,timeout:7000,maximumAge:300000});
+ var box=document.getElementById('weatherResult');
+ if(!navigator.geolocation){ weatherFallback(box); return; }
+ box.innerHTML='<div class="weather-card"><div class="wcity"> 正在获取您的位置…</div><div class="wtime">请在弹窗中点"允许"</div></div>';
+ speak('正在获取您的位置，请在手机弹窗中点击允许');
+ var settled=false;
+ var timer=setTimeout(function(){if(!settled){settled=true;weatherFallback(box);}},8000);
+ navigator.geolocation.getCurrentPosition(function(pos){
+ if(settled)return; settled=true; clearTimeout(timer);
+ fetchWeather(pos.coords.latitude,pos.coords.longitude)
+ .then(function(d){ renderWeather(box,d,''); })
+ .catch(function(){ box.innerHTML='<div class="weather-card"><div class="wcity">天气没查到</div><div class="wtime">网络有点慢，请再点一次"查天气"</div></div>'; });
+ },function(){ if(settled)return; settled=true; clearTimeout(timer); weatherFallback(box); },
+ {enableHighAccuracy:false,timeout:7000,maximumAge:300000});
 }
 function weatherFallback(box){
-  fetchWeather(39.9087,116.3975).then(function(d){ renderWeather(box,d,'北京（定位失败，显示北京）'); })
-    .catch(function(){ box.innerHTML='<div class="weather-card"><div class="wcity">天气没查到</div><div class="wtime">网络有点慢，请稍后再试</div></div>'; });
+ fetchWeather(39.9087,116.3975).then(function(d){ renderWeather(box,d,'北京（定位失败，显示北京）'); })
+ .catch(function(){ box.innerHTML='<div class="weather-card"><div class="wcity">天气没查到</div><div class="wtime">网络有点慢，请稍后再试</div></div>'; });
 }
 
 /* ---------- 找附近（电话优先，真实可用） ---------- */
@@ -757,8 +655,8 @@ function weatherFallback(box){
 tick();
 updateSOSFamily();
 if(document.getElementById('aiKey')){
-  document.getElementById('aiKey').value=AI_KEY;
-  document.getElementById('aiKeyStatus').textContent=AI_KEY?'✅ 已开启真AI':'当前使用内置陪聊（可在上方填密钥开启真AI）';
+ document.getElementById('aiKey').value=AI_KEY;
+ document.getElementById('aiKeyStatus').textContent=AI_KEY?' 已开启真AI':'当前使用内置陪聊（可在上方填密钥开启真AI）';
 }
 
 /* ---------- PWA：安装到桌面 + 系统级定时提醒 ---------- */
@@ -766,78 +664,161 @@ var deferredPrompt=null;
 var swReady=false;
 
 function setInstallState(text){
-  var el=document.getElementById('installState'); if(el) el.textContent=text;
+ var el=document.getElementById('installState'); if(el) el.textContent=text;
+ var hero=document.getElementById('installHeroState'); if(hero) hero.textContent=text;
 }
+// 微信内置浏览器无法安装 PWA，直接给出最醒目的引导
+var isWeChat=/MicroMessenger/i.test(navigator.userAgent);
 // 初始提示：装到桌面后才是完整软件体验
-setInstallState('📌 装到桌面后，就像微信一样是个独立软件，一点就开。');
-if(isStandalone()) setInstallState('✅ 您已经在桌面软件里用啦');
+setInstallState('装到桌面后，就像微信一样是个独立软件，一点就开。');
+if(isWeChat || isInAppBrowser()){
+ setInstallState('这个窗口没有“添加到主屏幕”，点上面按钮，我教您 3 步装好。');
+ var _t=document.getElementById('ihTitle'); if(_t) _t.textContent='先装到桌面，再正常用';
+ var _d=document.getElementById('ihDesc'); if(_d) _d.innerHTML='您现在的窗口装不了（没有分享按钮）。点下面按钮，我一步一步教您。';
+ var _b=document.getElementById('ihBtn'); if(_b){ _b.textContent='教我怎么装'; _b.className='ih-btn alert'; }
+}
+if(isStandalone()) setInstallState('您已经在桌面软件里用啦，不用再装');
 // 捕获浏览器的"可安装"事件
 window.addEventListener('beforeinstallprompt', function(e){
-  e.preventDefault();
-  deferredPrompt=e;
-  setInstallState('✅ 可以安装了，点上面按钮就行');
+ e.preventDefault();
+ deferredPrompt=e;
+ setInstallState('可以安装了，点上面橙色按钮就行');
 });
 window.addEventListener('appinstalled', function(){
-  deferredPrompt=null;
-  setInstallState('✅ 已装到桌面！以后点桌面图标打开就行');
-  toast('✅ 安装成功，桌面上找到"银龄智伴"点开它');
+ deferredPrompt=null;
+ setInstallState('已装到桌面！以后点桌面图标打开就行');
+ toast('安装成功，桌面上找到"银龄智伴"点开它');
 });
 function isStandalone(){
-  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+}
+// 判断是不是"装不了"的环境：微信 / 各类 App 内置预览窗 / 非 Safari 的 iOS 容器
+function isInAppBrowser(){
+ var ua=navigator.userAgent||'';
+ if(/MicroMessenger|QQ\/|Weibo|Alipay|DingTalk|WorkBuddy|CodeBuddy|aweme|FBAN|FBAV|Line\/|; wv\)/i.test(ua)) return true;
+ if(/[?&]sharecode=/i.test(location.search)) return true;
+ var isiOS=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+ if(isiOS && !/Safari\//.test(ua)) return true;
+ return false;
+}
+var SITE_URL='https://hvff7821-boop.github.io/hmm/';
+
+function safariStepsHTML(withCopy, skipOpen){
+ var s='<ol class="steps">';
+ if(withCopy) s+='<li>点下面<b>红色按钮</b>，网址就复制好了</li>';
+ if(!skipOpen) s+='<li>打开手机上的 <b>Safari</b>（蓝白色指南针）</li>'
+   +'<li>点最上面的地址栏，<b>粘贴</b>，点“前往”</li>';
+ s+='<li>点<b>屏幕最下面中间</b>的分享按钮，往下找 <b>“添加到主屏幕”</b>，点右上角<b>“添加”</b></li></ol>';
+ return s;
+}
+
+function showInstallModal(kind){
+ var box=document.getElementById('installModal'), body=document.getElementById('installModalBody');
+ if(!box||!body) return;
+ var ua=navigator.userAgent, isiOS=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var illEl=document.getElementById('safariIll');
+ var ill=illEl?illEl.innerHTML:'';
+ var html='';
+ if(kind==='wechat'||kind==='inapp'){
+  html='<div class="why">这个窗口里<b>没有</b>“添加到主屏幕”，也没有分享按钮。<br>不是软件没做好，是微信和 App 的预览窗口<b>系统不让装</b>。换成手机自带的浏览器，按钮就出来了。</div>';
+  if(isiOS){
+   html+='<div class="ill">'+ill+'</div>'+safariStepsHTML(true,false);
+  }else{
+   html+='<p style="margin-top:12px;line-height:1.7">在安卓手机上：点这个窗口右上角的<b>“…”</b>，选<b>“在浏览器打开”</b>，再点浏览器菜单里的<b>“添加到主屏幕”</b>。</p>';
+  }
+ }else if(isiOS){
+  html='<div class="why">苹果手机要用 Safari 的分享按钮来装，跟着下面点就行。</div><div class="ill">'+ill+'</div>'+safariStepsHTML(false,true);
+ }else{
+  html='<div class="why">在浏览器菜单里点 <b>“安装应用”</b> 或 <b>“添加到主屏幕”</b>，桌面上就有图标了。</div><div class="urlbox">'+SITE_URL+'</div>';
+ }
+ body.innerHTML=html;
+ box.classList.add('show');
+ try{ speak(kind==='wechat'||kind==='inapp'?'这个窗口装不了。请先复制网址，再用手机自带的浏览器打开，就能添加到主屏幕。':'请点屏幕最下面的分享按钮，再选添加到主屏幕。'); }catch(e){}
+}
+function closeInstallModal(){
+ var box=document.getElementById('installModal'); if(box) box.classList.remove('show');
+}
+function copySiteUrl(){
+ var url = isInAppBrowser() ? SITE_URL : location.href;
+ var b=document.getElementById('imCopy');
+ var ok=function(good){
+  if(good){
+   if(b) b.textContent='已复制好了，去 Safari 粘贴';
+   toast('网址已复制，去 Safari 地址栏粘贴');
+  }else{ toast('没复制成功，请手动记下网址'); }
+ };
+ try{
+  navigator.clipboard.writeText(url).then(function(){ ok(true); }).catch(function(){ ok(fallbackCopy(url)); });
+ }catch(e){ ok(fallbackCopy(url)); }
+}
+function fallbackCopy(text){
+ var t=document.createElement('textarea'); t.value=text;
+ t.style.position='fixed'; t.style.left='-9999px';
+ document.body.appendChild(t); t.select(); t.setSelectionRange(0,text.length);
+ var done=false;
+ try{ done=document.execCommand('copy'); }catch(e){ done=false; }
+ document.body.removeChild(t);
+ return done;
+}
+// 从 App 内直接唤起 Safari（iOS 专有 scheme，失败则退回复制网址）
+function openInSafari(){
+ try{
+  var a=document.createElement('a');
+  a.href='x-safari-'+SITE_URL; a.rel='noopener';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){
+   if(document.visibilityState!=='hidden'){ copySiteUrl(); toast('没跳过去？网址已复制，手动打开 Safari 粘贴'); }
+  },1600);
+ }catch(e){ copySiteUrl(); }
 }
 function installApp(){
-  if(isStandalone()){ setInstallState('已经在桌面软件里运行啦'); return; }
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function(r){
-      if(r.outcome==='accepted') setInstallState('✅ 正在安装，稍后看桌面');
-      deferredPrompt=null;
-    });
-    return;
-  }
-  // iOS Safari / 不支持自动安装的浏览器：给大白话引导
-  var ua=navigator.userAgent;
-  var isiOS=/iPad|iPhone|iPod/.test(ua);
-  var guide = isiOS
-    ? '苹果手机：点屏幕最下面中间的"分享"按钮（方框向上箭头）→ 往下找"添加到主屏幕"→ 点"添加"。之后桌面就有图标了。'
-    : '请用手机浏览器的菜单（右上角三个点）→ 找到"添加到主屏幕 / 安装应用"→ 点它，桌面就有图标了。';
-  setInstallState(guide);
-  speak(guide);
+ if(isStandalone()){ toast('您已经在桌面软件里啦'); return; }
+ if(deferredPrompt){
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(r){
+   if(r.outcome==='accepted') setInstallState('正在安装，稍后看桌面');
+   deferredPrompt=null;
+  });
+  return;
+ }
+ if(isWeChat) { showInstallModal('wechat'); return; }
+ if(isInAppBrowser()) { showInstallModal('inapp'); return; }
+ showInstallModal('normal');
 }
 
 // 注册 Service Worker
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').then(function(reg){
-    swReady=true;
-    // 已授权通知则自动排程
-    if('Notification' in window && Notification.permission==='granted') scheduleToSW();
-    // 周期同步：需要安装到桌面后可用
-    if(reg.periodicSync){
-      reg.periodicSync.register('reminder-sync',{minInterval:24*60*60*1000}).catch(function(){});
-    }
-  }).catch(function(){ swReady=false; });
-  // SW 请求重新排程
-  navigator.serviceWorker.addEventListener('message', function(e){
-    if(e.data && e.data.type==='RESYNC_REQUEST') scheduleToSW();
-  });
+ navigator.serviceWorker.register('./sw.js').then(function(reg){
+ swReady=true;
+ // 已授权通知则自动排程
+ if('Notification' in window && Notification.permission==='granted') scheduleToSW();
+ // 周期同步：需要安装到桌面后可用
+ if(reg.periodicSync){
+ reg.periodicSync.register('reminder-sync',{minInterval:24*60*60*1000}).catch(function(){});
+ }
+ }).catch(function(){ swReady=false; });
+ // SW 请求重新排程
+ navigator.serviceWorker.addEventListener('message', function(e){
+ if(e.data && e.data.type==='RESYNC_REQUEST') scheduleToSW();
+ });
 }
 
 // 把清单排给 SW：页面关闭也能到点弹系统通知
 function scheduleToSW(){
-  if(!swReady || !navigator.serviceWorker.controller) return;
-  var ch=new MessageChannel();
-  ch.port1.onmessage=function(e){
-    var r=e.data||{};
-    var el=document.getElementById('notifyState');
-    if(r.systemTrigger && r.scheduled>0){
-      if(el) el.textContent='✅ 已排好 '+r.scheduled+' 个到点提醒：就算没打开这个软件，到点手机也会弹通知。';
-    }else{
-      if(el) el.textContent='✅ 通知已开。这个浏览器不支持关掉后提醒，请把软件留在后台；打开时我一定会大声提醒您。';
-    }
-  };
-  navigator.serviceWorker.controller.postMessage(
-    {type:'SCHEDULE_REMINDERS', reminders:getMeds(), days:7}, [ch.port2]
-  );
+ if(!swReady || !navigator.serviceWorker.controller) return;
+ var ch=new MessageChannel();
+ ch.port1.onmessage=function(e){
+ var r=e.data||{};
+ var el=document.getElementById('notifyState');
+ if(r.systemTrigger && r.scheduled>0){
+ if(el) el.textContent=' 已排好 '+r.scheduled+' 个到点提醒：就算没打开这个软件，到点手机也会弹通知。';
+ }else{
+ if(el) el.textContent=' 通知已开。这个浏览器不支持关掉后提醒，请把软件留在后台；打开时我一定会大声提醒您。';
+ }
+ };
+ navigator.serviceWorker.controller.postMessage(
+ {type:'SCHEDULE_REMINDERS', reminders:getMeds(), days:7}, [ch.port2]
+ );
 }
 // 新增/删除提醒后，重新排程
 var _origAdd=addMed, _origDel=delMed;
@@ -846,26 +827,35 @@ delMed=function(i){ _origDel(i); setTimeout(scheduleToSW,100); };
 
 // 从通知点进来时，自动打开提醒页
 try{
-  var params=new URLSearchParams(location.search);
-  if(params.get('go')==='health'){ go('health'); }
+ var params=new URLSearchParams(location.search);
+ if(params.get('go')==='health'){ go('health'); }
 }catch(e){}
 
 function findNearby(){
-  var box=document.getElementById('nearbyResult');
-  var sosBtn=document.querySelector('.sos'); if(sosBtn) sosBtn.style.display='none';
-  var family=getFamilyPhone();
-  box.innerHTML='<div class="nearby-card">'
-    +'<h3 style="font-size:1.3rem">📍 需要帮忙找地方？</h3>'
-    +'<p style="font-size:1.05rem">点下面的大按钮就行，不用看地图、不用打字。</p>'
-    +'<div class="nearby-actions">'
-    +'<a class="btn big" href="tel:120" style="font-size:1.25rem;padding:20px">🚑 打 120 急救电话</a>'
-    +(family?'<a class="btn big btn-blue" href="tel:'+esc(family)+'" style="font-size:1.25rem;padding:20px">📞 打电话给家人</a>'
-            :'<button class="btn big btn-blue" onclick="setFamilyPhone()" style="font-size:1.25rem;padding:20px;width:100%">📞 设置家人电话</button>')
-    +'<a class="btn big" href="https://uri.amap.com/search?keyword='+encodeURIComponent('药店')+'&src=yinlingzhiban&callnative=1" target="_blank" rel="noopener" style="font-size:1.05rem">💊 会用地图的话，点这里看附近药店</a>'
-    +'</div>'
-    +'<div class="tip" style="font-size:1rem">看病买药，打给家人最稳妥。</div></div>';
-  speak('需要帮忙找地方，直接点大按钮打电话。看病买药，打给家人最稳妥。');
+ var box=document.getElementById('nearbyResult');
+ var sosBtn=document.querySelector('.sos'); if(sosBtn) sosBtn.style.display='none';
+ var family=getFamilyPhone();
+ box.innerHTML='<div class="nearby-card">'
+ +'<h3 style="font-size:1.3rem"> 需要帮忙找地方？</h3>'
+ +'<p style="font-size:1.05rem">点下面的大按钮就行，不用看地图、不用打字。</p>'
+ +'<div class="nearby-actions">'
+ +'<a class="btn big" href="tel:120" style="font-size:1.25rem;padding:20px"> 打 120 急救电话</a>'
+ +(family?'<a class="btn big btn-blue" href="tel:'+esc(family)+'" style="font-size:1.25rem;padding:20px"> 打电话给家人</a>'
+ :'<button class="btn big btn-blue" onclick="setFamilyPhone()" style="font-size:1.25rem;padding:20px;width:100%"> 设置家人电话</button>')
+ +'<a class="btn big" href="https://uri.amap.com/search?keyword='+encodeURIComponent('药店')+'&src=yinlingzhiban&callnative=1" target="_blank" rel="noopener" style="font-size:1.05rem"> 会用地图的话，点这里看附近药店</a>'
+ +'</div>'
+ +'<div class="tip" style="font-size:1rem">看病买药，打给家人最稳妥。</div></div>';
+ speak('需要帮忙找地方，直接点大按钮打电话。看病买药，打给家人最稳妥。');
 }
-</script>
-</body>
-</html>
+
+// v2.5：装不了的环境，进页面就直接把话说明白（每个会话弹一次）
+setTimeout(function(){
+ try{
+  if(isStandalone()) return;
+  if(!(isWeChat||isInAppBrowser())) return;
+  if(sessionStorage.getItem('installTipShown')) return;
+  sessionStorage.setItem('installTipShown','1');
+  showInstallModal(isWeChat?'wechat':'inapp');
+ }catch(e){}
+},1000);
+</script></body></html>
