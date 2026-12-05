@@ -1,9 +1,9 @@
 /* 银龄智伴 PWA Service Worker
    职责：离线缓存 + 系统级定时提醒（页面关闭也能到点弹通知）
-   v3：HTML 改为「网络优先」，保证发版后老用户能拿到新版；
+   v3.2：HTML 网络优先；位置分享改为分享链接（微信才会出现在分享面板）
        静态资源仍「缓存优先」，保证离线可用。
 */
-const CACHE = 'ylzb-v31';
+const CACHE = 'ylzb-v32';
 const SHELL = [
   './', './index.html', './family.html',
   './js/geo.js', './js/relay.js',
