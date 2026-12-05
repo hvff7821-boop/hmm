@@ -308,6 +308,10 @@ function setFamilyPhone(){
  } else if(p!==null){ toast('号码不太对，请重新设置'); }
 }
 function shareLocation(){
+ if(typeof YLGeo==='undefined'){
+  geoShow('<div class="geo-card bad"><div class="geo-t">定位组件没加载好</div><div class="geo-s">请连上网络后再点一次。着急的话直接打电话告诉家人您在哪。</div></div>');
+  return;
+ }
  if(!navigator.geolocation){ geoShow('这个浏览器不支持定位，请直接打电话告诉家人您在哪。'); return; }
  var btn=document.getElementById('geoBtn');
  if(btn){ btn.disabled=true; btn.textContent='正在定位，请等几秒…'; }
