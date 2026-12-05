@@ -180,7 +180,7 @@
 <div class="remind-mask" id="installModal"><div class="remind-box" style="text-align:left">
 <div class="r-title" style="text-align:center;font-size:1.22rem">装到手机桌面</div>
 <div id="installModalBody" style="color:var(--text);margin:10px 0 4px"></div>
-<div class="im-foot"><button class="btn" id="imCopy" onclick="copySiteUrl()" style="background:#d92d20;font-size:1.08rem;margin:0">复制网址（点了就复制好）</button><div class="im-links"><a onclick="openInSafari()">用 Safari 打开</a><span>·</span><a onclick="closeInstallModal()">先关掉</a></div></div>
+<div class="im-foot"><button class="btn" id="imCopy" onclick="copySiteUrl()" style="background:#d92d20;font-size:1.08rem;margin:0">复制网址（点了就复制好）</button><button class="btn" id="imOk" onclick="closeInstallModal()" style="background:var(--orange);font-size:1.08rem;margin:0;display:none">好的，我去添加</button><div class="im-links" id="imLinks"><a onclick="openInSafari()">用 Safari 打开</a><span>·</span><a onclick="closeInstallModal()">先关掉</a></div></div>
 </div></div>
 <!-- 到点提醒：全屏大字，老人一眼就看见 --><div class="remind-mask" id="remindModal"><div class="remind-box"><div class="bell"></div><div class="r-title" id="remindTitle">时间到啦！</div><div class="r-detail" id="remindDetail"></div><button class="btn" onclick="reSpeakReminder()"> 再读一遍</button><button class="btn btn-blue" onclick="closeReminder()"> 我知道了</button></div></div><script>
 /* ============================================================
@@ -672,7 +672,7 @@ var isWeChat=/MicroMessenger/i.test(navigator.userAgent);
 // 初始提示：装到桌面后才是完整软件体验
 setInstallState('装到桌面后，就像微信一样是个独立软件，一点就开。');
 if(isWeChat || isInAppBrowser()){
- setInstallState('这个窗口没有“添加到主屏幕”，点上面按钮，我教您 3 步装好。');
+ setInstallState('');
  var _t=document.getElementById('ihTitle'); if(_t) _t.textContent='先装到桌面，再正常用';
  var _d=document.getElementById('ihDesc'); if(_d) _d.innerHTML='您现在的窗口装不了（没有分享按钮）。点下面按钮，我一步一步教您。';
  var _b=document.getElementById('ihBtn'); if(_b){ _b.textContent='教我怎么装'; _b.className='ih-btn alert'; }
@@ -732,6 +732,11 @@ function showInstallModal(kind){
   html='<div class="why">在浏览器菜单里点 <b>“安装应用”</b> 或 <b>“添加到主屏幕”</b>，桌面上就有图标了。</div><div class="urlbox">'+SITE_URL+'</div>';
  }
  body.innerHTML=html;
+ var cb=document.getElementById('imCopy'), ok=document.getElementById('imOk'), lk=document.getElementById('imLinks');
+ var needCopy=(kind==='wechat'||kind==='inapp');
+ if(cb) cb.style.display=needCopy?'block':'none';
+ if(ok) ok.style.display=needCopy?'none':'block';
+ if(lk) lk.style.display=needCopy?'flex':'none';
  box.classList.add('show');
  try{ speak(kind==='wechat'||kind==='inapp'?'这个窗口装不了。请先复制网址，再用手机自带的浏览器打开，就能添加到主屏幕。':'请点屏幕最下面的分享按钮，再选添加到主屏幕。'); }catch(e){}
 }
