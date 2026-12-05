@@ -161,6 +161,7 @@
 .care-code{font-size:1.9rem;letter-spacing:3px;font-weight:900;color:#b8470a;background:#fff8ee;border:2px dashed #ffb877;border-radius:14px;padding:12px;text-align:center;margin:10px 0}
 .care-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f9e65;margin-right:6px;vertical-align:middle}
 .care-dot.off{background:#c9c0ad}
+body[data-page="sos"] .sos{display:none}
 .geo-card{margin-top:12px;background:#fff;border:2px solid #e5e0d8;border-radius:16px;padding:16px;text-align:left}
 .geo-card.warn{border-color:#f0b429;background:#fffdf5}
 .geo-card.bad{border-color:#e05353;background:#fff6f6}
@@ -214,6 +215,7 @@ function toast(msg){
  speak(msg);
 }
 function go(p){
+ document.body.setAttribute('data-page',p);
  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
  document.getElementById('p-'+p).classList.add('active');
  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.p===p);});
