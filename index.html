@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <!-- build v2.5 install-guide --><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"><title>银龄智伴 · 您的暖心伙伴</title><meta name="theme-color" content="#ff8a3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="银龄智伴"><meta name="description" content="给老人的暖心陪伴软件：到点大声提醒吃药、手机通知、语音播报、一键求助"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" href="./icons/icon-192.png" type="image/png"><style>
- :root{--orange:#ff8a3d;--orange-d:#f06a1f;--blue:#2b6cb0;--blue-d:#1c4f88;--bg:#f7f5f0;--card:#fff;--text:#1f2430;--muted:#7a8394;--green:#2f9e65;--red:#e53e3e;--shadow:0 8px 24px rgba(60,50,40,.1);--fs:18px}
+ :root{--orange:#ff8a3d;--orange-d:#f06a1f;--blue:#2b6cb0;--blue-d:#1c4f88;--bg:#f7f5f0;--card:#fff;--text:#1f2430;--muted:#7a8394;--green:#2f9e65;--red:#e53e3e;--shadow:0 8px 24px rgba(60,50,40,.1);--fs:19px}
  body{font-size:var(--fs)}
- body.fs2{--fs:21px}
- body.fs3{--fs:24px}
+ body.fs2{--fs:22px}
+ body.fs3{--fs:26px}
  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:100px}
  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -20,14 +20,14 @@
  .page.active{display:block}
  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
  h2{font-size:1.4rem;margin-bottom:6px}
- .sub{color:var(--muted);font-size:1rem;margin-bottom:20px}
+ .sub{color:var(--muted);font-size:1.08rem;margin-bottom:20px}
 
  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
  .func{background:var(--card);border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);text-align:center;transition:transform .15s;border:3px solid #e8e4dc;min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center}
  .func:active{transform:scale(.96);border-color:var(--orange)}
  .func .ico{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-size:2.3rem;margin-bottom:12px;color:#fff}
  .func .name{font-size:1.3rem;font-weight:900;color:var(--text)}
- .func .desc{font-size:.9rem;color:var(--muted);margin-top:6px}
+ .func .desc{font-size:1rem;color:var(--muted);margin-top:6px}
  .c1{background:linear-gradient(135deg,#6c8cff,#5070e8)}.c2{background:linear-gradient(135deg,#ff8a3d,#f06a1f)}
  .c3{background:linear-gradient(135deg,#2f9e65,#24804f)}.c4{background:linear-gradient(135deg,#e05353,#c93b3b)}
  .c5{background:linear-gradient(135deg,#a06bff,#7d47e0)}.c6{background:linear-gradient(135deg,#20a8b5,#158291)}
@@ -36,10 +36,10 @@
  /* 首页顶部安装引导横幅 */
  .install-hero{background:linear-gradient(135deg,#fff4e8,#ffe9d2);border:3px solid var(--orange);border-radius:22px;padding:20px;margin-bottom:22px;text-align:center;box-shadow:var(--shadow)}
  .ih-title{font-size:1.35rem;font-weight:900;color:#b8470a}
- .ih-desc{font-size:.95rem;color:#7a5a3a;margin:8px 0 14px;line-height:1.5}
+ .ih-desc{font-size:1.05rem;color:#7a5a3a;margin:8px 0 14px;line-height:1.5}
  .ih-btn{display:block;width:100%;background:var(--orange);color:#fff;font-size:1.2rem;font-weight:900;padding:16px;border:none;border-radius:16px;box-shadow:0 6px 16px rgba(240,106,31,.35)}
  .ih-btn:active{transform:scale(.97)}
- .ih-state{font-size:.9rem;color:#8a5a2a;margin-top:12px;line-height:1.5;text-align:left}
+ .ih-state{font-size:1rem;color:#8a5a2a;margin-top:12px;line-height:1.5;text-align:left}
 
  .sos{position:fixed;right:16px;bottom:96px;z-index:30;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#ff5b5b,#d92e2e);color:#fff;font-size:1rem;font-weight:800;box-shadow:0 8px 24px rgba(217,46,46,.5);border:4px solid #fff;opacity:.92}
  .sos:active{transform:scale(.92)}
@@ -47,7 +47,7 @@
  .tabbar{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:#fff;display:flex;box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:20;border-radius:20px 20px 0 0;padding:8px 0 10px}
  .tab{flex:1;text-align:center;color:var(--muted);transition:color .2s}
  .tab .ti{display:block;line-height:1.2;height:26px}.tab .ti svg{width:26px;height:26px;display:block;margin:0 auto}
- .tab .tl{font-size:.78rem;font-weight:600}
+ .tab .tl{font-size:.84rem;font-weight:600}
  .tab.on{color:var(--orange-d)}
 
  .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
@@ -102,9 +102,9 @@
  /* 主动提醒：不用打卡，到点手机弹通知 + 大声读 */
  .notify-banner{background:linear-gradient(135deg,#fff3e8,#ffe1c8);border:2px solid var(--orange);border-radius:18px;padding:16px;margin-bottom:16px}
  .notify-banner h3{color:var(--orange-d);font-size:1.15rem;margin-bottom:6px}
- .notify-banner p{font-size:.95rem;color:#7a5a3a;line-height:1.6;margin-bottom:12px}
+ .notify-banner p{font-size:1.05rem;color:#7a5a3a;line-height:1.6;margin-bottom:12px}
  .notify-banner .btn{font-size:1.15rem;padding:16px;min-height:56px}
- .notify-state{font-size:.9rem;margin-top:10px;color:#7a5a3a;line-height:1.5}
+ .notify-state{font-size:1rem;margin-top:10px;color:#7a5a3a;line-height:1.5}
  .remind-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #f0ece4}
  .remind-item:last-child{border:0}
  .remind-time{background:var(--orange);color:#fff;border-radius:12px;padding:8px 10px;font-size:1.05rem;font-weight:900;flex-shrink:0}
@@ -144,7 +144,7 @@
  .bp-item:last-child{border:0}
  .bp-del{color:#c53030;font-size:.85rem;padding:4px 8px}
  .ai-badge{display:inline-block;background:#e6f0fb;color:#2b6cb0;font-size:.75rem;padding:2px 8px;border-radius:8px;margin-left:6px;font-weight:600}
- .disclaimer{background:#fff8e8;border:2px solid #f5d98c;border-radius:14px;padding:14px;font-size:.88rem;color:#8a6d1f;line-height:1.6;margin-top:12px}
+ .disclaimer{background:#fff8e8;border:2px solid #f5d98c;border-radius:14px;padding:16px;font-size:1.02rem;color:#7a5d16;line-height:1.7;margin-top:12px}
 
 /* ===== v2.5 安装引导（App 内置窗口专用） ===== */
 #installModal .remind-box{max-height:94vh;overflow-y:auto}
@@ -166,7 +166,7 @@ body[data-page="sos"] .sos{display:none}
 .geo-card.warn{border-color:#f0b429;background:#fffdf5}
 .geo-card.bad{border-color:#e05353;background:#fff6f6}
 .geo-t{font-size:1.18rem;font-weight:800;color:#1c1c1e;margin-bottom:6px}
-.geo-s{font-size:.98rem;color:#5a5145;line-height:1.6}
+.geo-s{font-size:1.08rem;color:#5a5145;line-height:1.6}
 .geo-acc{margin-top:10px;font-size:1rem;font-weight:700;padding:8px 10px;border-radius:10px;text-align:center}
 .geo-acc.ok{background:#e8f7ef;color:#12a05c}
 .geo-acc.no{background:#fdeceb;color:#c0332c}
@@ -174,6 +174,22 @@ body[data-page="sos"] .sos{display:none}
 .geo-bar i{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#f5a623,#f06a1f);animation:gb 1.1s ease-in-out infinite}
 @keyframes gb{0%{margin-left:-40%}100%{margin-left:100%}}
 .geo-link{display:block;margin-top:10px;text-align:center;color:#1f5f8b;font-weight:700;text-decoration:underline;font-size:1rem}
+/* v3.2 位置卡：大字、少字、只留能点的 */
+.geo-card{padding:20px}
+.geo-big{font-size:1.55rem;font-weight:900;color:#1c1c1e;margin-bottom:12px}
+.geo-lv{display:inline-block;font-size:1.18rem;font-weight:800;padding:9px 18px;border-radius:14px;margin-bottom:4px}
+.geo-lv.ok{background:#e8f7ef;color:#0f9c58}
+.geo-lv.mid{background:#fff5e0;color:#a86b00}
+.geo-lv.no{background:#fdeceb;color:#c0332c}
+.geo-care{margin:12px 0 4px;background:#eefaf2;border:2px solid #b7e2c9;border-radius:14px;padding:14px;font-size:1.12rem;font-weight:800;color:#157a4a;text-align:center;line-height:1.5}
+.big-btn{display:block;width:100%;border:0;border-radius:18px;padding:19px;font-size:1.28rem;font-weight:900;margin-top:14px;letter-spacing:1px}
+.big-btn:active{transform:scale(.98)}
+.big-green{background:#07c160;color:#fff;box-shadow:0 8px 20px rgba(7,193,96,.35)}
+.big-ghost{background:#efece4;color:#3a3a3a}
+.howto{margin:6px 0 4px;padding-left:0;list-style:none;counter-reset:h}
+.howto li{position:relative;padding:14px 0 14px 56px;font-size:1.18rem;line-height:1.5;border-bottom:1px dashed #e6e0d4}
+.howto li:last-child{border-bottom:0}
+.howto li::before{counter-increment:h;content:counter(h);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font-size:1.15rem;font-weight:900;display:grid;place-items:center}
 .geo-url{margin-top:8px;background:#f4f1ea;border-radius:10px;padding:10px;font-size:.82rem;color:#5a5145;word-break:break-all}
 .urlbox{background:#f4f1ea;border:1px dashed #c9c0ad;border-radius:10px;padding:9px;font-size:.78rem;color:#5a5145;word-break:break-all;margin-top:10px;text-align:center}
 
@@ -205,7 +221,7 @@ html.pwa-standalone .install-only{display:none!important}
  }catch(e){}
 })();
 </script>
-</head><body><div class="top"><div class="top-row"><div><div class="greet" id="greet">您好呀</div><div class="date" id="date"></div></div><div style="display:flex;gap:8px;align-items:center"><button class="voice-btn" id="fontBtn" onclick="cycleFont()" title="调字号" style="font-size:.82rem">字号</button><button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">声音开</button></div></div><div class="time-big" id="clock">08:00</div><div class="weather" id="topWeather"> 点首页"查天气"看您那里的实时天气</div></div><div class="page active" id="p-home"><!-- 首页顶部：装到桌面引导（最显眼位置） --><div class="install-hero" id="installHero"><div class="ih-title" id="ihTitle">把它装到手机桌面</div><div class="ih-desc" id="ihDesc">装好后像微信一样是个独立软件：桌面上有个图标，一点就开，到点手机还会提醒您</div><button class="ih-btn" id="ihBtn" onclick="installApp()">点这里装到桌面</button><div class="ih-state" id="installHeroState"></div><button class="ih-dismiss" onclick="dismissInstall()">我已经装好了，别再提示我</button></div><h2>想做点什么？</h2><p class="sub">点一下大图标，我来帮您</p><div class="grid"><button class="func" onclick="go('chat')"><div class="ico c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></div><div class="name">陪我聊天</div><div class="desc">真AI陪您说话</div></button><button class="func" onclick="go('health')"><div class="ico c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div class="name">到点提醒</div><div class="desc">手机通知+大声提醒</div></button><button class="func" onclick="go('scam')"><div class="ico c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="name">反诈助手</div><div class="desc">检测可疑短信</div></button><button class="func" onclick="go('sos')"><div class="ico c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v5M12 17h.01"/></svg></div><div class="name">紧急求助</div><div class="desc">一键打电话求救</div></button><button class="func" onclick="getWeather()"><div class="ico c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.5 3.5l1.4 1.4M11 5l-1.4 1.4"/><path d="M6 19a4 4 0 0 1 4-4h6a3.5 3.5 0 0 1 0 7H9a3 3 0 0 1-3-3z"/></svg></div><div class="name">查天气</div><div class="desc">您那里的实时天气</div></button><button class="func" onclick="findNearby()"><div class="ico c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="name">找附近</div><div class="desc">找医院药店</div></button></div><div id="weatherResult"></div><div id="nearbyResult"></div></div><div class="page" id="p-chat"><h2> 陪我聊天</h2><p class="sub">陪您说说话，帮您解决常见问题</p><div class="quick"><button onclick="sendQuick('今天天气怎么样？')">今天天气</button><button onclick="sendQuick('陪我说说话')">陪我聊聊</button><button onclick="sendQuick('我有点孤单')">有点孤单</button><button onclick="sendQuick('怎么防诈骗')">防诈骗</button></div><div class="chat-box" id="chatBox"><div class="msg ai" id="chatWelcome">您好呀！我是银龄智伴，接入了真实AI，什么都能聊～ 有什么想聊的，或者需要我帮忙的，随时告诉我 </div></div><div class="chat-input"><input id="chatInput" placeholder="在这里打字..." onkeydown="if(event.key==='Enter')sendMsg()"><button class="send" onclick="sendMsg()">发送</button></div><div class="disclaimer"> 说实话：这里用的是<b>内置的暖心话术库</b>，能陪您聊天、回答常见手机问题，但它<b>不是真AI</b>，回复是预设的。如果你想接入真AI，可在下方填入免费AI的密钥；涉及就医、用药、钱财，请以家人和医生的意见为准。</div><div class="card" style="margin-top:12px"><h3> 可选：接入真AI</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">有密钥的话填这里，聊天就会用真AI回复（密钥只存在您手机里）。没有就跳过，用内置陪聊一样能用。</p><input id="aiKey" type="password" placeholder="粘贴 API Key（可选）" style="width:100%;padding:12px;border:2px solid #e5e0d8;border-radius:12px;font-size:1rem" value=""><button class="btn btn-block btn-blue" onclick="saveAIKey()">保存密钥</button><p id="aiKeyStatus" style="font-size:.88rem;color:var(--muted);margin-top:8px"></p></div></div><div class="page" id="p-health"><h2> 到点提醒</h2><p class="sub">到时间我主动喊您，不用您来点</p><div class="notify-banner" id="notifyBanner"><h3> 装到桌面，像个软件一样用</h3><p>点下面第一个按钮，把"银龄智伴"装到手机桌面。装好后<b>桌面上多了个图标，一点就打开，没有网址栏</b>。再开启提醒，到点手机就会响。</p><button class="btn btn-block" id="installBtn" onclick="installApp()"> 安装到手机桌面</button><button class="btn btn-block btn-blue" id="enableNotifyBtn" onclick="enableNotify()"> 开启到点提醒</button><button class="btn btn-block btn-green" onclick="testReminder()"> 先试一下提醒</button><div class="notify-state" id="notifyState"></div><div class="notify-state" id="installState"></div></div><div class="card"><h3> 我的提醒清单 <button class="btn" style="margin-left:auto;padding:8px 14px;font-size:.9rem" onclick="addMed()">+ 添加</button></h3><div id="medList"></div></div><div class="card"><h3> 血压记录</h3><div class="bp-row"><input id="bpHigh" type="number" placeholder="高压 如120"><input id="bpLow" type="number" placeholder="低压 如80"></div><button class="btn btn-block btn-blue" onclick="saveBP()">保存今天的血压</button><div id="bpHistory"></div></div><div class="card" id="careCard"><h3>家人看护</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">开启后，您的子女能看到您今天吃没吃药、血压多少、有没有按求助。只同步这个软件里的记录，不看你手机里的其他东西。</p><div id="careBody"></div></div><div class="card"><h3> 健康小贴士</h3><p style="color:var(--muted)">换季温差大，记得及时添衣，多喝温水，早点休息哦～</p></div><div class="disclaimer"> 手机提醒需要：允许通知、页面保持打开、手机没静音。关掉页面或锁屏后提醒可能不响。本应用不是医疗设备，血压数据仅供参考，身体不适请及时就医。<div style="text-align:center;color:#b9b2a6;font-size:.78rem;margin-top:10px">版本 v3.1 · 2026-12-05 · 已装好就不再劝装 · 位置可一键发微信</div></div></div><div class="page" id="p-scam"><h2> 反诈助手</h2><p class="sub">把可疑短信复制进来，我帮您看看</p><div class="card"><h3> 粘贴可疑短信</h3><textarea class="scam-input" id="scamText" placeholder="把收到的短信内容复制粘贴到这里，然后点下面的检测按钮…"></textarea><button class="btn btn-block" onclick="detectScam()"> 帮我检测这条短信</button></div><p class="sub" style="margin:16px 0 8px">或者点下面的例子试试：</p><div class="scam-opt" onclick="fillScam('police')"> 冒充公检法：「你涉嫌违法，请把钱转到安全账户配合调查」</div><div class="scam-opt" onclick="fillScam('prize')"> 虚假中奖：「恭喜你中奖10万元！点击链接填写信息领奖」</div><div class="scam-opt" onclick="fillScam('friend')"> 冒充熟人：「我是老张，换了新号码，急用钱借我5000」</div><div class="result" id="scamResult"></div><div class="disclaimer"> 检测基于常见诈骗话术规则，仅供参考。拿不准时，一律不要转账、不要点链接、不要给验证码，先打电话给家人或拨打 96110 反诈专线核实。</div></div><div class="page" id="p-sos" style="text-align:center"><h2> 紧急求助</h2><p class="sub">遇到紧急情况，点下面的大按钮</p><div class="sos-big">SOS</div><a class="help-btn help-red" href="tel:120"> 打 120 急救电话</a><a class="help-btn help-red" href="tel:110" style="background:linear-gradient(135deg,#e05353,#c93b3b)"> 打 110 报警电话</a><a class="help-btn help-blue" id="sosFamily" href="#" onclick="return callFamily()"> 打电话给家人</a><button class="help-btn help-orange" id="geoBtn" onclick="shareLocation()"> 把我的位置发给家人</button><div id="geoResult"></div><div class="disclaimer" style="text-align:left"> 请如实说明：这个应用<b>无法自动通知家人或社区</b>。遇到危险，最可靠的是<b>直接打电话</b>。上面的按钮会真的拨打电话、真的把位置发出去，需要您在手机上确认。"发位置"会先算准您在哪儿，再直接调起手机的分享窗口，选<b>微信</b>就能发给家人，不用自己复制链接；个别手机不支持时才退回复制。</div></div><button class="sos" onclick="go('sos');careSend({t:'sos'})" title="紧急求助">SOS</button><div class="tabbar"><button class="tab on" data-p="home" onclick="go('home')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="tl">首页</span></button><button class="tab" data-p="chat" onclick="go('chat')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></span><span class="tl">聊天</span></button><button class="tab" data-p="health" onclick="go('health')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tl">提醒</span></button><button class="tab" data-p="scam" onclick="go('scam')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tl">反诈</span></button></div><div class="toast" id="toast"></div><!-- 安装引导（v2.5）：真按钮 + Safari 底栏示意图 -->
+</head><body><div class="top"><div class="top-row"><div><div class="greet" id="greet">您好呀</div><div class="date" id="date"></div></div><div style="display:flex;gap:8px;align-items:center"><button class="voice-btn" id="fontBtn" onclick="cycleFont()" title="调字号" style="font-size:.82rem">字号</button><button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">声音开</button></div></div><div class="time-big" id="clock">08:00</div><div class="weather" id="topWeather"> 点首页"查天气"看您那里的实时天气</div></div><div class="page active" id="p-home"><!-- 首页顶部：装到桌面引导（最显眼位置） --><div class="install-hero" id="installHero"><div class="ih-title" id="ihTitle">把它装到手机桌面</div><div class="ih-desc" id="ihDesc">装好后像微信一样是个独立软件：桌面上有个图标，一点就开，到点手机还会提醒您</div><button class="ih-btn" id="ihBtn" onclick="installApp()">点这里装到桌面</button><div class="ih-state" id="installHeroState"></div><button class="ih-dismiss" onclick="dismissInstall()">我已经装好了，别再提示我</button></div><h2>想做点什么？</h2><p class="sub">点一下大图标，我来帮您</p><div class="grid"><button class="func" onclick="go('chat')"><div class="ico c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></div><div class="name">陪我聊天</div><div class="desc">真AI陪您说话</div></button><button class="func" onclick="go('health')"><div class="ico c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div class="name">到点提醒</div><div class="desc">手机通知+大声提醒</div></button><button class="func" onclick="go('scam')"><div class="ico c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="name">反诈助手</div><div class="desc">检测可疑短信</div></button><button class="func" onclick="go('sos')"><div class="ico c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v5M12 17h.01"/></svg></div><div class="name">紧急求助</div><div class="desc">一键打电话求救</div></button><button class="func" onclick="getWeather()"><div class="ico c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.5 3.5l1.4 1.4M11 5l-1.4 1.4"/><path d="M6 19a4 4 0 0 1 4-4h6a3.5 3.5 0 0 1 0 7H9a3 3 0 0 1-3-3z"/></svg></div><div class="name">查天气</div><div class="desc">您那里的实时天气</div></button><button class="func" onclick="findNearby()"><div class="ico c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="name">找附近</div><div class="desc">找医院药店</div></button></div><div id="weatherResult"></div><div id="nearbyResult"></div></div><div class="page" id="p-chat"><h2> 陪我聊天</h2><p class="sub">陪您说说话，帮您解决常见问题</p><div class="quick"><button onclick="sendQuick('今天天气怎么样？')">今天天气</button><button onclick="sendQuick('陪我说说话')">陪我聊聊</button><button onclick="sendQuick('我有点孤单')">有点孤单</button><button onclick="sendQuick('怎么防诈骗')">防诈骗</button></div><div class="chat-box" id="chatBox"><div class="msg ai" id="chatWelcome">您好呀！我是银龄智伴，接入了真实AI，什么都能聊～ 有什么想聊的，或者需要我帮忙的，随时告诉我 </div></div><div class="chat-input"><input id="chatInput" placeholder="在这里打字..." onkeydown="if(event.key==='Enter')sendMsg()"><button class="send" onclick="sendMsg()">发送</button></div><div class="disclaimer"> 说实话：这里用的是<b>内置的暖心话术库</b>，能陪您聊天、回答常见手机问题，但它<b>不是真AI</b>，回复是预设的。如果你想接入真AI，可在下方填入免费AI的密钥；涉及就医、用药、钱财，请以家人和医生的意见为准。</div><div class="card" style="margin-top:12px"><h3> 可选：接入真AI</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">有密钥的话填这里，聊天就会用真AI回复（密钥只存在您手机里）。没有就跳过，用内置陪聊一样能用。</p><input id="aiKey" type="password" placeholder="粘贴 API Key（可选）" style="width:100%;padding:12px;border:2px solid #e5e0d8;border-radius:12px;font-size:1rem" value=""><button class="btn btn-block btn-blue" onclick="saveAIKey()">保存密钥</button><p id="aiKeyStatus" style="font-size:.88rem;color:var(--muted);margin-top:8px"></p></div></div><div class="page" id="p-health"><h2> 到点提醒</h2><p class="sub">到时间我主动喊您，不用您来点</p><div class="notify-banner" id="notifyBanner"><h3> 装到桌面，像个软件一样用</h3><p>点下面第一个按钮，把"银龄智伴"装到手机桌面。装好后<b>桌面上多了个图标，一点就打开，没有网址栏</b>。再开启提醒，到点手机就会响。</p><button class="btn btn-block" id="installBtn" onclick="installApp()"> 安装到手机桌面</button><button class="btn btn-block btn-blue" id="enableNotifyBtn" onclick="enableNotify()"> 开启到点提醒</button><button class="btn btn-block btn-green" onclick="testReminder()"> 先试一下提醒</button><div class="notify-state" id="notifyState"></div><div class="notify-state" id="installState"></div></div><div class="card"><h3> 我的提醒清单 <button class="btn" style="margin-left:auto;padding:8px 14px;font-size:.9rem" onclick="addMed()">+ 添加</button></h3><div id="medList"></div></div><div class="card"><h3> 血压记录</h3><div class="bp-row"><input id="bpHigh" type="number" placeholder="高压 如120"><input id="bpLow" type="number" placeholder="低压 如80"></div><button class="btn btn-block btn-blue" onclick="saveBP()">保存今天的血压</button><div id="bpHistory"></div></div><div class="card" id="careCard"><h3>家人看护</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">开启后，您的子女能看到您今天吃没吃药、血压多少、有没有按求助。只同步这个软件里的记录，不看你手机里的其他东西。</p><div id="careBody"></div></div><div class="card"><h3> 健康小贴士</h3><p style="color:var(--muted)">换季温差大，记得及时添衣，多喝温水，早点休息哦～</p></div><div class="disclaimer"> 手机提醒需要：允许通知、页面保持打开、手机没静音。关掉页面或锁屏后提醒可能不响。本应用不是医疗设备，血压数据仅供参考，身体不适请及时就医。<div style="text-align:center;color:#b9b2a6;font-size:.78rem;margin-top:10px">版本 v3.2 · 2026-12-06 · 字更大 · 位置发微信有步骤图</div></div></div><div class="page" id="p-scam"><h2> 反诈助手</h2><p class="sub">把可疑短信复制进来，我帮您看看</p><div class="card"><h3> 粘贴可疑短信</h3><textarea class="scam-input" id="scamText" placeholder="把收到的短信内容复制粘贴到这里，然后点下面的检测按钮…"></textarea><button class="btn btn-block" onclick="detectScam()"> 帮我检测这条短信</button></div><p class="sub" style="margin:16px 0 8px">或者点下面的例子试试：</p><div class="scam-opt" onclick="fillScam('police')"> 冒充公检法：「你涉嫌违法，请把钱转到安全账户配合调查」</div><div class="scam-opt" onclick="fillScam('prize')"> 虚假中奖：「恭喜你中奖10万元！点击链接填写信息领奖」</div><div class="scam-opt" onclick="fillScam('friend')"> 冒充熟人：「我是老张，换了新号码，急用钱借我5000」</div><div class="result" id="scamResult"></div><div class="disclaimer"> 检测基于常见诈骗话术规则，仅供参考。拿不准时，一律不要转账、不要点链接、不要给验证码，先打电话给家人或拨打 96110 反诈专线核实。</div></div><div class="page" id="p-sos" style="text-align:center"><h2> 紧急求助</h2><p class="sub">遇到紧急情况，点下面的大按钮</p><div class="sos-big">SOS</div><a class="help-btn help-red" href="tel:120"> 打 120 急救电话</a><a class="help-btn help-red" href="tel:110" style="background:linear-gradient(135deg,#e05353,#c93b3b)"> 打 110 报警电话</a><a class="help-btn help-blue" id="sosFamily" href="#" onclick="return callFamily()"> 打电话给家人</a><button class="help-btn help-orange" id="geoBtn" onclick="shareLocation()"> 让子女知道我在哪儿</button><div id="geoResult"></div><div class="disclaimer" style="text-align:left">这个软件<b>不会自动报警</b>。有危险，<b>先打电话</b>，电话一通家人就知道。<br>“让子女知道我在哪儿”只是把位置算准，再用微信发出去，需要您自己点一下。</div></div><button class="sos" onclick="go('sos');careSend({t:'sos'})" title="紧急求助">SOS</button><div class="tabbar"><button class="tab on" data-p="home" onclick="go('home')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="tl">首页</span></button><button class="tab" data-p="chat" onclick="go('chat')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></span><span class="tl">聊天</span></button><button class="tab" data-p="health" onclick="go('health')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tl">提醒</span></button><button class="tab" data-p="scam" onclick="go('scam')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tl">反诈</span></button></div><div class="toast" id="toast"></div><!-- 安装引导（v2.5）：真按钮 + Safari 底栏示意图 -->
 <div id="safariIll" style="display:none"><svg viewBox="0 0 340 160" height="152" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:272px;display:block;margin:0 auto">
 <rect x="8" y="4" width="324" height="112" rx="18" fill="#fff" stroke="#d9d2c4" stroke-width="2"/>
 <rect x="28" y="20" width="118" height="10" rx="5" fill="#ece5d8"/>
@@ -366,7 +382,7 @@ function shareLocation(){
  }).then(function(r){
   geoDone(r.lng,r.lat,r.acc);
  }, function(err){
-  if(btn){ btn.disabled=false; btn.textContent=' 把我的位置发给家人'; }
+  if(btn){ btn.disabled=false; btn.textContent=' 让子女知道我在哪儿'; }
   var code=err&&err.code;
   var msg=(code===1)?'您没允许定位。请到手机“设置”里允许本软件使用位置，再点一次。'
     :(code===3?'等太久了，信号不好。请到窗边或门口再点一次。'
@@ -379,76 +395,70 @@ function shareLocation(){
 var lastGeo=null;
 function geoDone(lng,lat,acc){
  var btn=document.getElementById('geoBtn');
- if(btn){ btn.disabled=false; btn.textContent=' 再发一次位置'; }
- var lv=YLGeo.accuracyLevel(acc);
+ if(btn){ btn.disabled=false; btn.textContent=' 重新找我的位置'; }
+ var a=+acc||999;
+ var lv = a<=35 ? {k:'ok',t:'很准'} : (a<=120 ? {k:'mid',t:'还行，能找到附近'} : {k:'no',t:'不太准，请到窗边'});
  var mapUrl=YLGeo.amapMarker(lng,lat,'我的位置');
- var d=new Date();
- var hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
- var text='【我的位置】我现在在这里（'+hm+'），点开就是地图，能直接导航过来：\n'+mapUrl+'\n'+lv.text;
- lastGeo={text:text,url:mapUrl,acc:acc,lv:lv};
- try{ store('lastLoc',JSON.stringify({lng:+lng,lat:+lat,acc:Math.round(acc||0),ts:Date.now()})); }catch(e){}
- careSend({t:'loc',lng:+lng,lat:+lat,acc:Math.round(acc||0)});
+ lastGeo={url:mapUrl,acc:a,lv:lv,lng:lng,lat:lat};
+ try{ store('lastLoc',JSON.stringify({lng:+lng,lat:+lat,acc:Math.round(a),ts:Date.now()})); }catch(e){}
+ careSend({t:'loc',lng:+lng,lat:+lat,acc:Math.round(a)});
  geoShow(geoCardHTML(lv,mapUrl));
- speak('位置拿到了。点中间那个绿色的按钮，就能直接发给微信里的家人。');
+ speak('位置找到了。想发到微信，就点绿色的大按钮。');
 }
 
-// 位置卡：主按钮直接调起手机自带的"分享"，里面就有微信，不用复制粘贴
+// 位置卡：一句标题、一个精度、最多三个能点的东西
 function geoCardHTML(lv,mapUrl){
- var canShare=!!navigator.share;
- return '<div class="geo-card '+(lv.good?'':'warn')+'">'
-  +'<div class="geo-t">位置拿到了</div>'
-  +'<div class="geo-acc '+(lv.good?'ok':'no')+'">'+lv.text+'</div>'
-  +(lv.good?'':'<div class="geo-s" style="margin-top:8px">这次偏差偏大：请走到窗边或门口，再点一次“再发一次位置”。</div>')
-  +'<button class="btn btn-block" onclick="shareToWeChat()" style="background:#07c160;color:#fff;font-size:1.16rem;font-weight:900;margin-top:14px;border:none;border-radius:14px;padding:17px">发给微信里的家人</button>'
-  +'<div class="geo-s" style="text-align:center;margin-top:8px">'
-  +(canShare?'点一下 → 选“微信” → 选家人 → 发送，不用复制粘贴。':'这台手机不能一键转发。点上面的按钮会把位置复制好，您再去微信里粘贴。')
-  +'</div>'
-  +((typeof careOn!=='undefined' && careOn)?'<div class="geo-s" style="margin-top:10px;background:#f0f8f3;border:1px solid #cfe6d9;border-radius:12px;padding:10px">您开着「家人看护」，子女那边这会儿已经看到这个位置了，不发微信也看得到。</div>':'')
-  +'<button class="btn btn-block" onclick="copyGeoAgain()" style="background:#eef4fb;color:#1f5f8b;margin-top:10px">只复制文字</button>'
-  +'<a class="geo-link" href="'+mapUrl+'" target="_blank" rel="noopener">先在地图上看一眼</a>'
+ var careOnNow = (typeof careOn!=='undefined' && careOn);
+ return '<div class="geo-card">'
+  +'<div class="geo-big">位置找到了</div>'
+  +'<div class="geo-lv '+lv.k+'">'+lv.t+'</div>'
+  +(careOnNow?'<div class="geo-care">子女手机上已经看到了<br>不发微信也看得到</div>':'')
+  +'<button class="big-btn big-green" onclick="shareToWeChat()">发到微信</button>'
+  +'<button class="big-btn big-ghost" onclick="wechatHowTo()">微信里怎么发</button>'
+  +'<a class="geo-link" href="'+mapUrl+'" target="_blank" rel="noopener">先看看地图对不对</a>'
   +'</div>';
 }
 
+// 分享必须是「链接」而不是纯文本：iOS 的微信分享扩展不接纯文本，接纯文本只会冒出 QQ/邮件
 function shareToWeChat(){
  if(!lastGeo){ shareLocation(); return; }
  if(navigator.share){
   var p=null;
-  try{ p=navigator.share({title:'我的位置',text:lastGeo.text}); }catch(e){ p=null; }
+  try{ p=navigator.share({url:lastGeo.url,title:'我的位置'}); }catch(e){ p=null; }
   if(p && p.then){
-   p.then(function(){ toast('选“微信”，再选家人就能发出去'); })
-    .catch(function(err){
-     if(err && err.name==='AbortError') return;   // 用户自己点了取消，不算失败
-     copyThenTell();
-    });
+   p.catch(function(err){
+    if(err && err.name==='AbortError') return;
+    wechatHowTo();
+   });
    return;
   }
  }
- copyThenTell();
+ wechatHowTo();
 }
 
-// 兜底：复制文字 + 一键打开微信
-function copyThenTell(){
- if(!lastGeo) return;
- Promise.resolve(copyText(lastGeo.text)).then(function(){
-  geoShow('<div class="geo-card"><div class="geo-t">位置已经复制好了</div>'
-   +'<div class="geo-s">打开微信，找到家人的聊天，<b>长按输入框 → 粘贴 → 发送</b>。</div>'
-   +'<button class="btn btn-block" onclick="openWeChat()" style="background:#07c160;color:#fff;font-size:1.1rem;font-weight:900;margin-top:14px;border:none;border-radius:14px;padding:15px">打开微信</button>'
-   +'<button class="btn btn-block" onclick="geoBack()" style="background:#e8e4da;color:#5a5145;margin-top:10px">返回</button>'
-   +'<div class="geo-acc '+(lastGeo.lv.good?'ok':'no')+'" style="margin-top:12px">'+lastGeo.lv.text+'</div>'
-   +'</div>');
-  speak('位置已经复制好了。打开微信，找到家人，长按输入框粘贴就能发出去。');
- }).catch(function(){
-  geoShow('<div class="geo-card bad"><div class="geo-t">这台手机不让复制</div>'
-   +'<div class="geo-s">点下面打开地图，把地图给家人看；着急就直接打电话说您在哪。</div>'
-   +'<a class="geo-link" href="'+lastGeo.url+'" target="_blank" rel="noopener">打开地图看看</a></div>');
- });
+// 真正 100% 走得通的路：用微信自己的「发送位置」，三步，子女看到的是原生位置气泡
+function wechatHowTo(){
+ geoShow('<div class="geo-card">'
+  +'<div class="geo-big">在微信里发位置</div>'
+  +'<ol class="howto">'
+  +'<li>打开<b>微信</b>，点开和家人的聊天</li>'
+  +'<li>点右下角的 <b>+</b></li>'
+  +'<li>点 <b>位置</b>，再点 <b>发送位置</b></li>'
+  +'</ol>'
+  +'<button class="big-btn big-green" onclick="openWeChat()">打开微信</button>'
+  +'<button class="big-btn big-ghost" onclick="geoBack()">返回</button>'
+  +'</div>');
+ speak('打开微信，点开家人的聊天，点右下角的加号，点位置，再点发送位置。');
 }
 function geoBack(){ if(lastGeo) geoShow(geoCardHTML(lastGeo.lv,lastGeo.url)); }
 function openWeChat(){ try{ location.href='weixin://'; }catch(e){} }
-function copyGeoAgain(){ copyThenTell(); }
+function copyGeoAgain(){ shareToWeChat(); }
 
 function geoShow(html){
- var box=document.getElementById('geoResult'); if(box) box.innerHTML=html;
+ var box=document.getElementById('geoResult');
+ if(!box) return;
+ box.innerHTML=html;
+ try{ box.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
 }
 
 function copyText(text){
@@ -640,18 +650,18 @@ function renderNotifyState(){
  var el=document.getElementById('notifyState'), btn=document.getElementById('enableNotifyBtn');
  if(!el||!btn) return;
  if(!('Notification' in window)){
- el.textContent='这个浏览器不支持弹通知，但我会用大声语音和屏幕大字提醒您。';
+ el.textContent='这个浏览器不会弹通知，到点我照样大声喊您。';
  btn.textContent=' 用语音提醒'; btn.disabled=false; return;
  }
  var p=Notification.permission;
  if(p==='granted'){
- el.textContent=' 已开启：到点会弹手机通知 + 大声读给您听';
+ el.textContent=' 已开启：到点手机响，还会念给您听';
  btn.textContent=' 通知已开启'; btn.disabled=true;
  }else if(p==='denied'){
- el.textContent='通知被关掉了。没关系——到点我照样会用大声音 + 屏幕大字喊您，不用您操作。想开通知的话，要到手机"设置→浏览器→通知"里允许。';
+ el.textContent='通知被关了。到点我照样大声喊您，不用您操作。';
  btn.textContent=' 再试一次开启通知'; btn.disabled=false;
  }else{
- el.textContent='还没开启。点上面按钮允许后，到点手机就会提醒您。';
+ el.textContent='还没开。点上面的蓝色按钮，允许一下就行。';
  btn.textContent=' 开启手机提醒'; btn.disabled=false;
  }
 }
