@@ -1,5 +1,11 @@
 # 更新日志
 
+## v2.2 (2026-12-05) —— 上架 GitHub 仓库与 Pages
+
+- 整套源码推送至 GitHub 仓库 `hvff7821-boop/hmm`（含 PWA 配置、图标、文档、1000 份样本、对比报告）
+- 开启 GitHub Pages，正式网址：`https://hvff7821-boop.github.io/hmm/`
+- 解决 README 合并冲突，保留 v2.1 完整功能说明
+
 ## v2.1 (2026-12-05) —— 从网页升级为可安装的软件（PWA）
 
 - **可装到桌面**：新增 manifest.json + 应用图标，Android 可"安装应用"、iPhone 可"添加到主屏幕"，装好后独立图标全屏打开、无网址栏
