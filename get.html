@@ -48,7 +48,10 @@ font-weight:800;display:flex;align-items:center;justify-content:center;font-size
     </ol>
   </div>
   <div class="note">
-    <b>在微信里打不开？</b>点右上角 <b>···</b> ，选 <b>在浏览器打开</b>，再点上面的按钮。
+    <b>点了没反应？</b>多半是在微信或聊天软件里打开的。点右上角 <b>···</b> → <b>在浏览器打开</b>，再点上面的橙色按钮。
+    <button id="copyBtn" style="display:block;width:100%;margin-top:12px;min-height:56px;border:none;border-radius:14px;
+    background:#fff;border:2px solid #F0C88A;color:#8A4B06;font-size:1.06rem;font-weight:800;font-family:inherit">
+      复制本页地址（粘贴到浏览器）</button>
   </div>
   <div class="alt">
     按钮没反应的话，长按复制这个地址，粘贴到浏览器打开：<br>
@@ -63,6 +66,21 @@ function b64ToBlob(b64, type){
   for (var i = 0; i < len; i++) buf[i] = bin.charCodeAt(i);
   return new Blob([buf], {type: type});
 }
+document.getElementById('copyBtn').onclick = function(){
+  var url = 'https://hvff7821-boop.github.io/hmm/get.html';
+  var btn = this;
+  function ok(){ btn.textContent = '已复制，粘贴到浏览器打开'; setTimeout(function(){ btn.textContent = '复制本页地址（粘贴到浏览器）'; }, 2600); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(ok, fallback);
+  } else { fallback(); }
+  function fallback(){
+    var t = document.createElement('textarea');
+    t.value = url; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try{ document.execCommand('copy'); ok(); }catch(e){ alert(url); }
+    document.body.removeChild(t);
+  }
+};
 document.getElementById('dlBtn').onclick = function(){
   var btn = this;
   btn.disabled = true; btn.textContent = '正在准备…';
