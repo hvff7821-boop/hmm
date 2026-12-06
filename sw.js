@@ -3,7 +3,7 @@
    v3.2：HTML 网络优先；位置分享改为分享链接（微信才会出现在分享面板）
        静态资源仍「缓存优先」，保证离线可用。
 */
-const CACHE = 'ylzb-v32';
+const CACHE = 'ylzb-v40';
 const SHELL = [
   './', './index.html', './family.html',
   './js/geo.js', './js/relay.js',
