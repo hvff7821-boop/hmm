@@ -1276,8 +1276,10 @@ function restoreHeroShell(){
 function applyInstallUI(){
  var sa=isStandalone();
  if(sa) markInstalled();
+ // 预览模式：?preview=1 时强制显示安装引导，方便看效果
+ var forcePreview=/[?&]preview=1/.test(location.search);
  var ins=sa||installedFlag();
- document.documentElement.classList.toggle('pwa-standalone', sa);
+ document.documentElement.classList.toggle('pwa-standalone', sa&&!forcePreview);
  document.documentElement.classList.toggle('pwa-installed', ins);
  var hero=document.getElementById('installHero');
  var nb=document.getElementById('notifyBanner');
@@ -1288,9 +1290,9 @@ function applyInstallUI(){
  var canApk=isAndroidPhone&&!inAppNow;
 
  if(hero){
-  if(sa||noInstallTip()){
+  if(!forcePreview && (sa||noInstallTip())){
    hero.style.display='none';
-  }else if(installedFlag()){
+  }else if(!forcePreview && installedFlag()){
    hero.className='install-hero mini';
    hero.style.display='';
    hero.innerHTML='<div class="ih-title">桌面上已经装好了 ✓</div>'
