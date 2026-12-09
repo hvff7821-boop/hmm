@@ -7,90 +7,89 @@
 <meta name="theme-color" content="#E86B1F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.json">
-<link rel="stylesheet" href="./big-font.css?v=2">
+<link rel="stylesheet" href="./big-font.css?v=5">
 <style>
 :root{--o:#E86B1F;--od:#C95612;--og:#FFF3E8;--g:#12A05C;--gl:#E8F8EF;--r:#E03E3E;--bg:#F4F0EB;--card:#FFFFFF;--text:#1C1917;--muted:#78716C;--line:#EDE4DA;--shadow:0 4px 18px rgba(28,25,23,.07)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:calc(78px + env(safe-area-inset-bottom));font-size:20px;line-height:1.55}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom));font-size:22px;line-height:1.6}
 button,input{font-family:inherit;border:0;background:none;color:inherit;outline:none}button{cursor:pointer}button:active{transform:scale(.97)}
 .hero{background:linear-gradient(155deg,#E86B1F,#F08A3C 50%,#F5A66A);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 32px;border-radius:0 0 32px 32px}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start}
-.hello{font-size:1.7rem;font-weight:800}.hello-sub{font-size:1rem;opacity:.9;margin-top:4px}
-.brand{font-size:.78rem;font-weight:700;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:999px}
-.clock{font-size:3rem;font-weight:200;margin-top:12px;line-height:1}
-.weather-pill{display:inline-flex;background:rgba(255,255,255,.22);padding:10px 16px;border-radius:999px;font-size:1.02rem;font-weight:700;margin-top:14px}
+.hello{font-size:1.85rem;font-weight:800}.hello-sub{font-size:1.05rem;opacity:.9;margin-top:4px}
+.brand{font-size:.82rem;font-weight:700;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:999px}
+.clock{font-size:3.2rem;font-weight:200;margin-top:12px;line-height:1}
+.weather-pill{display:inline-flex;background:rgba(255,255,255,.22);padding:10px 16px;border-radius:999px;font-size:1.05rem;font-weight:700;margin-top:14px}
 .page{display:none}.page.on{display:block}
 .pad{padding:16px}
 .status-card{background:var(--card);border-radius:22px;padding:18px 16px;box-shadow:var(--shadow);margin-top:-20px;position:relative;z-index:2}
 .status-main{display:flex;align-items:center;gap:14px}
 .status-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.55rem;background:var(--gl)}
 .status-ico.warn{background:#FFF6E0}
-.status-txt b{display:block;font-size:1.22rem;font-weight:800}.status-txt span{font-size:.98rem;color:var(--muted);margin-top:3px;display:block}
+.status-txt b{display:block;font-size:1.3rem;font-weight:800}.status-txt span{font-size:1.05rem;color:var(--muted);margin-top:3px;display:block}
 .status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.sg{text-align:center;background:#FAF7F3;border-radius:14px;padding:12px 4px}.sg b{display:block;font-size:1.25rem;font-weight:800;color:var(--o)}.sg span{font-size:.85rem;color:var(--muted);font-weight:600}
-.checkin{width:100%;margin-top:14px;padding:17px;border-radius:16px;font-size:1.18rem;font-weight:800;background:linear-gradient(135deg,#12A05C,#0D8A4E);color:#fff}
+.sg{text-align:center;background:#FAF7F3;border-radius:14px;padding:12px 4px}.sg b{display:block;font-size:1.3rem;font-weight:800;color:var(--o)}.sg span{font-size:.9rem;color:var(--muted);font-weight:600}
+.checkin{width:100%;margin-top:14px;padding:18px;border-radius:16px;font-size:1.22rem;font-weight:800;background:linear-gradient(135deg,#12A05C,#0D8A4E);color:#fff}
 .checkin.done{background:linear-gradient(135deg,#A8E6C0,#7BC99A);color:#0B7A45}
-.sec-title{font-size:.92rem;font-weight:700;color:var(--muted);margin:20px 0 12px}
+.sec-title{font-size:1rem;font-weight:700;color:var(--muted);margin:20px 0 12px}
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .fitem{background:var(--card);border-radius:20px;padding:18px 6px 16px;text-align:center;box-shadow:var(--shadow);min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .fico{width:56px;height:56px;border-radius:18px;margin:0 auto 10px;display:grid;place-items:center;font-size:1.65rem;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);position:relative}
 .fico::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.28),transparent 50%);pointer-events:none}
-.fitem b{display:block;font-size:1.05rem;font-weight:800}.fitem span{font-size:.82rem;color:var(--muted);margin-top:3px;display:block}
+.fitem b{display:block;font-size:1.12rem;font-weight:800}.fitem span{font-size:.9rem;color:var(--muted);margin-top:3px;display:block}
 .tip-card{margin-top:16px;background:linear-gradient(135deg,#FFF8F0,#FFEFE0);border:1.5px solid #FFD9B0;border-radius:18px;padding:14px 16px;display:flex;gap:12px}
-.tip-card b{font-size:1.05rem;font-weight:800;display:block}.tip-card p{font-size:.95rem;color:#8B5E34;margin-top:4px}
+.tip-card b{font-size:1.1rem;font-weight:800;display:block}.tip-card p{font-size:1rem;color:#8B5E34;margin-top:4px}
 .tabbar{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);display:flex;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:50}
-.tab{flex:1;text-align:center;padding:6px 0 4px;color:#A8A29E;font-size:.78rem;font-weight:700;position:relative}.tab .ico{font-size:1.45rem;display:block}.tab.on{color:var(--o)}.tab.on::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:99px;background:var(--o)}
+.tab{flex:1;text-align:center;padding:6px 0 4px;color:#A8A29E;font-size:.88rem;font-weight:700;position:relative}.tab .ico{font-size:1.55rem;display:block}.tab.on{color:var(--o)}.tab.on::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:99px;background:var(--o)}
 .nav{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.nav .back{width:40px;height:40px;border-radius:12px;background:#F5F0EA;display:grid;place-items:center;font-weight:700;color:var(--o)}.nav h1{font-size:1.28rem;font-weight:800;flex:1}
+.nav .back{width:40px;height:40px;border-radius:12px;background:#F5F0EA;display:grid;place-items:center;font-weight:700;color:var(--o)}.nav h1{font-size:1.35rem;font-weight:800;flex:1}
 .sub-pad{padding:16px}
-.big-btn{display:block;width:100%;padding:17px;border-radius:16px;margin-bottom:10px;font-size:1.15rem;font-weight:800;color:#fff;text-align:center;text-decoration:none}
+.big-btn{display:block;width:100%;padding:18px;border-radius:16px;margin-bottom:10px;font-size:1.22rem;font-weight:800;color:#fff;text-align:center;text-decoration:none}
 .card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
-.muted{color:var(--muted);font-size:1rem}
-.family-link{display:block;text-align:center;margin-top:16px;padding:14px;font-size:1.05rem;font-weight:700;color:var(--od);text-decoration:none}
-.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(28,25,23,.9);color:#fff;padding:16px 26px;border-radius:14px;z-index:200;font-size:1.1rem;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+.muted{color:var(--muted);font-size:1.05rem}
+.family-link{display:block;text-align:center;margin-top:16px;padding:14px;font-size:1.1rem;font-weight:700;color:var(--od);text-decoration:none}
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(28,25,23,.9);color:#fff;padding:16px 26px;border-radius:14px;z-index:200;font-size:1.15rem;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
 .chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 120px - env(safe-area-inset-bottom))}
 .chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.bubble{max-width:85%;padding:14px 16px;border-radius:18px;font-size:1.1rem;line-height:1.55;word-break:break-word}
+.bubble{max-width:85%;padding:14px 16px;border-radius:18px;font-size:1.15rem;line-height:1.55;word-break:break-word}
 .bubble.ai{background:var(--card);align-self:flex-start;box-shadow:var(--shadow)}.bubble.me{background:var(--o);color:#fff;align-self:flex-end}
-.chat-rec{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.chat-rec button{flex-shrink:0;padding:10px 14px;border-radius:14px;background:#FFF8F0;border:1.5px solid #FFD0A8;color:var(--od);font-size:.95rem;font-weight:700;white-space:nowrap}
-.voice-tip{text-align:center;font-size:.9rem;color:var(--muted);padding:4px 16px 8px;font-weight:600}
+.chat-rec{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto}
+.chat-rec button{flex-shrink:0;padding:10px 14px;border-radius:14px;background:#FFF8F0;border:1.5px solid #FFD0A8;color:var(--od);font-size:1rem;font-weight:700;white-space:nowrap}
+.voice-tip{text-align:center;font-size:.95rem;color:var(--muted);padding:4px 16px 8px;font-weight:600}
 .chat-bar{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);align-items:center}
-.chat-bar input{flex:1;padding:14px 16px;border-radius:22px;background:#F5F0EA;font-size:1.1rem;min-width:0}
+.chat-bar input{flex:1;padding:14px 16px;border-radius:22px;background:#F5F0EA;font-size:1.15rem;min-width:0}
 .chat-bar .send{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#E86B1F,#C95612);color:#fff;display:grid;place-items:center;font-size:1.15rem;flex-shrink:0}
-.chat-bar .voice{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2F6FED,#1A56DB);color:#fff;display:grid;place-items:center;font-size:1.25rem;flex-shrink:0;box-shadow:0 4px 12px rgba(47,111,237,.3)}
-.chat-bar .voice.rec{background:linear-gradient(135deg,#E03E3E,#C53030);animation:recPulse 1s ease infinite}
-@keyframes recPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,62,62,.45)}50%{box-shadow:0 0 0 12px rgba(224,62,62,0)}}
+.chat-bar .voice{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2F6FED,#1A56DB);color:#fff;display:grid;place-items:center;font-size:1.25rem;flex-shrink:0}
+.chat-bar .voice.rec{background:linear-gradient(135deg,#E03E3E,#C53030)}
 .sos-area{text-align:center;padding:12px 0 8px}
 .sos-circle{width:150px;height:150px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(145deg,#FF5B5B,#D92E2E);color:#fff;display:grid;place-items:center;font-size:2.4rem;font-weight:900;box-shadow:0 12px 40px rgba(217,46,46,.4);border:8px solid #fff}
-.sos-btns a{display:block;width:100%;padding:16px;border-radius:16px;margin-bottom:10px;font-size:1.15rem;font-weight:800;color:#fff;text-decoration:none;text-align:center}
+.sos-btns a{display:block;width:100%;padding:16px;border-radius:16px;margin-bottom:10px;font-size:1.18rem;font-weight:800;color:#fff;text-decoration:none;text-align:center}
 .phone-fav{background:var(--card);border-radius:20px;padding:8px 0;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
 .phone-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left}
 .phone-row:last-child{border-bottom:0}
 .phone-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;font-weight:800;color:#fff;flex-shrink:0}
 .phone-avatar.c1{background:linear-gradient(145deg,#FF8A65,#E86B1F)}.phone-avatar.c2{background:linear-gradient(145deg,#2ECF7A,#12A05C)}.phone-avatar.c3{background:linear-gradient(145deg,#A78BFA,#7C3AED)}.phone-avatar.c4{background:linear-gradient(145deg,#FF6B6B,#E03E3E)}
-.phone-info{flex:1;min-width:0}.phone-info b{display:block;font-size:1.2rem;font-weight:800}.phone-info span{display:block;font-size:.95rem;color:var(--muted);margin-top:2px}
+.phone-info{flex:1;min-width:0}.phone-info b{display:block;font-size:1.22rem;font-weight:800}.phone-info span{display:block;font-size:1rem;color:var(--muted);margin-top:2px}
 .phone-call{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#34C759,#12A05C);color:#fff;display:grid;place-items:center;font-size:1.35rem;flex-shrink:0}
 .phone-del{width:40px;height:40px;border-radius:12px;background:#FFF0F0;color:var(--r);display:grid;place-items:center;font-size:.95rem;flex-shrink:0;font-weight:700}
 .phone-empty{padding:28px 16px;text-align:center;color:var(--muted)}.phone-empty .big{font-size:2.5rem;margin-bottom:8px}
-.phone-form input{width:100%;padding:14px 16px;border-radius:14px;background:#F5F0EA;border:2px solid var(--line);font-size:1.1rem;margin-bottom:10px;font-weight:600}
-.med-item{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.phone-form input{width:100%;padding:14px 16px;border-radius:14px;background:#F5F0EA;border:2px solid var(--line);font-size:1.12rem;margin-bottom:10px;font-weight:600}
+.med-item{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px}
 .med-time{width:64px;text-align:center;background:var(--og);color:var(--od);border-radius:12px;padding:10px 4px;font-weight:900;flex-shrink:0}
-.med-info{flex:1}.med-info b{font-size:1.15rem;font-weight:800;display:block}.med-info span{font-size:.92rem;color:var(--muted)}
-.med-btn{padding:10px 16px;border-radius:999px;font-size:.95rem;font-weight:800;background:var(--og);color:var(--od)}.med-btn.done{background:var(--gl);color:var(--g)}
+.med-info{flex:1}.med-info b{font-size:1.22rem;font-weight:800;display:block}.med-info span{font-size:1rem;color:var(--muted)}
+.med-btn{padding:10px 14px;border-radius:999px;font-size:1rem;font-weight:800;background:var(--og);color:var(--od)}.med-btn.done{background:var(--gl);color:var(--g)}
 .w-page{padding:0 0 20px}
 .w-hero{margin:0 0 12px;padding:28px 20px 24px;border-radius:0 0 28px 28px;background:linear-gradient(165deg,#5B8DEF,#2A5BC4);color:#fff;text-align:center}
 .w-hero.cloudy{background:linear-gradient(165deg,#7A8FA6,#3D5166)}.w-hero.rain{background:linear-gradient(165deg,#5A6F8A,#2A3A4A)}.w-hero.sun{background:linear-gradient(165deg,#4DA3FF,#1A5FC4)}
-.w-city{font-size:1.4rem;font-weight:700}.w-temp{font-size:5rem;font-weight:200;line-height:1;margin:10px 0 6px}.w-cond{font-size:1.25rem;font-weight:600;margin-bottom:8px}.w-hl{font-size:1.1rem;opacity:.92;font-weight:600}.w-feel{font-size:1rem;opacity:.85;margin-top:6px}
-.w-sec{margin:0 14px 12px;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}.w-sec-title{font-size:1rem;font-weight:800;margin-bottom:12px}
-.w-hourly{display:flex;gap:2px;overflow-x:auto}.w-hitem{flex:0 0 54px;text-align:center}.w-hitem .ht{font-size:.8rem;color:var(--muted)}.w-hitem .hi{font-size:1.4rem;margin:6px 0}.w-hitem .hv{font-size:1rem;font-weight:800}
+.w-city{font-size:1.5rem;font-weight:700}.w-temp{font-size:5.2rem;font-weight:200;line-height:1;margin:10px 0 6px}.w-cond{font-size:1.3rem;font-weight:600;margin-bottom:8px}.w-hl{font-size:1.15rem;opacity:.92;font-weight:600}.w-feel{font-size:1.05rem;opacity:.85;margin-top:6px}
+.w-sec{margin:0 14px 12px;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}.w-sec-title{font-size:1.05rem;font-weight:800;margin-bottom:12px}
+.w-hourly{display:flex;gap:2px;overflow-x:auto}.w-hitem{flex:0 0 54px;text-align:center}.w-hitem .ht{font-size:.85rem;color:var(--muted)}.w-hitem .hi{font-size:1.4rem;margin:6px 0}.w-hitem .hv{font-size:1.05rem;font-weight:800}
 .w-day{display:flex;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:8px}.w-day:last-child{border-bottom:0}.w-day .dn{width:48px;font-weight:700}.w-day .di{font-size:1.3rem;width:36px;text-align:center}.w-day .dbar{flex:1;height:6px;border-radius:99px;background:linear-gradient(90deg,#6EC6FF,#FFB84D)}.w-day .dmin{width:40px;text-align:right;color:var(--muted);font-weight:700}.w-day .dmax{width:40px;text-align:right;font-weight:800}
-.w-tip{margin:8px 14px 12px;padding:12px 14px;border-radius:14px;background:#EEF3FF;color:#2B4C7E;font-size:1rem;font-weight:600}
+.w-tip{margin:8px 14px 12px;padding:12px 14px;border-radius:14px;background:#EEF3FF;color:#2B4C7E;font-size:1.05rem;font-weight:600}
 .w-cities{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 4px}
-.w-chip{flex-shrink:0;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid #D0D7E2;font-size:.95rem;font-weight:700;color:#3D4F66}.w-chip.on{background:#2F6FED;border-color:#2F6FED;color:#fff}
+.w-chip{flex-shrink:0;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid #D0D7E2;font-size:1rem;font-weight:700;color:#3D4F66}.w-chip.on{background:#2F6FED;border-color:#2F6FED;color:#fff}
 .w-add-box{margin:0 14px 12px;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
-.w-add-box input{width:100%;padding:12px 14px;border-radius:12px;background:#F5F7FA;border:2px solid var(--line);font-size:1.05rem;margin-bottom:8px}
-.w-suggest{list-style:none}.w-suggest li{padding:12px 10px;border-bottom:1px solid var(--line);font-size:1.05rem;font-weight:600}.w-suggest li span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+.w-add-box input{width:100%;padding:12px 14px;border-radius:12px;background:#F5F7FA;border:2px solid var(--line);font-size:1.1rem;margin-bottom:8px}
+.w-suggest{list-style:none}.w-suggest li{padding:12px 10px;border-bottom:1px solid var(--line);font-size:1.1rem;font-weight:600}.w-suggest li span{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
 </style>
 </head>
 <body>
@@ -108,14 +107,14 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
     </div>
     <div class="sec-title">常用功能</div>
     <div class="fgrid">
-      <button class="fitem" onclick="go('chat')"><div class="fico" style="background:linear-gradient(145deg,#7B9BFF,#4A6BE8)">💬</div><b>陪我聊天</b><span>语音也可以</span></button>
-      <button class="fitem" onclick="go('health')"><div class="fico" style="background:linear-gradient(145deg,#2ECF7A,#12A05C)">💊</div><b>吃药提醒</b><span>语音播报</span></button>
-      <button class="fitem" onclick="go('bp')"><div class="fico" style="background:linear-gradient(145deg,#FF6B6B,#E03E3E)">❤️</div><b>量血压</b><span>记录血压</span></button>
-      <button class="fitem" onclick="go('weather')"><div class="fico" style="background:linear-gradient(145deg,#5B9BFF,#2F6FED)">🌤️</div><b>查天气</b><span>本地实况</span></button>
-      <button class="fitem" onclick="go('sos')"><div class="fico" style="background:linear-gradient(145deg,#FF5B5B,#C53030)">🆘</div><b>紧急求助</b><span>一键呼叫</span></button>
+      <button class="fitem" onclick="go('chat')"><div class="fico" style="background:linear-gradient(145deg,#7B9BFF,#4A6BE8)">💬</div><b>陪我聊天</b><span>可语音</span></button>
+      <button class="fitem" onclick="go('health')"><div class="fico" style="background:linear-gradient(145deg,#2ECF7A,#12A05C)">💊</div><b>吃药提醒</b><span>可自定义</span></button>
+      <button class="fitem" onclick="go('bp')"><div class="fico" style="background:linear-gradient(145deg,#FF6B6B,#E03E3E)">❤️</div><b>量血压</b><span>记录</span></button>
+      <button class="fitem" onclick="go('weather')"><div class="fico" style="background:linear-gradient(145deg,#5B9BFF,#2F6FED)">🌤️</div><b>查天气</b><span>本地</span></button>
+      <button class="fitem" onclick="go('sos')"><div class="fico" style="background:linear-gradient(145deg,#FF5B5B,#C53030)">🆘</div><b>紧急求助</b><span>多人电话</span></button>
       <button class="fitem" onclick="go('nearby')"><div class="fico" style="background:linear-gradient(145deg,#A78BFA,#7C3AED)">📍</div><b>找附近</b><span>药店医院</span></button>
     </div>
-    <div class="tip-card"><div>💡</div><div><b>温馨提示</b><p>聊天可点麦克风说话；吃药确认后会语音播报。</p></div></div>
+    <div class="tip-card"><div>💡</div><div><b>温馨提示</b><p>吃药可自定义；聊天可语音；字体已加大方便老人看。</p></div></div>
     <a class="family-link" href="./family.html">家人看护入口 →</a>
   </div>
 </div>
@@ -123,7 +122,7 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
 <div class="page" id="p-chat">
   <div class="nav"><button class="back" onclick="go('home')">←</button><h1>陪我聊天</h1></div>
   <div class="chat-wrap">
-    <div class="chat-msgs" id="chatMsgs"><div class="bubble ai">您好呀，我是银龄智伴。可以打字，也可以点蓝色麦克风说话。</div></div>
+    <div class="chat-msgs" id="chatMsgs"><div class="bubble ai">您好呀。可以打字，也可以点蓝色麦克风说话。</div></div>
     <div class="chat-rec">
       <button type="button" onclick="recGo('health','我想看看吃药提醒')">💊 吃药提醒</button>
       <button type="button" onclick="recGo('weather','帮我看看天气')">🌤️ 查天气</button>
@@ -131,9 +130,9 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
       <button type="button" onclick="recGo('sos','我要打电话给家人')">📞 家人电话</button>
       <button type="button" onclick="recGo('nearby','附近有药店吗')">📍 找附近</button>
     </div>
-    <div class="voice-tip" id="voiceTip" style="display:none">正在听您说话，请说完后稍等…</div>
+    <div class="voice-tip" id="voiceTip" style="display:none">正在听您说话…</div>
     <div class="chat-bar">
-      <button type="button" class="voice" id="voiceBtn" onclick="toggleVoice()" title="语音说话">🎤</button>
+      <button type="button" class="voice" id="voiceBtn" onclick="toggleVoice()">🎤</button>
       <input id="chatIn" placeholder="说点什么，或点麦克风…" onkeydown="if(event.key==='Enter')sendMsg()">
       <button class="send" onclick="sendMsg()">➤</button>
     </div>
@@ -143,8 +142,21 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
 <div class="page" id="p-health">
   <div class="nav"><button class="back" onclick="go('home')">←</button><h1>吃药提醒</h1></div>
   <div class="sub-pad">
+    <div class="card" style="background:linear-gradient(135deg,#E8F8EF,#F0FFF6);border:1.5px solid #B8E6C8;margin-bottom:14px">
+      <b style="font-size:1.15rem;font-weight:800" id="medSummary">今日服药</b>
+      <p class="muted" id="medHint" style="margin-top:6px">可自定义药名和时间</p>
+    </div>
     <div id="medList"></div>
     <button class="big-btn" style="background:linear-gradient(135deg,#12A05C,#0D8A4E)" onclick="takeAll()">全部标记为已吃</button>
+    <div class="card" style="margin-top:8px">
+      <b style="font-size:1.12rem;font-weight:800;display:block;margin-bottom:12px">添加药品</b>
+      <input id="medName" type="text" placeholder="药名，如：降压药" maxlength="20" style="width:100%;padding:14px;border-radius:14px;background:#F5F0EA;border:2px solid var(--line);font-size:1.12rem;margin-bottom:10px;font-weight:600">
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input id="medTime" type="time" value="08:00" style="flex:1;padding:14px;border-radius:14px;background:#F5F0EA;border:2px solid var(--line);font-size:1.12rem;font-weight:600">
+        <input id="medDose" type="text" placeholder="一次1片" maxlength="12" style="flex:1;padding:14px;border-radius:14px;background:#F5F0EA;border:2px solid var(--line);font-size:1.12rem;font-weight:600">
+      </div>
+      <button class="big-btn" style="background:linear-gradient(135deg,#E86B1F,#C95612);margin-bottom:0" onclick="addMed()">保存到药单</button>
+    </div>
   </div>
 </div>
 
@@ -153,7 +165,7 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
   <div class="sub-pad">
     <div class="card" style="text-align:center;padding:20px">
       <div style="font-size:2.8rem;margin-bottom:8px">🩺</div>
-      <b style="font-size:1.15rem;display:block" id="bpStatusTitle">还没有连接血压仪</b>
+      <b id="bpStatusTitle" style="font-size:1.2rem;display:block">还没有连接血压仪</b>
       <p class="muted" id="bpStatusSub" style="margin:8px 0 14px">可先模拟测量</p>
       <div id="bpResultBox" style="display:none;margin:12px 0;padding:16px;border-radius:16px;background:var(--gl)"><div style="font-size:2.2rem;font-weight:900;color:var(--g)" id="bpResultVal">--/--</div></div>
       <button class="big-btn" style="background:linear-gradient(135deg,#E03E3E,#C53030)" id="bpBleBtn" onclick="bpConnectSim()">连接血压仪（模拟）</button>
@@ -162,9 +174,9 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
     <div class="card">
       <b style="font-weight:800">手动记录</b>
       <div style="display:flex;gap:8px;margin:12px 0">
-        <input id="bpSys" type="number" placeholder="高压" style="flex:1;padding:14px;border-radius:12px;background:#FAF7F3;border:2px solid var(--line);font-size:1.15rem;font-weight:700;text-align:center">
+        <input id="bpSys" type="number" placeholder="高压" style="flex:1;padding:14px;border-radius:12px;background:#FAF7F3;border:2px solid var(--line);font-size:1.2rem;font-weight:700;text-align:center">
         <span style="align-self:center;font-weight:800">/</span>
-        <input id="bpDia" type="number" placeholder="低压" style="flex:1;padding:14px;border-radius:12px;background:#FAF7F3;border:2px solid var(--line);font-size:1.15rem;font-weight:700;text-align:center">
+        <input id="bpDia" type="number" placeholder="低压" style="flex:1;padding:14px;border-radius:12px;background:#FAF7F3;border:2px solid var(--line);font-size:1.2rem;font-weight:700;text-align:center">
       </div>
       <button class="big-btn" style="background:linear-gradient(135deg,#E86B1F,#C95612)" onclick="bpSaveManual()">保存血压</button>
     </div>
@@ -212,7 +224,7 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
     <div class="sec-title" style="margin-top:4px">家人电话</div>
     <div class="phone-fav" id="phoneList"><div class="phone-empty"><div class="big">📞</div>还没有添加家人<br>点下面按钮添加</div></div>
     <div class="card phone-form">
-      <b style="font-size:1.08rem;font-weight:800;display:block;margin-bottom:12px">添加家人</b>
+      <b style="font-size:1.12rem;font-weight:800;display:block;margin-bottom:12px">添加家人</b>
       <input id="pName" type="text" placeholder="称呼，如：儿子、女儿、老伴" maxlength="12">
       <input id="pPhone" type="tel" inputmode="tel" placeholder="手机号码" maxlength="15">
       <button class="big-btn" style="background:linear-gradient(135deg,#12A05C,#0D8A4E);margin-bottom:0" onclick="addFamilyContact()">添加到家人电话</button>
@@ -238,29 +250,33 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
 <div class="toast" id="toast"></div>
 <script src="./weather.js?v=4"></script>
 <script>
-var meds=[{id:'m1',name:'降压药',time:'08:00',dose:'一次1片'},{id:'m2',name:'维生素',time:'12:00',dose:'一次1粒'},{id:'m3',name:'钙片',time:'20:00',dose:'一次1片'}];
 function $(id){return document.getElementById(id)}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show')},2200)}
 function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang='zh-CN';u.rate=0.92;u.pitch=1;speechSynthesis.speak(u)}catch(e){}}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang='zh-CN';u.rate=0.92;speechSynthesis.speak(u)}catch(e){}}
 function recGo(page,msg){var box=$('chatMsgs');if(msg){box.innerHTML+='<div class="bubble me">'+msg+'</div>';setTimeout(function(){var ans='好的，正在为您打开。';box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans);setTimeout(function(){go(page)},600)},300)}else go(page);box.scrollTop=box.scrollHeight}
 var _rec=null,_listening=false;
-function getRecognizer(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;if(_rec)return _rec;_rec=new SR();_rec.lang='zh-CN';_rec.continuous=false;_rec.interimResults=false;_rec.maxAlternatives=1;_rec.onresult=function(ev){var text='';try{text=ev.results[0][0].transcript||''}catch(e){}text=(text||'').trim();stopVoiceUI();if(text){$('chatIn').value=text;sendMsg()}else toast('没有听清，请再说一次')};_rec.onerror=function(ev){stopVoiceUI();var e=ev&&ev.error;if(e==='not-allowed')toast('请允许使用麦克风');else if(e==='no-speech')toast('没有听到声音，请重试');else if(e!=='aborted')toast('语音识别失败，请重试')};_rec.onend=function(){stopVoiceUI()};return _rec}
+function getRecognizer(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;if(_rec)return _rec;_rec=new SR();_rec.lang='zh-CN';_rec.continuous=false;_rec.interimResults=false;_rec.onresult=function(ev){var text='';try{text=ev.results[0][0].transcript||''}catch(e){}text=(text||'').trim();stopVoiceUI();if(text){$('chatIn').value=text;sendMsg()}else toast('没有听清，请再说一次')};_rec.onerror=function(ev){stopVoiceUI();var e=ev&&ev.error;if(e==='not-allowed')toast('请允许使用麦克风');else if(e==='no-speech')toast('没有听到声音');else if(e!=='aborted')toast('语音识别失败')};_rec.onend=function(){stopVoiceUI()};return _rec}
 function stopVoiceUI(){_listening=false;var btn=$('voiceBtn'),tip=$('voiceTip');if(btn){btn.classList.remove('rec');btn.textContent='🎤'}if(tip)tip.style.display='none'}
-function toggleVoice(){var rec=getRecognizer();if(!rec){toast('当前浏览器不支持语音输入，请用打字');return}if(_listening){try{rec.stop()}catch(e){}stopVoiceUI();return}try{_listening=true;var btn=$('voiceBtn'),tip=$('voiceTip');if(btn){btn.classList.add('rec');btn.textContent='⏹'}if(tip)tip.style.display='block';speak('请说');setTimeout(function(){try{rec.start()}catch(e){stopVoiceUI();toast('无法启动麦克风')}},400)}catch(e){stopVoiceUI();toast('无法启动麦克风')}}
+function toggleVoice(){var rec=getRecognizer();if(!rec){toast('当前浏览器不支持语音，请用打字');return}if(_listening){try{rec.stop()}catch(e){}stopVoiceUI();return}try{_listening=true;var btn=$('voiceBtn'),tip=$('voiceTip');if(btn){btn.classList.add('rec');btn.textContent='⏹'}if(tip)tip.style.display='block';speak('请说');setTimeout(function(){try{rec.start()}catch(e){stopVoiceUI();toast('无法启动麦克风')}},400)}catch(e){stopVoiceUI();toast('无法启动麦克风')}}
+var DEFAULT_MEDS=[{id:'m1',name:'降压药',time:'08:00',dose:'一次1片'},{id:'m2',name:'维生素',time:'12:00',dose:'一次1粒'},{id:'m3',name:'钙片',time:'20:00',dose:'一次1片'}];
+function getMeds(){try{var list=JSON.parse(store('medsConfig')||'null');if(Array.isArray(list)&&list.length)return list}catch(e){}return DEFAULT_MEDS.slice()}
+function setMeds(list){store('medsConfig',JSON.stringify(list))}
+function addMed(){var name=($('medName').value||'').trim();var time=$('medTime').value||'08:00';var dose=($('medDose').value||'').trim()||'按医嘱';if(!name){toast('请填写药名');return}var list=getMeds();if(list.length>=12){toast('最多12种药');return}list.push({id:'m_'+Date.now(),name:name,time:time,dose:dose});list.sort(function(a,b){return (a.time||'').localeCompare(b.time||'')});setMeds(list);$('medName').value='';$('medDose').value='';renderMeds();toast('已添加 '+name);speak('已添加'+name)}
+function delMed(id){if(!confirm('确定删除这种药吗？'))return;setMeds(getMeds().filter(function(x){return x.id!==id}));renderMeds();toast('已删除')}
+function getMedLog(){try{return JSON.parse(store('medLog')||'{}')}catch(e){return{}}}
+function medDoneCount(){var meds=getMeds(),log=getMedLog()[todayKey()]||{},n=0;meds.forEach(function(m){if(log[m.id+'@'+m.time])n++});return n}
+function announceMeds(){var meds=getMeds(),done=medDoneCount(),left=meds.length-done;if(!meds.length){speak('还没有设置药品');return}if(left<=0)speak('今天的药都已经吃完了');else speak('今天还有'+left+'次药需要吃')}
+function renderMeds(){var meds=getMeds(),log=getMedLog()[todayKey()]||{},done=medDoneCount();if($('medSummary'))$('medSummary').textContent='今日已服 '+done+' / '+meds.length;if($('medHint'))$('medHint').textContent=meds.length?('共'+meds.length+'种药'):'请在下方添加药品';var box=$('medList');if(!box)return;if(!meds.length){box.innerHTML='<div class="card muted" style="text-align:center">暂无药品</div>';return}var html='';meds.forEach(function(m){var key=m.id+'@'+m.time,isDone=!!log[key];html+='<div class="med-item"><div class="med-time">'+(m.time||'--')+'</div><div class="med-info"><b>'+String(m.name).replace(/</g,'')+'</b><span>'+(m.dose||'')+'</span></div>';html+=isDone?'<span class="med-btn done">已吃</span>':'<button class="med-btn" onclick="takeOne(\''+key+'\')">确认已吃</button>';html+='<button type="button" class="phone-del" style="margin-left:4px" onclick="delMed(\''+m.id+'\')">删</button></div>'});box.innerHTML=html}
+function takeOne(key){var all=getMedLog(),day=all[todayKey()]||{};day[key]=Date.now();all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('已记录');speak('已记录吃药');renderMeds();refreshHome()}
+function takeAll(){var meds=getMeds(),all=getMedLog(),day=all[todayKey()]||{};meds.forEach(function(m){day[m.id+'@'+m.time]=Date.now()});all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('全部已标记');speak('今天的药都吃完了，真棒');renderMeds();refreshHome()}
 function tick(){var d=new Date(),h=d.getHours();$('greet').textContent=h<11?'早上好':(h<14?'中午好':(h<18?'下午好':'晚上好'));$('dateLine').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'.charAt(d.getDay());$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function go(p){document.querySelectorAll('.page').forEach(function(el){el.classList.remove('on')});var page=$('p-'+p);if(page)page.classList.add('on');document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-p')===p)});if(p==='health'){renderMeds();announceMeds()}if(p==='weather'&&typeof loadWeather==='function')loadWeather();if(p==='bp')renderBpHistory();if(p==='sos')renderContacts();if(p==='home')refreshHome();window.scrollTo(0,0)}
 function checkIn(){store('checkin_'+todayKey(),String(Date.now()));toast('已报平安');speak('已报平安');refreshHome()}
-function getMedLog(){try{return JSON.parse(store('medLog')||'{}')}catch(e){return{}}}
-function medDoneCount(){var log=getMedLog()[todayKey()]||{},n=0;meds.forEach(function(m){if(log[m.id+'@'+m.time])n++});return n}
-function announceMeds(){var done=medDoneCount(),left=meds.length-done;if(left<=0)speak('今天的药都已经吃完了');else speak('今天还有'+left+'次药需要吃，请按时服药')}
-function renderMeds(){var log=getMedLog()[todayKey()]||{},html='';meds.forEach(function(m){var key=m.id+'@'+m.time,done=!!log[key];html+='<div class="med-item"><div class="med-time">'+m.time+'</div><div class="med-info"><b>'+m.name+'</b><span>'+m.dose+'</span></div>';html+=done?'<span class="med-btn done">已吃</span>':'<button class="med-btn" onclick="takeOne(\''+key+'\')">确认已吃</button>';html+='</div>'});$('medList').innerHTML=html}
-function takeOne(key){var all=getMedLog(),day=all[todayKey()]||{};day[key]=Date.now();all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('已记录');speak('已记录吃药');renderMeds();refreshHome()}
-function takeAll(){var all=getMedLog(),day=all[todayKey()]||{};meds.forEach(function(m){day[m.id+'@'+m.time]=Date.now()});all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('全部已标记');speak('今天的药都吃完了，真棒');renderMeds();refreshHome()}
-var replies=[{k:['吃','饭'],a:'清淡一些最好，多喝热水。'},{k:['孤单','寂寞'],a:'我在这里陪着您，也可以给家人打电话。'},{k:['骗','诈骗'],a:'要转账或要验证码，先打电话给家人。'},{k:['天气'],a:'可以点查天气看本地，也可以添加老家城市。'},{k:['血压'],a:'可以在量血压里记录。'},{k:['药'],a:'请到吃药提醒里查看和确认。'},{k:['好','谢谢'],a:'您今天也很棒，有需要随时叫我。'}];
+var replies=[{k:['孤单'],a:'我在这里陪着您。'},{k:['骗','诈骗'],a:'要转账先打电话给家人。'},{k:['天气'],a:'可以点查天气。'},{k:['药'],a:'请到吃药提醒里查看。'},{k:['好','谢谢'],a:'您今天也很棒。'}];
 function replyOf(t){for(var i=0;i<replies.length;i++){for(var j=0;j<replies[i].k.length;j++){if(t.indexOf(replies[i].k[j])>=0)return replies[i].a}}return '我听到了，您慢慢说。'}
-function sendMsg(){var t=($('chatIn').value||'').trim();if(!t)return;var box=$('chatMsgs');box.innerHTML+='<div class="bubble me">'+t.replace(/</g,'&lt;')+'</div>';$('chatIn').value='';store('chatCount_'+todayKey(),String(+(store('chatCount_'+todayKey())||0)+1));var ans=replyOf(t);setTimeout(function(){box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans)},400);box.scrollTop=box.scrollHeight}
+function sendMsg(){var t=($('chatIn').value||'').trim();if(!t)return;var box=$('chatMsgs');box.innerHTML+='<div class="bubble me">'+t.replace(/</g,'&lt;')+'</div>';$('chatIn').value='';store('chatCount_'+todayKey(),String(+(store('chatCount_'+todayKey())||0)+1));var ans=replyOf(t);setTimeout(function(){box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans)},400)}
 function getContacts(){try{return JSON.parse(store('familyContacts')||'[]')}catch(e){return[]}}
 function setContacts(list){store('familyContacts',JSON.stringify(list))}
 (function(){var old=store('familyPhone');if(old&&!getContacts().length){setContacts([{id:'c1',name:'家人',phone:old.replace(/\s/g,'')}])}})();
@@ -268,9 +284,9 @@ function avatarClass(i){return 'c'+((i%4)+1)}
 function avatarLetter(name){return name?name.slice(0,1):'亲'}
 function renderContacts(){var box=$('phoneList');if(!box)return;var list=getContacts();if(!list.length){box.innerHTML='<div class="phone-empty"><div class="big">📞</div>还没有添加家人<br>点下面按钮添加</div>';return}var html='';list.forEach(function(c,i){html+='<div class="phone-row"><div class="phone-avatar '+avatarClass(i)+'">'+avatarLetter(c.name)+'</div><div class="phone-info"><b>'+c.name.replace(/</g,'')+'</b><span>'+c.phone+'</span></div><button type="button" class="phone-call" onclick="dialContact(\''+c.phone.replace(/'/g,'')+'\')">📞</button><button type="button" class="phone-del" onclick="delContact(\''+c.id+'\')">删</button></div>'});box.innerHTML=html}
 function dialContact(phone){if(!phone){toast('号码无效');return}location.href='tel:'+phone}
-function addFamilyContact(){var name=($('pName').value||'').trim();var phone=($('pPhone').value||'').replace(/\s/g,'').replace(/-/g,'');if(!name){toast('请填写称呼');return}if(!phone||phone.length<7){toast('请填写正确的电话号码');return}var list=getContacts();if(list.length>=8){toast('最多添加8位家人');return}if(list.some(function(x){return x.phone===phone})){toast('这个号码已经添加过了');return}list.push({id:'c_'+Date.now(),name:name,phone:phone});setContacts(list);$('pName').value='';$('pPhone').value='';renderContacts();toast('已添加 '+name);speak('已添加'+name)}
-function delContact(id){if(!confirm('确定删除这位家人电话吗？'))return;setContacts(getContacts().filter(function(x){return x.id!==id}));renderContacts();toast('已删除')}
-function openMap(keyword){var tip=$('mapTip');if(tip)tip.textContent='正在获取位置…';if(!navigator.geolocation){toast('不支持定位');return}navigator.geolocation.getCurrentPosition(function(pos){if(tip)tip.textContent='已打开地图';location.href='https://uri.amap.com/search?keyword='+encodeURIComponent(keyword)+'&coordinate='+pos.coords.longitude+','+pos.coords.latitude+'&callnative=1'},function(){if(tip)tip.textContent='定位失败';toast('定位失败')})}
+function addFamilyContact(){var name=($('pName').value||'').trim();var phone=($('pPhone').value||'').replace(/\s/g,'').replace(/-/g,'');if(!name){toast('请填写称呼');return}if(!phone||phone.length<7){toast('请填写正确号码');return}var list=getContacts();if(list.length>=8){toast('最多8位');return}if(list.some(function(x){return x.phone===phone})){toast('已添加过');return}list.push({id:'c_'+Date.now(),name:name,phone:phone});setContacts(list);$('pName').value='';$('pPhone').value='';renderContacts();toast('已添加 '+name);speak('已添加'+name)}
+function delContact(id){if(!confirm('确定删除？'))return;setContacts(getContacts().filter(function(x){return x.id!==id}));renderContacts();toast('已删除')}
+function openMap(keyword){var tip=$('mapTip');if(tip)tip.textContent='正在获取位置…';if(!navigator.geolocation){toast('不支持定位');return}navigator.geolocation.getCurrentPosition(function(pos){if(tip)tip.textContent='已打开';location.href='https://uri.amap.com/search?keyword='+encodeURIComponent(keyword)+'&coordinate='+pos.coords.longitude+','+pos.coords.latitude+'&callnative=1'},function(){if(tip)tip.textContent='定位失败';toast('定位失败')})}
 function bpStatusOf(h,l){if(h>=140||l>=90)return'偏高';if(h<90||l<60)return'偏低';return'正常'}
 function getBpList(){try{return JSON.parse(store('bp')||'[]')}catch(e){return[]}}
 function saveBpRecord(h,l){h=+h;l=+l;if(!(h>=60&&h<=250&&l>=40&&l<=150)){toast('请填写合理数值');return false}var st=bpStatusOf(h,l);var d=new Date();var list=getBpList();list.unshift({h:h,l:l,status:st,ts:Date.now(),date:(d.getMonth()+1)+'月'+d.getDate()+'日'});store('bp',JSON.stringify(list.slice(0,30)));toast('已保存 '+h+'/'+l);speak('血压已记录');renderBpHistory();return true}
@@ -279,7 +295,7 @@ var bpConnected=false;
 function bpConnectSim(){var btn=$('bpBleBtn');btn.disabled=true;btn.textContent='正在搜索…';setTimeout(function(){bpConnected=true;btn.textContent='已连接（模拟）';$('bpStatusTitle').textContent='血压仪已连接';$('bpMeasureBtn').disabled=false;toast('已连接');speak('血压仪已连接')},1600)}
 function bpMeasureSim(){if(!bpConnected){toast('请先连接');return}var btn=$('bpMeasureBtn');btn.disabled=true;btn.textContent='测量中…';setTimeout(function(){var h=118+Math.floor(Math.random()*28),l=72+Math.floor(Math.random()*18);$('bpResultBox').style.display='block';$('bpResultVal').textContent=h+'/'+l;saveBpRecord(h,l);btn.disabled=false;btn.textContent='再测一次'},2000)}
 function bpSaveManual(){if(saveBpRecord($('bpSys').value,$('bpDia').value)){$('bpSys').value='';$('bpDia').value=''}}
-function refreshHome(){var checked=!!store('checkin_'+todayKey());$('sgMed').textContent=medDoneCount()+'/3';$('sgChat').textContent=+(store('chatCount_'+todayKey())||0);$('sgSafe').textContent=checked?'已报':'未报';if(checked){$('sDot').textContent='💚';$('sDot').className='status-ico';$('sTitle').textContent='今日已报平安';$('checkinBtn').classList.add('done');$('checkinBtn').textContent='✓ 今日已报平安'}else{$('sDot').textContent='💛';$('sDot').className='status-ico warn';$('sTitle').textContent='今天还没报平安';$('checkinBtn').classList.remove('done');$('checkinBtn').textContent='💚 今日报平安'}}
+function refreshHome(){var checked=!!store('checkin_'+todayKey());$('sgMed').textContent=medDoneCount()+'/'+getMeds().length;$('sgChat').textContent=+(store('chatCount_'+todayKey())||0);$('sgSafe').textContent=checked?'已报':'未报';if(checked){$('sDot').textContent='💚';$('sDot').className='status-ico';$('sTitle').textContent='今日已报平安';$('checkinBtn').classList.add('done');$('checkinBtn').textContent='✓ 今日已报平安'}else{$('sDot').textContent='💛';$('sDot').className='status-ico warn';$('sTitle').textContent='今天还没报平安';$('checkinBtn').classList.remove('done');$('checkinBtn').textContent='💚 今日报平安'}}
 (function(){tick();setInterval(tick,1000);refreshHome()})();
 </script>
 </body>
