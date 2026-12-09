@@ -84,7 +84,7 @@ button,input,textarea{font-family:inherit;border:0;background:none;color:inherit
   <div class="hero">
     <div class="hero-row"><div><div class="hello" id="greet">早上好</div><div class="hello-sub" id="dateLine">12月9日</div></div><div style="text-align:right;font-size:.8rem;opacity:.85;font-weight:600">银龄智伴</div></div>
     <div class="clock" id="clock">--:--</div>
-    <div class="weather-pill" id="wPill" onclick="go('weather')">⛅ 点此查看天气</div>
+    <div class="weather-pill" id="wPill" onclick="go('weather')">⛅ 点此查看本地天气</div>
   </div>
   <div class="pad">
     <div class="status-card">
@@ -184,8 +184,14 @@ button,input,textarea{font-family:inherit;border:0;background:none;color:inherit
 <div class="page" id="p-weather">
   <div class="nav"><button class="back" onclick="go('home')">←</button><h1>查天气</h1></div>
   <div class="sub-pad">
-    <div class="w-card"><div style="font-size:.95rem;opacity:.9" id="wCity">正在定位…</div><div class="t" id="wTemp">--°</div><div class="d" id="wDesc">--</div><div class="a" id="wAdvice">请允许定位后查看</div></div>
-    <button class="big-btn" style="background:var(--b);margin-top:14px" onclick="loadWeather()">重新获取</button>
+    <div class="w-card">
+      <div style="font-size:1rem;opacity:.95;font-weight:700" id="wCity">正在定位…</div>
+      <div class="t" id="wTemp">--°</div>
+      <div class="d" id="wDesc">--</div>
+      <div class="a" id="wAdvice">按手机当前所在地显示天气（人在哪就显示哪，不是老家）</div>
+    </div>
+    <button class="big-btn" style="background:var(--b);margin-top:14px" onclick="loadWeather()">重新获取本地天气</button>
+    <p class="muted" style="text-align:center;margin-top:10px;line-height:1.5">例如：人在纽约，会显示纽约天气；不会显示洛杉矶老家的天气。</p>
   </div>
 </div>
 
@@ -223,14 +229,53 @@ function medDoneCount(){var log=getMedLog()[todayKey()]||{},n=0;meds.forEach(fun
 function renderMeds(){var log=getMedLog()[todayKey()]||{},done=medDoneCount(),pct=Math.round(done/meds.length*100);$('medPct').textContent=pct+'%';$('medRing').style.background='conic-gradient(var(--g) '+pct+'%,#EDE4DA '+pct+'%)';$('medTitle').textContent='今日已服 '+done+' / '+meds.length;$('medSub').textContent=done===meds.length?'今天药都吃完了':'还有 '+(meds.length-done)+' 次待确认';var html='';meds.forEach(function(m){var key=m.id+'@'+m.time,isDone=!!log[key];html+='<div class="med-item"><div class="med-time">'+m.time+'</div><div class="med-info"><b>'+m.name+'</b><span>'+m.dose+'</span></div>';html+=isDone?'<span class="med-btn done">已吃</span>':'<button class="med-btn wait" onclick="takeOne(\''+key+'\')">确认已吃</button>';html+='</div>'});$('medList').innerHTML=html}
 function takeOne(key){var all=getMedLog(),day=all[todayKey()]||{};day[key]=Date.now();all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('已记录');speak('已记录吃药');renderMeds();refreshHome()}
 function takeAll(){var all=getMedLog(),day=all[todayKey()]||{};meds.forEach(function(m){day[m.id+'@'+m.time]=Date.now()});all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('全部已标记');speak('今天的药都吃完了');renderMeds();refreshHome()}
-var replies=[{k:['吃','饭'],a:'清淡一些最好，多喝热水。'},{k:['孤单','寂寞'],a:'我在这里陪着您，也可以给家人打电话。'},{k:['骗','诈骗'],a:'要转账或要验证码，先打电话给家人。'},{k:['药','吃药'],a:'按时吃药很重要，可在吃药提醒里查看。'},{k:['血压'],a:'可以在「量血压」里记录，也可以模拟连接血压仪。'},{k:['好','谢谢'],a:'您今天也很棒，有需要随时叫我。'}];
+var replies=[{k:['吃','饭'],a:'清淡一些最好，多喝热水。'},{k:['孤单','寂寞'],a:'我在这里陪着您，也可以给家人打电话。'},{k:['骗','诈骗'],a:'要转账或要验证码，先打电话给家人。'},{k:['药','吃药'],a:'按时吃药很重要，可在吃药提醒里查看。'},{k:['血压'],a:'可以在「量血压」里记录，也可以模拟连接血压仪。'},{k:['天气'],a:'天气是按您手机现在所在的地方显示的，不是老家。'},{k:['好','谢谢'],a:'您今天也很棒，有需要随时叫我。'}];
 function replyOf(t){for(var i=0;i<replies.length;i++){for(var j=0;j<replies[i].k.length;j++){if(t.indexOf(replies[i].k[j])>=0)return replies[i].a}}return '我听到了，您慢慢说。'}
 function quickAsk(t){$('chatIn').value=t;sendMsg()}
 function sendMsg(){var t=($('chatIn').value||'').trim();if(!t)return;var box=$('chatMsgs');box.innerHTML+='<div class="bubble me">'+t.replace(/</g,'&lt;')+'</div>';$('chatIn').value='';var n=+(store('chatCount_'+todayKey())||0)+1;store('chatCount_'+todayKey(),String(n));var ans=replyOf(t);setTimeout(function(){box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans)},450);box.scrollTop=box.scrollHeight}
 function checkScam(){var t=($('scamIn').value||'').trim(),box=$('scamOut');box.className='result-box show';if(!t){box.className='result-box show risk';box.innerHTML='<b style="color:var(--r)">请先贴上内容</b>';return}var bad=['转账','验证码','点击链接','公检法','冻结','中奖','医保卡异常','汇款'];var hits=bad.filter(function(w){return t.indexOf(w)>=0});if(hits.length){box.className='result-box show risk';box.innerHTML='<b style="color:var(--r)">可能有风险</b><p>检测到：'+hits.join('、')+'。请先打电话给家人确认。</p>';speak('可能有风险')}else{box.className='result-box show safe';box.innerHTML='<b style="color:var(--g)">暂未发现明显诈骗词</b><p>仍建议提高警惕。</p>'}}
 function callFamily(){var p=store('familyPhone');if(p)location.href='tel:'+p;else{var n=prompt('请输入家人电话');if(n&&n.replace(/\s/g,'').length>=7){store('familyPhone',n.replace(/\s/g,''));location.href='tel:'+n}else toast('请先设置家人电话')}}
 function openMap(keyword){var tip=$('mapTip');tip.textContent='正在获取位置…';if(!navigator.geolocation){tip.textContent='不支持定位';return}navigator.geolocation.getCurrentPosition(function(pos){tip.textContent='已打开「'+keyword+'」';location.href='https://uri.amap.com/search?keyword='+encodeURIComponent(keyword)+'&coordinate='+pos.coords.longitude+','+pos.coords.latitude+'&callnative=1'},function(err){var m=err&&err.code===1?'请允许定位':'定位失败';tip.textContent=m;toast(m)},{enableHighAccuracy:true,timeout:12000})}
-function loadWeather(){$('wCity').textContent='正在定位…';if(!navigator.geolocation){$('wAdvice').textContent='无法定位';return}navigator.geolocation.getCurrentPosition(function(pos){fetch('https://api.open-meteo.com/v1/forecast?latitude='+pos.coords.latitude+'&longitude='+pos.coords.longitude+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1').then(function(r){return r.json()}).then(function(d){var t=Math.round(d.current.temperature_2m),code=d.current.weather_code;var desc=code===0?'晴朗':(code<=3?'多云':(code<=67?'有雨':'天气一般'));var max=d.daily?Math.round(d.daily.temperature_2m_max[0]):t;var min=d.daily?Math.round(d.daily.temperature_2m_min[0]):t;$('wTemp').textContent=t+'°';$('wDesc').textContent=desc;$('wCity').textContent='您所在的位置';$('wAdvice').textContent='最高'+max+'° / 最低'+min+'°。'+(t<=10?'较冷，注意保暖。':(t>=30?'较热，注意防暑。':'气温适宜。'));$('wPill').textContent=(code===0?'☀️ ':code<=3?'⛅ ':'🌧️ ')+t+'° '+desc}).catch(function(){$('wCity').textContent='获取失败'})},function(){$('wCity').textContent='定位失败'})}
+function reversePlace(lat,lon,cb){
+  fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=zh')
+    .then(function(r){return r.json()})
+    .then(function(j){
+      var city=j.city||j.locality||'';
+      var region=j.principalSubdivision||'';
+      var country=j.countryName||'';
+      var name=city||region||'当前位置';
+      if(city&&region&&city!==region) name=city+' · '+region;
+      else if(!city&&region) name=region;
+      if(country&&name.indexOf(country)<0&&country.length<=14) name=name+' · '+country;
+      cb(name,j);
+    })
+    .catch(function(){cb('当前位置',null)});
+}
+function loadWeather(){
+  $('wCity').textContent='正在定位…';$('wTemp').textContent='--°';$('wDesc').textContent='请稍等';
+  if(!navigator.geolocation){$('wAdvice').textContent='无法定位';return}
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude,lon=pos.coords.longitude;
+    reversePlace(lat,lon,function(place){
+      $('wCity').textContent=place;
+      fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1')
+        .then(function(r){return r.json()}).then(function(d){
+          var t=Math.round(d.current.temperature_2m),code=d.current.weather_code;
+          var desc=code===0?'晴朗':(code<=3?'多云':(code<=67?'有雨':(code<=77?'有雪':'天气一般')));
+          var max=d.daily?Math.round(d.daily.temperature_2m_max[0]):t;
+          var min=d.daily?Math.round(d.daily.temperature_2m_min[0]):t;
+          $('wTemp').textContent=t+'°';$('wDesc').textContent=desc;
+          var adv=t<=10?'今天较冷，出门请多穿衣，注意保暖。':(t>=30?'今天较热，注意防暑，多喝水。':'气温适宜，出门记得看路况。');
+          $('wAdvice').textContent='最高'+max+'° / 最低'+min+'°。'+adv;
+          var icon=code===0?'☀️ ':code<=3?'⛅ ':code<=67?'🌧️ ':'🌨️ ';
+          $('wPill').textContent=icon+t+'° '+desc+' · '+(place.split('·')[0].trim());
+        }).catch(function(){$('wAdvice').textContent='天气获取失败，请检查网络'});
+    });
+  },function(){
+    $('wCity').textContent='定位失败';
+    $('wAdvice').textContent='请允许定位权限后重试。天气按手机当前所在地显示，不是老家。';
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
 function bpStatusOf(h,l){if(h>=140||l>=90)return'偏高';if(h<90||l<60)return'偏低';return'正常'}
 function getBpList(){try{return JSON.parse(store('bp')||'[]')}catch(e){return[]}}
 function saveBpRecord(h,l,pulse,source){h=+h;l=+l;pulse=pulse?+pulse:0;if(!(h>=60&&h<=250&&l>=40&&l<=150)){toast('请填写合理的高压和低压');return false}var st=bpStatusOf(h,l);var d=new Date();var rec={h:h,l:l,pulse:pulse||'',status:st,source:source||'manual',ts:Date.now(),date:(d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};var list=getBpList();list.unshift(rec);if(list.length>30)list=list.slice(0,30);store('bp',JSON.stringify(list));try{var feed=JSON.parse(store('careFeed')||'[]');feed.unshift({t:'bp',h:h,l:l,status:st,ts:rec.ts});store('careFeed',JSON.stringify(feed.slice(0,40)))}catch(e){}toast('已保存 '+h+'/'+l+'（'+st+'）');speak('血压已记录，高压'+h+'，低压'+l+'，'+st);renderBpHistory();return true}
