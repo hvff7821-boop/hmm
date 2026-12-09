@@ -12,7 +12,7 @@
 :root{--o:#E86B1F;--od:#C95612;--og:#FFF3E8;--g:#12A05C;--gl:#E8F8EF;--r:#E03E3E;--bg:#F4F0EB;--card:#FFFFFF;--text:#1C1917;--muted:#78716C;--line:#EDE4DA;--shadow:0 4px 18px rgba(28,25,23,.07)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom));font-size:22px;line-height:1.6}
-button,input{font-family:inherit;border:0;background:none;color:inherit;outline:none}button{cursor:pointer}button:active{transform:scale(.97)}
+button,input,textarea{font-family:inherit;border:0;background:none;color:inherit;outline:none}button{cursor:pointer}button:active{transform:scale(.97)}
 .hero{background:linear-gradient(155deg,#E86B1F,#F08A3C 50%,#F5A66A);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 32px;border-radius:0 0 32px 32px}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start}
 .hello{font-size:1.85rem;font-weight:800}.hello-sub{font-size:1.05rem;opacity:.9;margin-top:4px}
@@ -56,14 +56,14 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
 .chat-rec-label{font-size:.9rem;color:#A8A29E;font-weight:600;margin-bottom:10px}
 .chat-rec{display:flex;flex-direction:column;gap:8px}
 .chat-rec button{width:100%;text-align:left;padding:14px 16px;border-radius:999px;background:#F7F7F8;border:1px solid #EFEFEF;color:#1C1917;font-size:1.05rem;font-weight:600;line-height:1.4}
-.chat-rec button:active{background:#EEEEF0}
 .chat-quick-row{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto}
 .chat-quick-row button{flex-shrink:0;padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid #E8E4DF;color:#57534E;font-size:.95rem;font-weight:600;white-space:nowrap}
 .voice-tip{text-align:center;font-size:.95rem;color:var(--muted);padding:4px 16px 8px;font-weight:600}
 .chat-bar{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);align-items:center}
 .chat-bar input{flex:1;padding:14px 16px;border-radius:22px;background:#F5F0EA;font-size:1.15rem;min-width:0}
-.chat-bar .send{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#E86B1F,#C95612);color:#fff;display:grid;place-items:center;font-size:1.15rem;flex-shrink:0}
-.chat-bar .voice{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2F6FED,#1A56DB);color:#fff;display:grid;place-items:center;font-size:1.25rem;flex-shrink:0}
+.chat-bar .send,.chat-bar .voice{width:48px;height:48px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+.chat-bar .send{background:linear-gradient(135deg,#E86B1F,#C95612)}
+.chat-bar .voice{background:linear-gradient(135deg,#2F6FED,#1A56DB)}
 .chat-bar .voice.rec{background:linear-gradient(135deg,#E03E3E,#C53030)}
 .sos-area{text-align:center;padding:12px 0 8px}
 .sos-circle{width:150px;height:150px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(145deg,#FF5B5B,#D92E2E);color:#fff;display:grid;place-items:center;font-size:2.4rem;font-weight:900;box-shadow:0 12px 40px rgba(217,46,46,.4);border:8px solid #fff}
@@ -82,6 +82,16 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
 .med-time{width:64px;text-align:center;background:var(--og);color:var(--od);border-radius:12px;padding:10px 4px;font-weight:900;flex-shrink:0}
 .med-info{flex:1}.med-info b{font-size:1.22rem;font-weight:800;display:block}.med-info span{font-size:1rem;color:var(--muted)}
 .med-btn{padding:10px 14px;border-radius:999px;font-size:1rem;font-weight:800;background:var(--og);color:var(--od)}.med-btn.done{background:var(--gl);color:var(--g)}
+.scam-result{border-radius:18px;padding:18px;margin:12px 0;text-align:center}
+.scam-result.safe{background:#E8F8EF;border:1.5px solid #B8E6C8}
+.scam-result.warn{background:#FFF6E0;border:1.5px solid #FFD9A0}
+.scam-result.danger{background:#FFF0F0;border:1.5px solid #FFB8B8}
+.scam-result .lv{font-size:1.4rem;font-weight:900;margin-bottom:8px}
+.scam-result.safe .lv{color:#0D8A4E}.scam-result.warn .lv{color:#C95612}.scam-result.danger .lv{color:#C53030}
+.scam-result p{font-size:1.05rem;line-height:1.55;color:#333;text-align:left}
+.scam-ta{width:100%;min-height:110px;padding:14px;border-radius:14px;background:#F5F0EA;border:2px solid var(--line);font-size:1.1rem;font-weight:600;resize:vertical;line-height:1.5}
+.scam-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.scam-tags span{background:#FFF0F0;color:#C53030;padding:4px 10px;border-radius:999px;font-size:.88rem;font-weight:700}
 .w-page{padding:0 0 20px}
 .w-hero{margin:0 0 12px;padding:28px 20px 24px;border-radius:0 0 28px 28px;background:linear-gradient(165deg,#5B8DEF,#2A5BC4);color:#fff;text-align:center}
 .w-hero.cloudy{background:linear-gradient(165deg,#7A8FA6,#3D5166)}.w-hero.rain{background:linear-gradient(165deg,#5A6F8A,#2A3A4A)}.w-hero.sun{background:linear-gradient(165deg,#4DA3FF,#1A5FC4)}
@@ -117,9 +127,10 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
       <button class="fitem" onclick="go('bp')"><div class="fico" style="background:linear-gradient(145deg,#FF6B6B,#E03E3E)">❤️</div><b>量血压</b><span>记录</span></button>
       <button class="fitem" onclick="go('weather')"><div class="fico" style="background:linear-gradient(145deg,#5B9BFF,#2F6FED)">🌤️</div><b>查天气</b><span>本地</span></button>
       <button class="fitem" onclick="go('sos')"><div class="fico" style="background:linear-gradient(145deg,#FF5B5B,#C53030)">🆘</div><b>紧急求助</b><span>多人电话</span></button>
+      <button class="fitem" onclick="go('scam')"><div class="fico" style="background:linear-gradient(145deg,#FF8A65,#E05A0C)">🛡️</div><b>防诈骗</b><span>短信电话</span></button>
       <button class="fitem" onclick="go('nearby')"><div class="fico" style="background:linear-gradient(145deg,#A78BFA,#7C3AED)">📍</div><b>找附近</b><span>药店医院</span></button>
     </div>
-    <div class="tip-card"><div>💡</div><div><b>温馨提示</b><p>聊天有「为你推荐」话题，一点就能问。</p></div></div>
+    <div class="tip-card"><div>💡</div><div><b>温馨提示</b><p>收到可疑短信，可打开「防诈骗」粘贴检测。</p></div></div>
     <a class="family-link" href="./family.html">家人看护入口 →</a>
   </div>
 </div>
@@ -127,9 +138,7 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
 <div class="page" id="p-chat">
   <div class="nav"><button class="back" onclick="go('home')">←</button><h1>陪我聊天</h1></div>
   <div class="chat-wrap">
-    <div class="chat-msgs" id="chatMsgs">
-      <div class="bubble ai">您好呀，我是银龄智伴。有什么我能帮你的吗？</div>
-    </div>
+    <div class="chat-msgs" id="chatMsgs"><div class="bubble ai">您好呀，我是银龄智伴。有什么我能帮你的吗？</div></div>
     <div class="chat-rec-wrap" id="chatRecWrap">
       <div class="chat-rec-label">为你推荐</div>
       <div class="chat-rec">
@@ -138,12 +147,16 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
         <button type="button" onclick="askTopic('提醒我按时吃药')">💊 提醒我按时吃药</button>
         <button type="button" onclick="askTopic('怎么识别电话诈骗？')">🛡️ 怎么识别电话诈骗？</button>
         <button type="button" onclick="askTopic('血压偏高要注意什么？')">❤️ 血压偏高要注意什么？</button>
+        <button type="button" onclick="askTopic('帮我检查这条短信是不是诈骗')">📱 帮我检查这条短信是不是诈骗</button>
+        <button type="button" onclick="askTopic('有人打电话说我中奖了怎么办')">☎️ 有人打电话说我中奖了怎么办</button>
+        <button type="button" onclick="askTopic('今天还没报平安，提醒我一下')">💚 今天还没报平安，提醒我一下</button>
       </div>
     </div>
     <div class="chat-quick-row">
       <button type="button" onclick="recGo('health','打开吃药提醒')">💊 吃药</button>
       <button type="button" onclick="recGo('weather','看看天气')">🌤️ 天气</button>
       <button type="button" onclick="recGo('sos','打电话给家人')">📞 家人</button>
+      <button type="button" onclick="recGo('scam','打开防诈骗检测')">🛡️ 防骗</button>
       <button type="button" onclick="recGo('nearby','找附近药店')">📍 附近</button>
     </div>
     <div class="voice-tip" id="voiceTip" style="display:none">正在听您说话…</div>
@@ -182,7 +195,7 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
     <div class="card" style="text-align:center;padding:20px">
       <div style="font-size:2.8rem;margin-bottom:8px">🩺</div>
       <b id="bpStatusTitle" style="font-size:1.2rem;display:block">还没有连接血压仪</b>
-      <p class="muted" id="bpStatusSub" style="margin:8px 0 14px">可先模拟测量</p>
+      <p class="muted" style="margin:8px 0 14px">可先模拟测量</p>
       <div id="bpResultBox" style="display:none;margin:12px 0;padding:16px;border-radius:16px;background:var(--gl)"><div style="font-size:2.2rem;font-weight:900;color:var(--g)" id="bpResultVal">--/--</div></div>
       <button class="big-btn" style="background:linear-gradient(135deg,#E03E3E,#C53030)" id="bpBleBtn" onclick="bpConnectSim()">连接血压仪（模拟）</button>
       <button class="big-btn" style="background:linear-gradient(135deg,#12A05C,#0D8A4E)" id="bpMeasureBtn" onclick="bpMeasureSim()" disabled>开始测量</button>
@@ -215,7 +228,7 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
     <div class="w-sec"><div class="w-sec-title">未来几天</div><div id="wDaily"><div class="muted">加载中…</div></div></div>
     <div class="w-add-box">
       <b style="font-weight:800;display:block;margin-bottom:8px">添加其他城市</b>
-      <input id="wSearch" type="search" placeholder="输入城市名，如：上海、洛杉矶" oninput="searchCity(this.value)" autocomplete="off">
+      <input id="wSearch" type="search" placeholder="输入城市名" oninput="searchCity(this.value)" autocomplete="off">
       <ul class="w-suggest" id="wSuggest"></ul>
     </div>
     <div class="w-tip" id="wAdvice">可添加老家或其他城市。</div>
@@ -241,9 +254,39 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
     <div class="phone-fav" id="phoneList"><div class="phone-empty"><div class="big">📞</div>还没有添加家人<br>点下面按钮添加</div></div>
     <div class="card phone-form">
       <b style="font-size:1.12rem;font-weight:800;display:block;margin-bottom:12px">添加家人</b>
-      <input id="pName" type="text" placeholder="称呼，如：儿子、女儿、老伴" maxlength="12">
+      <input id="pName" type="text" placeholder="称呼，如：儿子、女儿" maxlength="12">
       <input id="pPhone" type="tel" inputmode="tel" placeholder="手机号码" maxlength="15">
       <button class="big-btn" style="background:linear-gradient(135deg,#12A05C,#0D8A4E);margin-bottom:0" onclick="addFamilyContact()">添加到家人电话</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="p-scam">
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>防诈骗检测</h1></div>
+  <div class="sub-pad">
+    <div class="card" style="background:linear-gradient(135deg,#FFF6E0,#FFEFE0);border:1.5px solid #FFD9A0">
+      <b style="font-size:1.12rem;font-weight:800">自动识别风险</b>
+      <p class="muted" style="margin-top:6px;line-height:1.5">把短信内容或电话号码粘贴过来点「开始检测」。网页无法拦截系统短信，但可以帮您判断像不像诈骗。</p>
+    </div>
+    <div class="sec-title">检测短信内容</div>
+    <div class="card">
+      <textarea class="scam-ta" id="scamSms" placeholder="把收到的短信全文粘贴到这里…"></textarea>
+      <button class="big-btn" style="background:linear-gradient(135deg,#E05A0C,#C53030);margin-top:12px;margin-bottom:0" onclick="checkSms()">开始检测短信</button>
+      <div id="smsResult"></div>
+    </div>
+    <div class="sec-title">检测电话号码</div>
+    <div class="card">
+      <input id="scamPhone" type="tel" inputmode="tel" placeholder="输入或粘贴来电号码" maxlength="20" style="width:100%;padding:14px;border-radius:14px;background:#F5F0EA;border:2px solid var(--line);font-size:1.15rem;font-weight:600;margin-bottom:12px">
+      <button class="big-btn" style="background:linear-gradient(135deg,#2F6FED,#1A56DB);margin-bottom:0" onclick="checkPhone()">开始检测号码</button>
+      <div id="phoneResult"></div>
+    </div>
+    <div class="card">
+      <b style="font-weight:800;display:block;margin-bottom:8px">防骗口诀</b>
+      <p style="font-size:1.05rem;line-height:1.65;color:#444">1. 不轻信「公检法、中奖、退款」<br>2. 不点陌生链接，不下载不明软件<br>3. 不向陌生人转账、不告诉验证码<br>4. 拿不准就挂断，马上打给家人<br>5. 可拨打国家反诈 <b>96110</b> 或 <b>110</b></p>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <a class="big-btn" href="tel:96110" style="background:linear-gradient(135deg,#2F6FED,#1A56DB);flex:1;margin:0">拨打 96110</a>
+        <a class="big-btn" href="tel:110" style="background:linear-gradient(135deg,#E03E3E,#C53030);flex:1;margin:0">拨打 110</a>
+      </div>
     </div>
   </div>
 </div>
@@ -272,9 +315,9 @@ function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang='zh-CN';u.rate=0.92;speechSynthesis.speak(u)}catch(e){}}
 function askTopic(text){$('chatIn').value=text;sendMsg();var w=$('chatRecWrap');if(w)w.style.display='none'}
-function recGo(page,msg){var box=$('chatMsgs');if(msg){box.innerHTML+='<div class="bubble me">'+msg+'</div>';setTimeout(function(){var ans='好的，正在为您打开。';box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans);setTimeout(function(){go(page)},600)},300)}else go(page);box.scrollTop=box.scrollHeight}
+function recGo(page,msg){var box=$('chatMsgs');if(msg){box.innerHTML+='<div class="bubble me">'+msg+'</div>';setTimeout(function(){var ans='好的，正在为您打开。';box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans);setTimeout(function(){go(page)},600)},300)}else go(page)}
 var _rec=null,_listening=false;
-function getRecognizer(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;if(_rec)return _rec;_rec=new SR();_rec.lang='zh-CN';_rec.continuous=false;_rec.interimResults=false;_rec.onresult=function(ev){var text='';try{text=ev.results[0][0].transcript||''}catch(e){}text=(text||'').trim();stopVoiceUI();if(text){$('chatIn').value=text;sendMsg()}else toast('没有听清')};_rec.onerror=function(ev){stopVoiceUI();var e=ev&&ev.error;if(e==='not-allowed')toast('请允许麦克风');else if(e!=='aborted')toast('语音失败')};_rec.onend=function(){stopVoiceUI()};return _rec}
+function getRecognizer(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;if(_rec)return _rec;_rec=new SR();_rec.lang='zh-CN';_rec.continuous=false;_rec.interimResults=false;_rec.onresult=function(ev){var text='';try{text=ev.results[0][0].transcript||''}catch(e){}text=(text||'').trim();stopVoiceUI();if(text){$('chatIn').value=text;sendMsg()}else toast('没有听清')};_rec.onerror=function(ev){stopVoiceUI();if(ev&&ev.error==='not-allowed')toast('请允许麦克风')};_rec.onend=function(){stopVoiceUI()};return _rec}
 function stopVoiceUI(){_listening=false;var btn=$('voiceBtn'),tip=$('voiceTip');if(btn){btn.classList.remove('rec');btn.textContent='🎤'}if(tip)tip.style.display='none'}
 function toggleVoice(){var rec=getRecognizer();if(!rec){toast('请用打字');return}if(_listening){try{rec.stop()}catch(e){}stopVoiceUI();return}try{_listening=true;var btn=$('voiceBtn'),tip=$('voiceTip');if(btn){btn.classList.add('rec');btn.textContent='⏹'}if(tip)tip.style.display='block';speak('请说');setTimeout(function(){try{rec.start()}catch(e){stopVoiceUI()}},400)}catch(e){stopVoiceUI()}}
 var DEFAULT_MEDS=[{id:'m1',name:'降压药',time:'08:00',dose:'一次1片'},{id:'m2',name:'维生素',time:'12:00',dose:'一次1粒'},{id:'m3',name:'钙片',time:'20:00',dose:'一次1片'}];
@@ -288,10 +331,16 @@ function announceMeds(){var meds=getMeds(),done=medDoneCount(),left=meds.length-
 function renderMeds(){var meds=getMeds(),log=getMedLog()[todayKey()]||{},done=medDoneCount();if($('medSummary'))$('medSummary').textContent='今日已服 '+done+' / '+meds.length;if($('medHint'))$('medHint').textContent=meds.length?('共'+meds.length+'种药'):'请添加药品';var box=$('medList');if(!box)return;if(!meds.length){box.innerHTML='<div class="card muted" style="text-align:center">暂无药品</div>';return}var html='';meds.forEach(function(m){var key=m.id+'@'+m.time,isDone=!!log[key];html+='<div class="med-item"><div class="med-time">'+(m.time||'--')+'</div><div class="med-info"><b>'+String(m.name).replace(/</g,'')+'</b><span>'+(m.dose||'')+'</span></div>';html+=isDone?'<span class="med-btn done">已吃</span>':'<button class="med-btn" onclick="takeOne(\''+key+'\')">确认已吃</button>';html+='<button type="button" class="phone-del" style="margin-left:4px" onclick="delMed(\''+m.id+'\')">删</button></div>'});box.innerHTML=html}
 function takeOne(key){var all=getMedLog(),day=all[todayKey()]||{};day[key]=Date.now();all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('已记录');speak('已记录吃药');renderMeds();refreshHome()}
 function takeAll(){var meds=getMeds(),all=getMedLog(),day=all[todayKey()]||{};meds.forEach(function(m){day[m.id+'@'+m.time]=Date.now()});all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('全部已标记');speak('今天的药都吃完了');renderMeds();refreshHome()}
+var SMS_RULES=[{w:['验证码','动态码'],lv:1,tag:'索要验证码'},{w:['转账','汇款','打款'],lv:3,tag:'要求转账'},{w:['中奖','奖金','抽奖','兑奖'],lv:3,tag:'中奖诱饵'},{w:['公检法','公安','检察院','法院','通缉'],lv:3,tag:'冒充公检法'},{w:['客服','退款','退费','异常订单'],lv:2,tag:'假客服退款'},{w:['点击链接','点此链接','http://','https://','bit.ly','t.cn'],lv:2,tag:'可疑链接'},{w:['贷款','放款','征信'],lv:2,tag:'贷款诱导'},{w:['刷单','兼职日结','返利'],lv:3,tag:'刷单兼职'},{w:['包裹','快递','待取件','海关'],lv:2,tag:'快递诈骗'},{w:['银行卡','冻结','安全账户'],lv:3,tag:'银行卡骗局'},{w:['儿子','女儿','出事了','手术费'],lv:3,tag:'冒充亲友'},{w:['下载APP','安装软件','远控'],lv:3,tag:'诱导下载'},{w:['养老金','医保','社保卡'],lv:2,tag:'涉养老金'}];
+function analyzeSms(text){text=String(text||'');var hits=[],score=0;SMS_RULES.forEach(function(r){for(var i=0;i<r.w.length;i++){if(text.indexOf(r.w[i])>=0){hits.push(r.tag);score+=r.lv;break}}});var seen={},tags=[];hits.forEach(function(t){if(!seen[t]){seen[t]=1;tags.push(t)}});var level='safe',title='看起来比较安全',advice='没有发现明显的诈骗话术。若仍不放心，可以打给家人确认，或拨打 96110。';if(score>=5){level='danger';title='高风险！很像诈骗';advice='请不要转账、不要点链接、不要告诉对方验证码。立刻忽略，并告诉家人。可拨打 96110 或 110。'}else if(score>=2){level='warn';title='有可疑，请小心';advice='内容里出现了常见诈骗说法。先不要操作，打给家人问一问再决定。'}else if(score>=1){level='warn';title='需注意';advice='有一些需要留意的内容。不确定时不要转账、不要点链接。'}return{level:level,title:title,advice:advice,tags:tags,score:score}}
+function analyzePhone(num){num=String(num||'').replace(/\s|-/g,'');var level='safe',title='未发现明显异常',advice='单凭号码无法完全判定。若对方要求转账、要验证码，一律挂断并告诉家人。',tags=[];if(!num||num.length<5)return{level:'warn',title:'号码不完整',advice:'请输入完整来电号码再检测。',tags:[]};var n=num.replace(/^\+?86/,'');if(/^(400|800)\d+/.test(n)){tags.push('400/800');level='warn';title='企业热线，需核实';advice='400/800 也可能被冒用。不要按提示转账。'}else if(n.length<=6){tags.push('短号');level='warn';title='短号码需核实';advice='短号可能是客服也可能是诈骗。不要按指示操作。'}if(/^17[01]/.test(n)||/^162/.test(n)||/^165/.test(n)||/^167/.test(n)||/^170/.test(n)||/^171/.test(n)){tags.push('虚拟号段');level='warn';title='虚拟运营商号段，多留个心眼';advice='不少骚扰/诈骗使用虚拟号。对方若催转账，直接挂断。'}if(n.indexOf('96110')>=0){level='safe';title='这是国家反诈电话';advice='96110 是官方反诈专线。';tags=['官方反诈']}return{level:level,title:title,advice:advice,tags:tags}}
+function renderScamResult(elId,res){var box=$(elId);if(!box)return;var tags=res.tags&&res.tags.length?('<div class="scam-tags">'+res.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'):'';box.innerHTML='<div class="scam-result '+res.level+'"><div class="lv">'+res.title+'</div><p>'+res.advice+'</p>'+tags+'</div>';speak(res.title+'。'+res.advice)}
+function checkSms(){var text=($('scamSms').value||'').trim();if(!text){toast('请先粘贴短信内容');return}renderScamResult('smsResult',analyzeSms(text))}
+function checkPhone(){var num=($('scamPhone').value||'').trim();if(!num){toast('请输入电话号码');return}renderScamResult('phoneResult',analyzePhone(num))}
 function tick(){var d=new Date(),h=d.getHours();$('greet').textContent=h<11?'早上好':(h<14?'中午好':(h<18?'下午好':'晚上好'));$('dateLine').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'.charAt(d.getDay());$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function go(p){document.querySelectorAll('.page').forEach(function(el){el.classList.remove('on')});var page=$('p-'+p);if(page)page.classList.add('on');document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-p')===p)});if(p==='chat'){var w=$('chatRecWrap');if(w)w.style.display='block'}if(p==='health'){renderMeds();announceMeds()}if(p==='weather'&&typeof loadWeather==='function')loadWeather();if(p==='bp')renderBpHistory();if(p==='sos')renderContacts();if(p==='home')refreshHome();window.scrollTo(0,0)}
 function checkIn(){store('checkin_'+todayKey(),String(Date.now()));toast('已报平安');speak('已报平安');refreshHome()}
-var replies=[{k:['孤单','寂寞','陪我'],a:'我在呢。您可以跟我说说今天过得怎么样，或者给家人打个电话聊一聊。'},{k:['出门','天气'],a:'我帮您看看天气。出门前记得多穿一件，注意安全。'},{k:['吃药','服药'],a:'按时吃药很重要。可以打开吃药提醒，对着列表确认。'},{k:['诈骗','防骗','骗'],a:'凡是要转账、要验证码、说中奖的，先挂电话，再打给家人确认。'},{k:['血压'],a:'血压偏高时少吃咸的，按时服药，可以在量血压里记一笔。'},{k:['药店','医院'],a:'可以点找附近，用您现在的位置打开地图。'},{k:['好','谢谢'],a:'您今天也很棒，有需要随时叫我。'}];
+var replies=[{k:['孤单','寂寞','陪我'],a:'我在呢。您可以跟我说说今天过得怎么样，或者给家人打个电话。'},{k:['出门','天气'],a:'我帮您看看天气。出门前记得多穿一件。'},{k:['吃药','服药'],a:'按时吃药很重要。可以打开吃药提醒确认。'},{k:['诈骗','防骗','骗','中奖'],a:'凡是要转账、要验证码、说中奖的，先挂电话，再打给家人。也可以打开「防诈骗」把短信粘贴进去检测。'},{k:['短信','检查'],a:'请打开防诈骗页面，把短信全文粘贴进去，点开始检测。'},{k:['报平安'],a:'可以在首页点「今日报平安」，家人就放心了。'},{k:['血压'],a:'血压偏高时少吃咸的，按时服药，可以在量血压里记一笔。'},{k:['好','谢谢'],a:'您今天也很棒，有需要随时叫我。'}];
 function replyOf(t){for(var i=0;i<replies.length;i++){for(var j=0;j<replies[i].k.length;j++){if(t.indexOf(replies[i].k[j])>=0)return replies[i].a}}return '我听到了，您慢慢说。'}
 function sendMsg(){var t=($('chatIn').value||'').trim();if(!t)return;var box=$('chatMsgs');box.innerHTML+='<div class="bubble me">'+t.replace(/</g,'&lt;')+'</div>';$('chatIn').value='';store('chatCount_'+todayKey(),String(+(store('chatCount_'+todayKey())||0)+1));var ans=replyOf(t);setTimeout(function(){box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans)},400)}
 function getContacts(){try{return JSON.parse(store('familyContacts')||'[]')}catch(e){return[]}}
