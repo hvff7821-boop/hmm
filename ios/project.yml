@@ -1,0 +1,95 @@
+name: YinLingZhiBan
+options:
+  bundleIdPrefix: com.hvff7821
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  YinLingZhiBan:
+    type: application
+    platform: iOS
+    sources:
+      - App/YinLingZhiBanApp.swift
+      - App/ContentView.swift
+      - App/ScamDetector.swift
+      - App/SharedScamStore.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hvff7821.yinlingzhiban
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0.0"
+    dependencies:
+      - target: MessageFilter
+        embed: true
+      - target: CallDirectory
+        embed: true
+      - target: ShareExtension
+        embed: true
+  MessageFilter:
+    type: app-extension
+    platform: iOS
+    sources:
+      - MessageFilter/MessageFilterExtension.swift
+      - App/ScamDetector.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hvff7821.yinlingzhiban.MessageFilter
+        INFOPLIST_FILE: MessageFilter/Info.plist
+        CODE_SIGN_ENTITLEMENTS: MessageFilter/MessageFilter.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  CallDirectory:
+    type: app-extension
+    platform: iOS
+    sources:
+      - CallDirectory/CallDirectoryHandler.swift
+      - App/SharedScamStore.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hvff7821.yinlingzhiban.CallDirectory
+        INFOPLIST_FILE: CallDirectory/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CallDirectory/CallDirectory.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  ShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - ShareExtension/ShareViewController.swift
+      - App/ScamDetector.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hvff7821.yinlingzhiban.ShareExtension
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  YinLingZhiBanTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/ScamDetectorTests.swift
+    dependencies:
+      - target: YinLingZhiBan
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hvff7821.yinlingzhiban.Tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  YinLingZhiBan:
+    build:
+      targets:
+        YinLingZhiBan: all
+        MessageFilter: all
+        CallDirectory: all
+        ShareExtension: all
+    test:
+      targets:
+        - YinLingZhiBanTests
