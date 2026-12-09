@@ -31,7 +31,7 @@
 需要安装 macOS、Xcode 26 或当前 App Store Connect 支持的 Xcode、XcodeGen。
 
     brew install xcodegen
-    xcodegen generate --spec ios/project.yml --project ios/YinLingZhiBan.xcodeproj
+    xcodegen generate --spec ios/project.yml --project YinLingZhiBan.xcodeproj
     xcodebuild -project ios/YinLingZhiBan.xcodeproj -scheme YinLingZhiBan -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
     xcodebuild -project ios/YinLingZhiBan.xcodeproj -scheme YinLingZhiBan -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO test
 

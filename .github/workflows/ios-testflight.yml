@@ -29,7 +29,7 @@ jobs:
         run: brew install xcodegen
 
       - name: Generate Xcode project
-        run: xcodegen generate --spec ios/project.yml --project ios/YinLingZhiBan.xcodeproj
+        run: xcodegen generate --spec ios/project.yml --project YinLingZhiBan.xcodeproj
 
       - name: Prepare App Store Connect API key
         env:
