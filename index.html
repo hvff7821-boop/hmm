@@ -3,275 +3,552 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>银龄智伴 · 您的暖心伙伴</title>
-<meta name="theme-color" content="#e67e22">
+<title>银龄智伴</title>
+<meta name="theme-color" content="#E86B1F">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-:root{--orange:#e67e22;--orange-d:#d35400;--bg:#fdf8f3;--card:#fff;--text:#1a1a1a;--muted:#5a5a5a;--green:#0F9C58;--red:#c0392b;--blue:#2b6cb0;--shadow:0 8px 24px rgba(60,50,40,.12)}
+:root{
+  --o:#E86B1F;--od:#C95612;--og:#FFF3E8;
+  --g:#12A05C;--gl:#E8F8EF;--r:#E03E3E;--rl:#FFF0F0;
+  --b:#2F6FED;--bl:#EEF3FF;
+  --bg:#F6F1EB;--card:#FFFFFF;--text:#1C1917;--muted:#78716C;
+  --line:#EDE4DA;--shadow:0 4px 20px rgba(28,25,23,.06);--shadow2:0 10px 40px rgba(28,25,23,.1);
+  --r16:16px;--r20:20px;--r24:24px;
+}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:88px;font-size:18px}
-button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}
-.top{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 22px 26px;border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
-.greet{font-size:1.45rem;font-weight:800}.date{font-size:.92rem;opacity:.9;margin-top:3px}
-.time-big{font-size:2.5rem;font-weight:800;margin-top:12px;letter-spacing:2px}
-.page{display:none;padding:16px 14px 20px;animation:fade .25s}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;
+  min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom));
+  font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font-family:inherit;border:0;background:none;color:inherit;outline:none}
+button{cursor:pointer}
+.hero{
+  background:linear-gradient(160deg,#E86B1F 0%,#F08A3C 55%,#F5A05A 100%);
+  color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 28px;
+  border-radius:0 0 28px 28px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-30px;top:-20px;width:160px;height:160px;
+  background:rgba(255,255,255,.08);border-radius:50%;
+}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.hello{font-size:1.55rem;font-weight:800;letter-spacing:.5px}
+.hello-sub{font-size:.9rem;opacity:.88;margin-top:2px}
+.clock{font-size:2.35rem;font-weight:800;letter-spacing:1px;margin-top:14px;position:relative;z-index:1}
+.weather-pill{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);
+  backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font-size:.88rem;font-weight:600;
+  margin-top:10px;position:relative;z-index:1;
+}
+.page{display:none;animation:up .28s ease}
 .page.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.checkin-btn{width:100%;display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;border:3px solid #7BC99A;background:linear-gradient(135deg,#E8F8EF,#D4F0E0);margin-bottom:14px;text-align:left}
-.checkin-btn:active{transform:scale(.98)}.checkin-btn.done{border-color:#0F9C58;background:linear-gradient(135deg,#C8F0D8,#A8E6C0)}
-.ci-ico{font-size:2.2rem}.ci-txt{display:flex;flex-direction:column;gap:2px}
-.ci-txt b{font-size:1.22rem;font-weight:900;color:#0B7A45}.ci-txt small{font-size:.95rem;color:#2E6B4A;font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.func{background:var(--card);border-radius:20px;padding:20px 12px;box-shadow:var(--shadow);text-align:center;border:2.5px solid #f0d5b8;min-height:142px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.func:active{transform:scale(.96);border-color:var(--orange)}
-.func .ico{font-size:2.4rem;width:68px;height:68px;border-radius:18px;display:grid;place-items:center;margin-bottom:8px;color:#fff}
-.c1{background:linear-gradient(135deg,#6c8cff,#5070e8)}.c2{background:linear-gradient(135deg,#ff8a3d,#f06a1f)}
-.c3{background:linear-gradient(135deg,#2f9e65,#24804f)}.c4{background:linear-gradient(135deg,#e05353,#c93b3b)}
-.c5{background:linear-gradient(135deg,#a06bff,#7d47e0)}.c6{background:linear-gradient(135deg,#20a8b5,#158291)}
-.func .name{font-size:1.18rem;font-weight:900}.func .desc{font-size:.9rem;color:var(--muted);margin-top:4px;font-weight:600}
-.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:#fff;display:flex;box-shadow:0 -4px 18px rgba(0,0,0,.08);z-index:40;border-radius:18px 18px 0 0;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
-.tab{flex:1;text-align:center;color:var(--muted);padding:6px 0;font-size:.85rem;font-weight:700}
-.tab .ti{font-size:1.35rem;line-height:1.2}.tab.on{color:var(--orange-d)}
-.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
-.card h3{font-size:1.1rem;font-weight:800;margin-bottom:10px}
-.btn{display:block;width:100%;padding:15px;border-radius:14px;font-size:1.1rem;font-weight:800;text-align:center;background:var(--orange);color:#fff;min-height:52px}
-.btn:active{transform:scale(.98)}.btn-blue{background:var(--blue)}.btn-green{background:var(--green)}.btn-red{background:linear-gradient(145deg,#ff5b5b,#d92e2e)}
-.back{display:inline-flex;align-items:center;gap:4px;font-size:1rem;font-weight:700;color:var(--orange-d);margin-bottom:12px;padding:6px 0}
-.med-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0ece4}
-.med-row:last-child{border:0}
-.med-time{background:var(--orange);color:#fff;border-radius:10px;padding:7px 9px;font-weight:800;font-size:.95rem;min-width:54px;text-align:center}
-.med-body{flex:1}.med-body b{font-size:1.05rem}.med-body span{display:block;color:var(--muted);font-size:.88rem}
-.tag{font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:999px}
-.tag.done{background:#E6F7EE;color:#0F9C58}.tag.wait{background:#FFF6E0;color:#A86B00}
-.chat-box{height:42vh;overflow-y:auto;background:#fff;border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:1.02rem;line-height:1.5}
-.msg.ai{background:#f0f3ff;align-self:flex-start}.msg.me{background:var(--orange);color:#fff;align-self:flex-end}
-.chat-input{display:flex;gap:8px}.chat-input input{flex:1;padding:13px 14px;border-radius:14px;border:2px solid #e5e0d8;font-size:1.05rem;min-width:0}
-.send{background:var(--orange);color:#fff;padding:0 18px;border-radius:14px;font-weight:800;font-size:1.05rem}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.quick button{background:#fff;border:2px solid var(--orange);color:var(--orange-d);padding:7px 12px;border-radius:18px;font-size:.88rem;font-weight:600}
-.sos-big{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#ff5b5b,#d92e2e);color:#fff;font-size:2rem;font-weight:900;margin:18px auto;display:grid;place-items:center;box-shadow:0 10px 36px rgba(217,46,46,.45);border:7px solid #fff}
-.help-btn{display:block;width:100%;padding:16px;border-radius:14px;color:#fff;font-size:1.15rem;font-weight:900;text-decoration:none;margin-bottom:12px;text-align:center}
-.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-120%);background:#1f2430;color:#fff;padding:12px 18px;border-radius:12px;z-index:100;font-size:.95rem;transition:transform .28s;max-width:88%;text-align:center}
-.toast.show{transform:translateX(-50%) translateY(0)}
-.nearby-actions{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.tip{font-size:.92rem;color:#888;margin-top:10px;line-height:1.5}
-.sub{color:var(--muted);font-size:1rem;margin-bottom:14px}
-h2{font-size:1.3rem;font-weight:900;margin-bottom:4px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pad{padding:16px 16px 8px}
+.status-card{
+  background:var(--card);border-radius:var(--r20);padding:18px 16px;
+  box-shadow:var(--shadow);margin-top:-18px;position:relative;z-index:2;
+}
+.status-main{display:flex;align-items:center;gap:14px}
+.status-dot{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.5rem;flex-shrink:0;
+}
+.status-dot.ok{background:var(--gl)}.status-dot.warn{background:#FFF6E0}.status-dot.bad{background:var(--rl)}
+.status-txt b{display:block;font-size:1.15rem;font-weight:800}
+.status-txt span{font-size:.88rem;color:var(--muted);margin-top:2px;display:block}
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sg{text-align:center;background:#FAF7F3;border-radius:12px;padding:10px 4px}
+.sg b{display:block;font-size:1.15rem;font-weight:800;color:var(--o)}
+.sg span{font-size:.75rem;color:var(--muted);font-weight:600}
+.checkin{
+  width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px;border-radius:16px;font-size:1.05rem;font-weight:800;
+  background:linear-gradient(135deg,#12A05C,#0D8A4E);color:#fff;
+  box-shadow:0 6px 18px rgba(18,160,92,.28);
+}
+.checkin:active{transform:scale(.98)}
+.checkin.done{background:linear-gradient(135deg,#A8E6C0,#7BC99A);color:#0B7A45;box-shadow:none}
+.sec-title{font-size:.82rem;font-weight:700;color:var(--muted);margin:18px 0 10px;letter-spacing:.5px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fitem{
+  background:var(--card);border-radius:var(--r16);padding:16px 8px 14px;
+  text-align:center;box-shadow:var(--shadow);transition:transform .12s;
+}
+.fitem:active{transform:scale(.95)}
+.fico{
+  width:48px;height:48px;border-radius:14px;margin:0 auto 8px;
+  display:grid;place-items:center;font-size:1.45rem;color:#fff;
+}
+.fitem b{display:block;font-size:.95rem;font-weight:800}
+.fitem span{font-size:.72rem;color:var(--muted);margin-top:2px;display:block}
+.tip-card{
+  margin-top:14px;background:linear-gradient(135deg,#FFF8F0,#FFEFE0);
+  border:1.5px solid #FFD9B0;border-radius:var(--r16);padding:14px 16px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.tip-card .ti{font-size:1.4rem}
+.tip-card b{font-size:.95rem;font-weight:800;display:block}
+.tip-card p{font-size:.85rem;color:#8B5E34;margin-top:2px;line-height:1.5}
+.tabbar{
+  position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(16px);
+  display:flex;border-top:1px solid var(--line);
+  padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:50;
+}
+.tab{flex:1;text-align:center;padding:6px 0;color:#A8A29E;font-size:.7rem;font-weight:700}
+.tab .ico{font-size:1.35rem;line-height:1.2;display:block}
+.tab.on{color:var(--o)}
+.nav{
+  display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;
+}
+.nav .back{width:36px;height:36px;border-radius:10px;background:#F5F0EA;display:grid;place-items:center;font-size:1.1rem;font-weight:700;color:var(--o)}
+.nav h1{font-size:1.15rem;font-weight:800;flex:1}
+.sub-pad{padding:16px}
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 130px - env(safe-area-inset-bottom))}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:82%;padding:12px 14px;border-radius:18px;font-size:1rem;line-height:1.55;word-break:break-word}
+.bubble.ai{background:var(--card);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:var(--shadow)}
+.bubble.me{background:var(--o);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-quick{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto}
+.chat-quick button{
+  flex-shrink:0;padding:8px 14px;border-radius:999px;background:var(--card);
+  border:1.5px solid #FFD0A8;color:var(--od);font-size:.85rem;font-weight:700;white-space:nowrap;
+}
+.chat-bar{
+  display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:var(--card);border-top:1px solid var(--line);
+}
+.chat-bar input{
+  flex:1;padding:12px 14px;border-radius:22px;background:#F5F0EA;font-size:1rem;min-width:0;
+}
+.chat-bar .send{
+  width:46px;height:46px;border-radius:50%;background:var(--o);color:#fff;
+  display:grid;place-items:center;font-size:1.15rem;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(232,107,31,.35);
+}
+.med-progress{
+  background:var(--card);border-radius:var(--r20);padding:18px;box-shadow:var(--shadow);margin-bottom:14px;
+  display:flex;align-items:center;gap:16px;
+}
+.ring{
+  width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--g) 0%,#EDE4DA 0%);
+  display:grid;place-items:center;flex-shrink:0;position:relative;
+}
+.ring::before{
+  content:"";position:absolute;inset:8px;background:var(--card);border-radius:50%;
+}
+.ring span{position:relative;z-index:1;font-size:1.05rem;font-weight:900;color:var(--g)}
+.med-item{
+  background:var(--card);border-radius:var(--r16);padding:14px 14px;margin-bottom:10px;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
+}
+.med-time{
+  width:56px;text-align:center;background:var(--og);color:var(--od);
+  border-radius:12px;padding:8px 4px;font-weight:900;font-size:.95rem;flex-shrink:0;
+}
+.med-info{flex:1}.med-info b{font-size:1.05rem;font-weight:800;display:block}
+.med-info span{font-size:.85rem;color:var(--muted)}
+.med-btn{
+  padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:800;flex-shrink:0;
+  background:var(--gl);color:var(--g);
+}
+.med-btn.wait{background:var(--og);color:var(--od)}
+.med-btn.done{background:#E8F8EF;color:var(--g)}
+.sos-area{text-align:center;padding:20px 0}
+.sos-circle{
+  width:160px;height:160px;border-radius:50%;margin:0 auto 20px;
+  background:linear-gradient(145deg,#FF5B5B,#D92E2E);color:#fff;
+  display:grid;place-items:center;font-size:2.2rem;font-weight:900;
+  box-shadow:0 12px 40px rgba(217,46,46,.4);border:8px solid #fff;
+  animation:pulse 2s ease infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 12px 40px rgba(217,46,46,.4)}50%{box-shadow:0 12px 50px rgba(217,46,46,.65)}}
+.sos-btns a,.sos-btns button{
+  display:block;width:100%;padding:16px;border-radius:16px;margin-bottom:12px;
+  font-size:1.1rem;font-weight:800;color:#fff;text-decoration:none;text-align:center;
+}
+.scam-box textarea{
+  width:100%;min-height:120px;padding:14px;border-radius:14px;
+  background:#FAF7F3;border:2px solid var(--line);font-size:1rem;resize:vertical;line-height:1.5;
+}
+.result-box{margin-top:12px;padding:14px;border-radius:14px;display:none}
+.result-box.show{display:block}
+.result-box.risk{background:var(--rl);border:2px solid #F5A0A0}
+.result-box.safe{background:var(--gl);border:2px solid #A8E6C0}
+.result-box b{display:block;font-size:1.05rem;margin-bottom:6px}
+.result-box p{font-size:.92rem;line-height:1.6;color:#555}
+.big-btn{
+  display:block;width:100%;padding:16px;border-radius:16px;margin-bottom:10px;
+  font-size:1.08rem;font-weight:800;color:#fff;text-align:center;text-decoration:none;
+}
+.w-card{
+  background:linear-gradient(160deg,#2F6FED,#5B8DEF);color:#fff;
+  border-radius:var(--r20);padding:24px 20px;text-align:center;box-shadow:var(--shadow2);
+}
+.w-card .t{font-size:3.2rem;font-weight:900;margin:8px 0 4px}
+.w-card .d{font-size:1.15rem;font-weight:700;opacity:.95}
+.w-card .a{margin-top:14px;background:rgba(255,255,255,.18);border-radius:12px;padding:12px;font-size:.95rem;line-height:1.55}
+.toast{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);
+  background:rgba(28,25,23,.88);color:#fff;padding:14px 24px;border-radius:14px;
+  z-index:200;font-size:1rem;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;max-width:80%;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.card{background:var(--card);border-radius:var(--r16);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.muted{color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
-<div class="top" id="topBar">
-  <div class="greet" id="greet">您好</div>
-  <div class="date" id="date"></div>
-  <div class="time-big" id="time"></div>
-</div>
 
 <div class="page on" id="p-home">
-  <button class="checkin-btn" id="checkinBtn" onclick="checkInSafe()">
-    <span class="ci-ico">💚</span>
-    <span class="ci-txt"><b>今日报平安</b><small>点一下，家人就知道您很好</small></span>
-  </button>
-  <div class="grid">
-    <button class="func" onclick="go('chat')"><div class="ico c1">💬</div><div class="name">陪我聊天</div><div class="desc">像家人一样说话</div></button>
-    <button class="func" onclick="go('health')"><div class="ico c3">💊</div><div class="name">吃药提醒</div><div class="desc">到点大声提醒</div></button>
-    <button class="func" onclick="go('scam')"><div class="ico c2">🛡️</div><div class="name">防诈骗</div><div class="desc">识别可疑信息</div></button>
-    <button class="func" onclick="go('sos')"><div class="ico c4">🆘</div><div class="name">紧急求助</div><div class="desc">一键打电话</div></button>
-    <button class="func" onclick="go('weather')"><div class="ico c6">🌤️</div><div class="name">查天气</div><div class="desc">今天冷不冷</div></button>
-    <button class="func" onclick="go('nearby')"><div class="ico c5">📍</div><div class="name">找附近</div><div class="desc">药店和医院</div></button>
+  <div class="hero">
+    <div class="hero-row">
+      <div>
+        <div class="hello" id="greet">早上好</div>
+        <div class="hello-sub" id="dateLine">12月9日 星期三</div>
+      </div>
+      <div style="text-align:right;font-size:.8rem;opacity:.85;font-weight:600" id="careLabel">银龄智伴</div>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+    <div class="weather-pill" id="wPill" onclick="go('weather')">⛅ 点此查看天气</div>
+  </div>
+
+  <div class="pad">
+    <div class="status-card">
+      <div class="status-main">
+        <div class="status-dot ok" id="sDot">💚</div>
+        <div class="status-txt">
+          <b id="sTitle">今天还没报平安</b>
+          <span id="sSub">点下面按钮，家人就放心了</span>
+        </div>
+      </div>
+      <div class="status-grid">
+        <div class="sg"><b id="sgMed">0/3</b><span>已吃药</span></div>
+        <div class="sg"><b id="sgChat">0</b><span>聊天次数</span></div>
+        <div class="sg"><b id="sgSafe">未报</b><span>报平安</span></div>
+      </div>
+      <button class="checkin" id="checkinBtn" onclick="checkIn()">💚 今日报平安</button>
+    </div>
+
+    <div class="sec-title">常用功能</div>
+    <div class="fgrid">
+      <button class="fitem" onclick="go('chat')"><div class="fico" style="background:linear-gradient(135deg,#6C8CFF,#4A6BE8)">💬</div><b>陪我聊天</b><span>随时说话</span></button>
+      <button class="fitem" onclick="go('health')"><div class="fico" style="background:linear-gradient(135deg,#12A05C,#0D8A4E)">💊</div><b>吃药提醒</b><span>按时服药</span></button>
+      <button class="fitem" onclick="go('scam')"><div class="fico" style="background:linear-gradient(135deg,#F08A3C,#E86B1F)">🛡️</div><b>防诈骗</b><span>识别风险</span></button>
+      <button class="fitem" onclick="go('sos')"><div class="fico" style="background:linear-gradient(135deg,#E03E3E,#C53030)">🆘</div><b>紧急求助</b><span>一键呼叫</span></button>
+      <button class="fitem" onclick="go('weather')"><div class="fico" style="background:linear-gradient(135deg,#2F6FED,#1A56DB)">🌤️</div><b>查天气</b><span>冷暖提醒</span></button>
+      <button class="fitem" onclick="go('nearby')"><div class="fico" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED)">📍</div><b>找附近</b><span>药店医院</span></button>
+    </div>
+
+    <div class="tip-card">
+      <div class="ti">💡</div>
+      <div>
+        <b id="tipTitle">温馨提示</b>
+        <p id="tipBody">按时吃药、每日报平安，家人会更放心。有事随时点「紧急求助」。</p>
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="page" id="p-chat">
-  <button class="back" onclick="go('home')">← 返回</button>
-  <h2>陪我聊天</h2>
-  <p class="sub">有什么想说的，慢慢讲</p>
-  <div class="quick">
-    <button onclick="ask('今天吃什么好？')">吃什么好</button>
-    <button onclick="ask('我有点孤单')">有点孤单</button>
-    <button onclick="ask('怎么防诈骗？')">怎么防诈骗</button>
-  </div>
-  <div class="chat-box" id="chatBox">
-    <div class="msg ai">您好，我是银龄智伴。有什么想聊的，尽管说～</div>
-  </div>
-  <div class="chat-input">
-    <input id="chatIn" placeholder="说点什么…" onkeydown="if(event.key==='Enter')sendChat()">
-    <button class="send" onclick="sendChat()">发送</button>
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>陪我聊天</h1></div>
+  <div class="chat-wrap">
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="bubble ai">您好呀，我是银龄智伴。想聊什么都可以，我一直在。</div>
+    </div>
+    <div class="chat-quick">
+      <button onclick="quickAsk('今天吃什么好？')">今天吃什么好</button>
+      <button onclick="quickAsk('我有点孤单')">有点孤单</button>
+      <button onclick="quickAsk('怎么防诈骗')">怎么防诈骗</button>
+      <button onclick="quickAsk('帮我放松一下')">帮我放松</button>
+    </div>
+    <div class="chat-bar">
+      <input id="chatIn" placeholder="说点什么…" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="send" onclick="sendMsg()">➤</button>
+    </div>
   </div>
 </div>
 
 <div class="page" id="p-health">
-  <button class="back" onclick="go('home')">← 返回</button>
-  <h2>吃药提醒</h2>
-  <p class="sub">今天的药品清单</p>
-  <div class="card" id="medList"></div>
-  <button class="btn btn-green" onclick="markAllTaken()">全部标记为已吃</button>
-  <p class="tip" style="margin-top:12px">家人端可以看到您是否按时吃药。</p>
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>吃药提醒</h1></div>
+  <div class="sub-pad">
+    <div class="med-progress">
+      <div class="ring" id="medRing"><span id="medPct">0%</span></div>
+      <div>
+        <b style="font-size:1.1rem;font-weight:800" id="medTitle">今日服药</b>
+        <p class="muted" id="medSub" style="margin-top:4px">还没有记录</p>
+      </div>
+    </div>
+    <div id="medList"></div>
+    <button class="big-btn" style="background:linear-gradient(135deg,#12A05C,#0D8A4E);margin-top:8px" onclick="takeAll()">全部标记为已吃</button>
+  </div>
 </div>
 
 <div class="page" id="p-scam">
-  <button class="back" onclick="go('home')">← 返回</button>
-  <h2>防诈骗</h2>
-  <p class="sub">收到可疑信息？贴进来帮您看看</p>
-  <div class="card">
-    <textarea id="scamText" style="width:100%;min-height:110px;padding:12px;border:2px solid #e5e0d8;border-radius:12px;font-size:1rem;resize:vertical" placeholder="把短信或对方说的话贴在这里…"></textarea>
-    <button class="btn" style="margin-top:12px" onclick="checkScam()">帮我检查</button>
-    <div id="scamResult" style="margin-top:12px;display:none"></div>
-  </div>
-  <div class="card">
-    <h3>常见骗局提醒</h3>
-    <p style="font-size:.95rem;line-height:1.7;color:#5a5a5a">• 说“您的医保卡异常，要转账验证” → 假的<br>• 说“公检法要求配合调查” → 假的<br>• 陌生链接要您点开登录 → 不要点<br>• 有疑问先打电话给家人确认</p>
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>防诈骗助手</h1></div>
+  <div class="sub-pad">
+    <div class="card">
+      <p class="muted" style="margin-bottom:10px">把收到的短信或对方说的话贴进来</p>
+      <div class="scam-box"><textarea id="scamIn" placeholder="例如：您的医保卡异常，请点击链接转账验证…"></textarea></div>
+      <button class="big-btn" style="background:linear-gradient(135deg,#E86B1F,#C95612);margin-top:12px" onclick="checkScam()">帮我检查</button>
+      <div class="result-box" id="scamOut"></div>
+    </div>
+    <div class="card">
+      <b style="font-size:1rem;font-weight:800">常见骗局速记</b>
+      <p style="margin-top:10px;font-size:.9rem;line-height:1.75;color:#57534E">
+        • 「医保卡异常要转账」→ <b style="color:var(--r)">假的</b><br>
+        • 「公检法让你配合调查」→ <b style="color:var(--r)">假的</b><br>
+        • 陌生链接要求登录 → <b style="color:var(--r)">不要点</b><br>
+        • 不确定时 → <b style="color:var(--g)">先打电话给家人</b>
+      </p>
+    </div>
   </div>
 </div>
 
 <div class="page" id="p-sos">
-  <button class="back" onclick="go('home')">← 返回</button>
-  <h2>紧急求助</h2>
-  <p class="sub" style="text-align:center">身体不舒服或遇到危险，马上打电话</p>
-  <button class="sos-big" onclick="location.href='tel:120'">120</button>
-  <a class="help-btn" href="tel:120" style="background:linear-gradient(145deg,#ff5b5b,#d92e2e)">拨打 120 急救</a>
-  <a class="help-btn" href="tel:110" style="background:linear-gradient(145deg,#6c8cff,#5070e8)">拨打 110 报警</a>
-  <button class="help-btn" id="callFamily" style="background:linear-gradient(145deg,#ff9a4d,#f06a1f)" onclick="callFamily()">打电话给家人</button>
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>紧急求助</h1></div>
+  <div class="sub-pad">
+    <div class="sos-area">
+      <p class="muted" style="margin-bottom:8px">身体不适或遇到危险，马上呼叫</p>
+      <button class="sos-circle" onclick="location.href='tel:120'">120</button>
+      <div class="sos-btns">
+        <a href="tel:120" style="background:linear-gradient(135deg,#FF5B5B,#D92E2E)">拨打 120 急救</a>
+        <a href="tel:110" style="background:linear-gradient(135deg,#2F6FED,#1A56DB)">拨打 110 报警</a>
+        <button onclick="callFamily()" style="background:linear-gradient(135deg,#E86B1F,#C95612)">打电话给家人</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="page" id="p-weather">
-  <button class="back" onclick="go('home')">← 返回</button>
-  <h2>查天气</h2>
-  <p class="sub">看看今天冷不冷</p>
-  <div class="card" id="weatherCard" style="text-align:center;padding:22px">
-    <div style="font-size:1.1rem;color:#3a6ea5;font-weight:700" id="wCity">正在获取位置…</div>
-    <div style="font-size:2.8rem;font-weight:900;color:#1c4f88;margin:8px 0" id="wTemp">--°</div>
-    <div style="font-size:1.15rem;font-weight:800;color:#2b6cb0" id="wDesc">--</div>
-    <div style="margin-top:14px;background:#f5f9ff;border-radius:12px;padding:12px;font-size:1rem;line-height:1.6" id="wAdvice">请允许定位后查看</div>
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>查天气</h1></div>
+  <div class="sub-pad">
+    <div class="w-card">
+      <div style="font-size:.95rem;opacity:.9" id="wCity">正在定位…</div>
+      <div class="t" id="wTemp">--°</div>
+      <div class="d" id="wDesc">--</div>
+      <div class="a" id="wAdvice">请允许定位后查看今日天气与穿衣建议</div>
+    </div>
+    <button class="big-btn" style="background:var(--b);margin-top:14px" onclick="loadWeather()">重新获取</button>
   </div>
-  <button class="btn btn-blue" onclick="loadWeather()">重新获取</button>
 </div>
 
 <div class="page" id="p-nearby">
-  <button class="back" onclick="go('home')">← 返回</button>
-  <h2>找附近</h2>
-  <p class="sub">用您现在的位置找药店或医院</p>
-  <div class="card">
-    <div class="nearby-actions">
-      <button class="btn btn-green" onclick="openMap('药店')">找附近药店</button>
-      <button class="btn btn-blue" onclick="openMap('医院')">找附近医院</button>
-      <a class="btn btn-red" href="tel:120" style="text-decoration:none">紧急情况打 120</a>
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>找附近</h1></div>
+  <div class="sub-pad">
+    <div class="card">
+      <p style="font-size:1rem;line-height:1.6;margin-bottom:14px">会用您<b>现在的位置</b>打开地图，只显示身边的药店和医院。</p>
+      <button class="big-btn" style="background:linear-gradient(135deg,#12A05C,#0D8A4E)" onclick="openMap('药店')">📍 找附近药店</button>
+      <button class="big-btn" style="background:linear-gradient(135deg,#2F6FED,#1A56DB)" onclick="openMap('医院')">🏥 找附近医院</button>
+      <a class="big-btn" href="tel:120" style="background:linear-gradient(135deg,#FF5B5B,#D92E2E)">紧急情况打 120</a>
+      <p class="muted" id="mapTip" style="margin-top:8px;text-align:center">点按钮后请允许定位</p>
     </div>
-    <p class="tip" id="mapTip">点按钮后请允许定位，才会显示您身边的店，不会跑到外地。</p>
   </div>
 </div>
 
 <div class="tabbar">
-  <button class="tab on" data-p="home" onclick="go('home')"><div class="ti">🏠</div>首页</button>
-  <button class="tab" data-p="chat" onclick="go('chat')"><div class="ti">💬</div>聊天</button>
-  <button class="tab" data-p="health" onclick="go('health')"><div class="ti">💊</div>吃药</button>
-  <button class="tab" data-p="sos" onclick="go('sos')"><div class="ti">🆘</div>求助</button>
+  <button class="tab on" data-p="home" onclick="go('home')"><span class="ico">🏠</span>首页</button>
+  <button class="tab" data-p="chat" onclick="go('chat')"><span class="ico">💬</span>聊天</button>
+  <button class="tab" data-p="health" onclick="go('health')"><span class="ico">💊</span>吃药</button>
+  <button class="tab" data-p="sos" onclick="go('sos')"><span class="ico">🆘</span>求助</button>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-var meds=[{id:'m1',name:'降压药',time:'08:00',dose:'1片'},{id:'m2',name:'维生素',time:'12:00',dose:'1粒'},{id:'m3',name:'钙片',time:'20:00',dose:'1片'}];
+var meds=[
+  {id:'m1',name:'降压药',time:'08:00',dose:'一次1片'},
+  {id:'m2',name:'维生素',time:'12:00',dose:'一次1粒'},
+  {id:'m3',name:'钙片',time:'20:00',dose:'一次1片'}
+];
 function $(id){return document.getElementById(id)}
-function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show')},2600)}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show')},2200)}
 function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-function speak(t){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
-function tick(){var d=new Date(),h=d.getHours();$('greet').textContent=h<11?'早上好':(h<14?'中午好':(h<18?'下午好':'晚上好'));$('date').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'.charAt(d.getDay());$('time').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+function tick(){
+  var d=new Date(),h=d.getHours();
+  $('greet').textContent=h<11?'早上好':(h<14?'中午好':(h<18?'下午好':'晚上好'));
+  $('dateLine').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'.charAt(d.getDay());
+  $('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+
 function go(p){
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('on')});
   var page=$('p-'+p); if(page) page.classList.add('on');
   document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-p')===p)});
-  $('topBar').style.display=(p==='home')?'block':'none';
   if(p==='health') renderMeds();
   if(p==='weather') loadWeather();
+  if(p==='home') refreshHome();
   window.scrollTo(0,0);
 }
-function checkInSafe(){
+
+function checkIn(){
   store('checkin_'+todayKey(),String(Date.now()));
-  var btn=$('checkinBtn');btn.classList.add('done');btn.querySelector('b').textContent='今日已报平安';btn.querySelector('small').textContent='家人已经看到，谢谢您';
   toast('已报平安，家人会看到');speak('已报平安，家人会看到您很好');
+  refreshHome();
 }
+
 function getMedLog(){try{return JSON.parse(store('medLog')||'{}')}catch(e){return{}}}
+function medDoneCount(){
+  var log=getMedLog()[todayKey()]||{},n=0;
+  meds.forEach(function(m){if(log[m.id+'@'+m.time])n++});
+  return n;
+}
 function renderMeds(){
-  var log=getMedLog()[todayKey()]||{};
+  var log=getMedLog()[todayKey()]||{},done=medDoneCount(),pct=Math.round(done/meds.length*100);
+  $('medPct').textContent=pct+'%';
+  $('medRing').style.background='conic-gradient(var(--g) '+pct+'%,#EDE4DA '+pct+'%)';
+  $('medTitle').textContent='今日已服 '+done+' / '+meds.length;
+  $('medSub').textContent=done===meds.length?'太好了，今天药都吃完了':'还有 '+(meds.length-done)+' 次待确认';
   var html='';
   meds.forEach(function(m){
-    var key=m.id+'@'+m.time, done=!!log[key];
-    html+='<div class="med-row"><div class="med-time">'+m.time+'</div><div class="med-body"><b>'+m.name+'</b><span>一次'+m.dose+'</span></div><span class="tag '+(done?'done':'wait')+'">'+(done?'已吃':'待确认')+'</span></div>';
+    var key=m.id+'@'+m.time, isDone=!!log[key];
+    html+='<div class="med-item"><div class="med-time">'+m.time+'</div><div class="med-info"><b>'+m.name+'</b><span>'+m.dose+'</span></div>';
+    if(isDone) html+='<span class="med-btn done">已吃</span>';
+    else html+='<button class="med-btn wait" onclick="takeOne(\''+key+'\')">确认已吃</button>';
+    html+='</div>';
   });
-  $('medList').innerHTML=html||'<p>暂无药品</p>';
+  $('medList').innerHTML=html;
 }
-function markAllTaken(){
+function takeOne(key){
+  var all=getMedLog(),day=all[todayKey()]||{};
+  day[key]=Date.now();all[todayKey()]=day;store('medLog',JSON.stringify(all));
+  toast('已记录');speak('已记录吃药');renderMeds();refreshHome();
+}
+function takeAll(){
   var all=getMedLog(),day=all[todayKey()]||{};
   meds.forEach(function(m){day[m.id+'@'+m.time]=Date.now()});
   all[todayKey()]=day;store('medLog',JSON.stringify(all));
-  renderMeds();toast('已全部标记为吃过');speak('已全部标记为吃过');
+  toast('全部已标记');speak('今天的药都吃完了');renderMeds();refreshHome();
 }
-var replies={'吃':'清淡一些最好，多喝热水，少油少盐。','孤单':'我在这里陪着您。也可以给家人打个电话聊聊。','骗':'凡是要您转账、要验证码的，先别动，打电话给家人确认。','药':'按时吃药很重要，可以在吃药提醒里查看今天的清单。','好':'您今天也辛苦了，注意休息。'};
-function ask(t){$('chatIn').value=t;sendChat()}
-function sendChat(){
+
+var replies=[
+  {k:['吃','饭','饿'],a:'清淡一些最好，多喝热水，少油少盐。身体会更舒服。'},
+  {k:['孤单','寂寞','闷'],a:'我在这里陪着您。也可以给家人打个电话，聊几句就会好很多。'},
+  {k:['骗','诈骗','转账'],a:'凡是要您转账、要验证码的，先别动。马上打电话给家人确认。'},
+  {k:['药','吃药'],a:'按时吃药很重要。可以在「吃药提醒」里查看今天的清单。'},
+  {k:['放松','累','休息'],a:'先深呼吸三次，慢慢坐下来。听听喜欢的戏曲或音乐，会舒服一些。'},
+  {k:['天气','冷','热'],a:'可以点首页的「查天气」，看看今天适不适合出门。'},
+  {k:['好','谢谢'],a:'您今天也很棒。有需要随时叫我。'}
+];
+function replyOf(t){
+  for(var i=0;i<replies.length;i++){
+    for(var j=0;j<replies[i].k.length;j++){
+      if(t.indexOf(replies[i].k[j])>=0) return replies[i].a;
+    }
+  }
+  return '我听到了。您慢慢说，我一直在听。';
+}
+function quickAsk(t){$('chatIn').value=t;sendMsg()}
+function sendMsg(){
   var t=($('chatIn').value||'').trim();if(!t)return;
-  var box=$('chatBox');
-  box.innerHTML+='<div class="msg me">'+t.replace(/</g,'&lt;')+'</div>';
+  var box=$('chatMsgs');
+  box.innerHTML+='<div class="bubble me">'+t.replace(/</g,'&lt;')+'</div>';
   $('chatIn').value='';
-  var ans='我听到了。您慢慢说，我在听。';
-  for(var k in replies){if(t.indexOf(k)>=0){ans=replies[k];break}}
-  setTimeout(function(){box.innerHTML+='<div class="msg ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans)},400);
+  var n=+(store('chatCount_'+todayKey())||0)+1;store('chatCount_'+todayKey(),String(n));
+  var ans=replyOf(t);
+  setTimeout(function(){
+    box.innerHTML+='<div class="bubble ai">'+ans+'</div>';
+    box.scrollTop=box.scrollHeight;speak(ans);
+  },450);
   box.scrollTop=box.scrollHeight;
 }
+
 function checkScam(){
-  var t=($('scamText').value||'').trim();
-  var box=$('scamResult');box.style.display='block';
-  if(!t){box.innerHTML='<p style="color:#c0392b">请先贴上内容</p>';return}
-  var bad=['转账','验证码','点击链接','公检法','冻结','中奖','医保卡异常','安全账户'];
+  var t=($('scamIn').value||'').trim(),box=$('scamOut');
+  box.className='result-box show';
+  if(!t){box.className='result-box show risk';box.innerHTML='<b style="color:var(--r)">请先贴上内容</b>';return}
+  var bad=['转账','验证码','点击链接','公检法','冻结','中奖','医保卡异常','安全账户','汇款','刷单'];
   var hits=bad.filter(function(w){return t.indexOf(w)>=0});
   if(hits.length){
-    box.innerHTML='<div style="background:#fff5f0;border:2px solid #e67e22;border-radius:12px;padding:14px"><b style="color:#c0392b">⚠️ 可能有风险</b><p style="margin-top:8px;line-height:1.6">检测到可疑词：'+hits.join('、')+'。建议先打电话给家人确认，不要转账、不要点链接。</p></div>';
+    box.className='result-box show risk';
+    box.innerHTML='<b style="color:var(--r)">⚠️ 可能有风险</b><p>检测到：'+hits.join('、')+'。建议先打电话给家人确认，不要转账、不要点链接。</p>';
     speak('可能有风险，建议先打电话给家人确认');
   }else{
-    box.innerHTML='<div style="background:#eefaf2;border:2px solid #27ae60;border-radius:12px;padding:14px"><b style="color:#27ae60">✓ 暂未发现明显诈骗词</b><p style="margin-top:8px;line-height:1.6">仍建议提高警惕。有疑问先问家人。</p></div>';
+    box.className='result-box show safe';
+    box.innerHTML='<b style="color:var(--g)">✓ 暂未发现明显诈骗词</b><p>仍建议提高警惕。有疑问先问家人。</p>';
   }
 }
+
 function callFamily(){
   var p=store('familyPhone');
   if(p) location.href='tel:'+p;
-  else{var n=prompt('请输入家人电话号码');if(n&&n.length>=7){store('familyPhone',n);location.href='tel:'+n}else toast('请先设置家人电话')}
+  else{var n=prompt('请输入家人电话');if(n&&n.replace(/\s/g,'').length>=7){store('familyPhone',n.replace(/\s/g,''));location.href='tel:'+n}else toast('请先设置家人电话')}
 }
+
 function openMap(keyword){
-  var tip=$('mapTip');tip.textContent='正在获取您的位置…';toast('正在定位…');
-  if(!navigator.geolocation){tip.textContent='当前手机不支持定位';return}
+  var tip=$('mapTip');tip.textContent='正在获取位置…';toast('正在定位');
+  if(!navigator.geolocation){tip.textContent='不支持定位';return}
   navigator.geolocation.getCurrentPosition(function(pos){
-    tip.textContent='已按您当前定位打开「'+keyword+'」';
+    tip.textContent='已按当前位置打开「'+keyword+'」';
     location.href='https://uri.amap.com/search?keyword='+encodeURIComponent(keyword)+'&coordinate='+pos.coords.longitude+','+pos.coords.latitude+'&callnative=1';
   },function(err){
-    var m='定位失败';if(err&&err.code===1)m='您拒绝了定位权限，请在设置中允许';else if(err&&err.code===3)m='定位超时，请再试';
+    var m=err&&err.code===1?'请在设置中允许定位':(err&&err.code===3?'定位超时，请再试':'定位失败');
     tip.textContent=m;toast(m);
   },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
 }
+
 function loadWeather(){
   $('wCity').textContent='正在定位…';$('wTemp').textContent='--°';$('wDesc').textContent='请稍等';
   if(!navigator.geolocation){$('wAdvice').textContent='无法定位';return}
   navigator.geolocation.getCurrentPosition(function(pos){
-    var lat=pos.coords.latitude,lng=pos.coords.longitude;
-    fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lng+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1')
+    fetch('https://api.open-meteo.com/v1/forecast?latitude='+pos.coords.latitude+'&longitude='+pos.coords.longitude+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1')
       .then(function(r){return r.json()}).then(function(d){
-        var t=Math.round(d.current.temperature_2m);
-        var code=d.current.weather_code;
+        var t=Math.round(d.current.temperature_2m),code=d.current.weather_code;
         var desc=code===0?'晴朗':(code<=3?'多云':(code<=67?'有雨':(code<=77?'有雪':'天气一般')));
+        var max=d.daily?Math.round(d.daily.temperature_2m_max[0]):t;
+        var min=d.daily?Math.round(d.daily.temperature_2m_min[0]):t;
         $('wTemp').textContent=t+'°';$('wDesc').textContent=desc;$('wCity').textContent='您所在的位置';
-        var max=d.daily&&d.daily.temperature_2m_max?Math.round(d.daily.temperature_2m_max[0]):t;
-        var min=d.daily&&d.daily.temperature_2m_min?Math.round(d.daily.temperature_2m_min[0]):t;
         var adv=t<=10?'今天较冷，出门请多穿衣，注意保暖。':(t>=30?'今天较热，注意防暑，多喝水。':'气温适宜，出门记得看路况。');
         $('wAdvice').textContent='最高'+max+'° / 最低'+min+'°。'+adv;
-      }).catch(function(){$('wAdvice').textContent='天气获取失败，请稍后再试';$('wCity').textContent='网络异常'});
+        $('wPill').textContent=(code===0?'☀️ ':code<=3?'⛅ ':'🌧️ ')+t+'° '+desc;
+      }).catch(function(){$('wCity').textContent='获取失败';$('wAdvice').textContent='请检查网络后重试'});
   },function(){$('wCity').textContent='定位失败';$('wAdvice').textContent='请允许定位权限后重试'});
 }
+
+function refreshHome(){
+  var checked=!!store('checkin_'+todayKey());
+  var done=medDoneCount();
+  var chats=+(store('chatCount_'+todayKey())||0);
+  $('sgMed').textContent=done+'/'+meds.length;
+  $('sgChat').textContent=chats;
+  $('sgSafe').textContent=checked?'已报':'未报';
+  if(checked){
+    $('sDot').textContent='💚';$('sDot').className='status-dot ok';
+    $('sTitle').textContent='今日已报平安';$('sSub').textContent='家人已经看到，谢谢您';
+    var btn=$('checkinBtn');btn.classList.add('done');btn.textContent='✓ 今日已报平安';
+  }else{
+    $('sDot').textContent='💛';$('sDot').className='status-dot warn';
+    $('sTitle').textContent='今天还没报平安';$('sSub').textContent='点下面按钮，家人就放心了';
+    var btn=$('checkinBtn');btn.classList.remove('done');btn.textContent='💚 今日报平安';
+  }
+  var h=new Date().getHours();
+  if(h<10){$('tipTitle').textContent='早晨提醒';$('tipBody').textContent='记得吃降压药，吃完后点「确认已吃」。出门前看看天气。'}
+  else if(h<14){$('tipTitle').textContent='午间提示';$('tipBody').textContent='中午可以休息一会儿。如果还没报平安，点一下让家人放心。'}
+  else if(h<19){$('tipTitle').textContent='下午提示';$('tipBody').textContent='适当活动活动筋骨。有事随时找我聊天，或点紧急求助。'}
+  else{$('tipTitle').textContent='晚间提醒';$('tipBody').textContent='晚上记得吃钙片。早点休息，明天继续报平安。'}
+}
+
 (function(){
   tick();setInterval(tick,1000);
-  if(store('checkin_'+todayKey())){
-    var btn=$('checkinBtn');btn.classList.add('done');btn.querySelector('b').textContent='今日已报平安';btn.querySelector('small').textContent='家人已经看到';
+  refreshHome();
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      fetch('https://api.open-meteo.com/v1/forecast?latitude='+pos.coords.latitude+'&longitude='+pos.coords.longitude+'&current=temperature_2m,weather_code&timezone=auto')
+        .then(function(r){return r.json()}).then(function(d){
+          var t=Math.round(d.current.temperature_2m),code=d.current.weather_code;
+          var desc=code===0?'晴':(code<=3?'多云':(code<=67?'雨':'雪'));
+          $('wPill').textContent=(code===0?'☀️':code<=3?'⛅':'🌧️')+' '+t+'° '+desc;
+        }).catch(function(){});
+    },function(){},{timeout:8000,maximumAge:600000});
   }
-  renderMeds();
 })();
 </script>
 </body>
