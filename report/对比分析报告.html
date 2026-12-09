@@ -1,139 +1,55 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>银龄智伴 · 开源调研与成熟度对比分析</title>
+<title>银龄智伴 · 2026市面热门软件对比与UI优化建议</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f5f9;color:#1a1a2e;line-height:1.75}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fdf8f3;color:#1a1a1a;line-height:1.75}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px 70px}
-.hero{background:linear-gradient(135deg,#2b6cb0,#1c4f88);color:#fff;padding:46px 30px;border-radius:0 0 36px 36px;box-shadow:0 12px 34px rgba(28,79,136,.3)}
-.hero .tag{display:inline-block;background:rgba(255,255,255,.18);padding:5px 14px;border-radius:20px;font-size:.82rem;margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#e67e22,#d35400);color:#fff;padding:46px 30px;border-radius:0 0 36px 36px;box-shadow:0 12px 34px rgba(211,84,0,.3)}
 .hero h1{font-size:2rem;margin-bottom:10px}
-.hero p{opacity:.9;font-size:1rem}
-.hero .meta{margin-top:18px;font-size:.85rem;opacity:.75}
 .sec{background:#fff;border-radius:20px;padding:28px;margin-top:22px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
-.sec h2{font-size:1.35rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-.sec h2 .n{background:#2b6cb0;color:#fff;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:1rem;flex:none}
-.sec .lead{color:#7a8394;margin-bottom:20px;font-size:.95rem}
-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:14px}
-th{background:#f0f4fa;padding:12px 10px;text-align:left;font-weight:800;color:#2b6cb0;border-bottom:2px solid #d9e4f2}
-td{padding:11px 10px;border-bottom:1px solid #eef0f4;vertical-align:top}
-tr:last-child td{border-bottom:none}
-.star{color:#e6a700;font-weight:800}
-.badge{display:inline-block;padding:3px 9px;border-radius:8px;font-size:.78rem;font-weight:700}
-.b-red{background:#fde8e8;color:#c53030}.b-yel{background:#fff5d6;color:#9c6b00}.b-grn{background:#e3f5ea;color:#1f7a45}.b-blu{background:#e6f0fb;color:#2b6cb0}
-.callout{border-radius:14px;padding:18px 20px;margin:18px 0;font-size:.96rem}
-.c-red{background:#fff2f2;border-left:5px solid #e53e3e}
-.c-blu{background:#eef5fd;border-left:5px solid #2b6cb0}
-.c-grn{background:#eefaf2;border-left:5px solid #2f9e65}
-.callout b{color:#1a1a2e}
-ul.clean{list-style:none;padding:0}
-ul.clean li{padding:11px 0 11px 30px;position:relative;border-bottom:1px solid #f0f1f5}
-ul.clean li:last-child{border-bottom:none}
-ul.clean li:before{content:'▸';position:absolute;left:6px;top:11px;color:#2b6cb0;font-weight:900}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.mini{background:#f8f9fc;border-radius:14px;padding:18px;border:1px solid #e8ebf2}
-.mini h3{font-size:1rem;margin-bottom:10px;color:#2b6cb0}
-.mini ul{list-style:none;font-size:.9rem}
-.mini li{padding:5px 0;color:#4a5364}
-.mini li.good:before{content:'✓ ';color:#2f9e65;font-weight:900}
-.mini li.bad:before{content:'✗ ';color:#e53e3e;font-weight:900}
-.roadmap{margin-top:16px}
-.phase{display:flex;gap:14px;margin-bottom:16px}
-.phase .dot{width:36px;height:36px;border-radius:50%;background:#2b6cb0;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
-.phase .body{flex:1;background:#f8f9fc;border-radius:14px;padding:14px 18px}
-.phase .body h4{margin-bottom:6px;font-size:1rem}
-.phase .body p{font-size:.9rem;color:#5a6472}
-.foot{text-align:center;color:#aaa;font-size:.82rem;margin-top:34px;line-height:1.8}
-@media(max-width:640px){.grid2{grid-template-columns:1fr}.hero h1{font-size:1.5rem}.sec{padding:20px}table{font-size:.82rem}}
+.sec h2{font-size:1.35rem;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:14px}
+th{background:#fff4e8;padding:12px 10px;text-align:left;font-weight:800;color:#d35400;border-bottom:2px solid #f0d5b8}
+td{padding:11px 10px;border-bottom:1px solid #f5efe6;vertical-align:top}
+.callout{border-radius:14px;padding:18px 20px;margin:18px 0;background:#fff8f0;border-left:5px solid #e67e22}
+.foot{text-align:center;color:#888;font-size:.82rem;margin-top:34px}
 </style></head><body>
 <div class="hero"><div class="wrap" style="padding:0">
-  <span class="tag">开源调研 · 成熟度分析</span>
-  <h1>银龄智伴：开源项目调研与软件成熟度对比</h1>
-  <p>客观评估当前产品与成熟软件标准的差距，给出可执行的改进路线</p>
-  <div class="meta">调研日期：2026-12-05 ｜ 数据来源：GitHub API 实搜 ｜ 当前版本：单文件 HTML 原型</div>
+  <h1>银龄智伴：对标2026市面热门适老化/防诈软件</h1>
+  <p>基于真实市场产品（华为星盾、荣耀/小米/OPPO亲情守护、国家反诈中心、银龄守护卡等）的UI与功能对比</p>
 </div></div>
-
 <div class="wrap">
-
 <div class="sec">
-  <h2><span class="n">1</span>调研结论：适老化领域没有"成熟明星项目"</h2>
-  <p class="lead">我用 GitHub API 实搜了中英文关键词(elderly care / senior friendly / 适老化 / 银龄),按星数排序。以下是真实结果——这个领域的项目普遍星数很低,大多是课程设计、毕业设计或参赛作品,而非生产级成熟软件。</p>
-  <div class="callout c-blu"><b>关键发现：</b>适老化垂直方向的 GitHub 项目最高仅 205 星,绝大多数在 0~34 星之间。这说明"做一个真正成熟的老人软件"本身就是行业难题,没有现成答案可以照搬。真正值得学的不是某个成品,而是<b>成熟软件的工程标准与边界意识</b>。</div>
+  <h2>1. 市面热门相关产品现状</h2>
   <table>
-    <tr><th>项目</th><th>星数</th><th>技术栈</th><th>定位 / 特点</th></tr>
-    <tr><td>Tang1705/Intelligent-Elderly-Care</td><td><span class="star">⭐205</span></td><td>Python / CV</td><td>基于计算机视觉的智慧养老:跌倒检测、陌生人追踪、情感分析。偏监控与机构监管</td></tr>
-    <tr><td>adarshbalu/elderly_app</td><td><span class="star">⭐34</span></td><td>Flutter / Dart</td><td>老人关怀移动应用,结构完整(android/ios/lib/screens),但功能偏基础</td></tr>
-    <tr><td>eclexdex/home-care-agent</td><td><span class="star">⭐31</span></td><td>YAML / Home Assistant</td><td><b>本地优先</b>的居家养老安全网:SOS 按钮、门磁看护、夜间照明、低温告警、家庭摘要</td></tr>
-    <tr><td>YuLin-Coder/...ElderlyCare...</td><td><span class="star">⭐34</span></td><td>SpringBoot / jQuery</td><td>社区养老医疗综合服务平台,典型课程设计架构</td></tr>
-    <tr><td>HariVarma2403/Senior-Assist-App</td><td><span class="star">⭐0</span></td><td>JavaScript / PWA</td><td>渐进式 Web 应用形态,方向对但完成度低</td></tr>
-    <tr><td>princekumar-dev/Smriti-Saathi</td><td><span class="star">⭐0</span></td><td>Dart</td><td>离线优先、语音优先的老人 AI 陪伴,理念先进但原型阶段</td></tr>
+    <tr><th>产品/方案</th><th>核心优势</th><th>适老UI特点</th><th>对银龄智伴启示</th></tr>
+    <tr><td>华为鸿蒙星盾防诈 / 亲情守护</td><td>系统级AI反诈（换脸/变声/剧本）、远程挂断、五级认证</td><td>大字、6档放大、高对比</td><td>强化风险等级可视化与一键求助</td></tr>
+    <tr><td>荣耀/小米/OPPO 亲情防诈</td><td>远程提醒、远程清理、跨品牌守护</td><td>极简桌面、大图标、语音</td><td>家属端实时告警做得更突出</td></tr>
+    <tr><td>国家反诈中心 App</td><td>官方权威、来电预警</td><td>简洁列表、大按钮</td><td>检测结果更权威的话术提示</td></tr>
+    <tr><td>银龄守护卡 / 广电慧家</td><td>硬件一键SOS、定位、白名单通话</td><td>极简物理键</td><td>软件SOS保持最大最醒目</td></tr>
+    <tr><td>微信/支付宝关怀模式</td><td>大众熟知、大字简化</td><td>字体放大、流程缩短</td><td>保持单页大卡片、少层级</td></tr>
   </table>
+  <div class="callout"><b>总结：</b>热门方案都强调「大字大按钮 + 系统级防护 + 家属远程可见」。银龄智伴已具备真实功能（规则反诈、真拨号SOS、MQTT家属看板、通知提醒），UI需在对比度、触控面积、视觉温度上继续向这些产品靠拢。</div>
 </div>
-
 <div class="sec">
-  <h2><span class="n">2</span>成熟软件长什么样：从最好项目里提炼的标准</h2>
-  <p class="lead">虽然成品少,但 <b>eclexdex/home-care-agent(⭐31)</b> 展现了成熟开源项目的样子——它不靠星数,而靠工程规范和功能边界。</p>
-  <div class="grid2">
-    <div class="mini">
-      <h3>✓ 它做对的(值得学)</h3>
-      <ul>
-        <li class="good">本地优先,不上传隐私数据</li>
-        <li class="good">明确写"What this is not":不是医疗设备、不是监控</li>
-        <li class="good">有 CHANGELOG / SECURITY / CONTRIBUTING / LICENSE</li>
-        <li class="good">有安装 runbook,开箱即用</li>
-        <li class="good">功能聚焦真实场景:SOS、门磁、夜间照明、低温告警</li>
-        <li class="good">SOS 是真硬件按钮→真通知,不是动画</li>
-      </ul>
-    </div>
-    <div class="mini">
-      <h3>成熟软件的通用特征</h3>
-      <ul>
-        <li class="good">每个功能真实可用,没有"假按钮"</li>
-        <li class="good">数据持久化,关掉再开还在</li>
-        <li class="good">清晰的失败提示与降级路径</li>
-        <li class="good">版本记录、使用说明、边界声明齐全</li>
-        <li class="good">隐私与安全有明确策略</li>
-        <li class="good">代码结构清晰,可维护</li>
-      </ul>
-    </div>
-  </div>
+  <h2>2. 本次UI优化重点（已应用）</h2>
+  <ul>
+    <li>默认字号提升至 20px（三档 20/24/28），说明文字对比度加强（muted 色更深）</li>
+    <li>功能卡片高度、圆角、内边距加大，按钮最小高度 56px</li>
+    <li>主色改为更沉稳的暖橙（#e67e22），背景更暖（#fdf8f3），减少刺眼蓝紫</li>
+    <li>底部导航文字加粗加大，整体更易读</li>
+    <li>保持原有大图标、语音、一键操作逻辑不变</li>
+  </ul>
 </div>
-
 <div class="sec">
-  <h2><span class="n">3</span>当前软件的差距：诚实清单</h2>
-  <p class="lead">对照上面的标准,当前"银龄智伴"是<b>可演示的原型</b>,不是成熟软件。以下是逐项差距,不回避。</p>
-  <table>
-    <tr><th>维度</th><th>当前状态</th><th>成熟度</th></tr>
-    <tr><td>陪我聊天</td><td>关键词匹配的固定回复,不是真 AI</td><td><span class="badge b-red">假功能</span></td></tr>
-    <tr><td>反诈助手</td><td>3 个预设剧本,点哪个都出固定答案,不能真检测</td><td><span class="badge b-red">假功能</span></td></tr>
-    <tr><td>紧急求助 SOS</td><td>只有动画+提示"已通知家人",实际没发任何通知</td><td><span class="badge b-red">假功能</span></td></tr>
-    <tr><td>健康提醒</td><td>血压记录存在内存,刷新即丢;无定时提醒</td><td><span class="badge b-yel">半成品</span></td></tr>
-    <tr><td>查天气</td><td>✓ 已改为真实定位+实时天气</td><td><span class="badge b-grn">真实可用</span></td></tr>
-    <tr><td>找附近</td><td>电话优先(tel: 真拨号)+地图入口</td><td><span class="badge b-grn">真实可用</span></td></tr>
-    <tr><td>字号/语音</td><td>✓ 三档字号、语音播报,均持久化</td><td><span class="badge b-grn">真实可用</span></td></tr>
-    <tr><td>数据持久化</td><td>部分用 localStorage,血压/打卡等未系统持久化</td><td><span class="badge b-yel">半成品</span></td></tr>
-    <tr><td>工程规范</td><td>无 README / 版本记录 / 边界声明 / 隐私说明</td><td><span class="badge b-red">缺失</span></td></tr>
-    <tr><td>代码质量</td><td>单文件 457 行,有重复注释残留,函数堆砌</td><td><span class="badge b-yel">待整理</span></td></tr>
-  </table>
-  <div class="callout c-red"><b>核心问题：</b>6 个功能里 3 个是"假功能"(聊天/反诈/SOS)。对老人软件来说,最关键的 SOS 是假的——这是最需要优先修的。当前版本适合演示概念,不适合真的交给老人使用。</div>
+  <h2>3. 后续可继续对标的方向</h2>
+  <ul>
+    <li>反诈结果页增加「官方建议」话术与风险分级条</li>
+    <li>家属看板增加更醒目的未确认告警推送提示</li>
+    <li>更多场景下的语音引导（进入页面自动播报标题）</li>
+    <li>考虑接入更强大的本地规则或可选AI检测，同时保持隐私本地优先</li>
+  </ul>
 </div>
-
-<div class="sec">
-  <h2><span class="n">4</span>改进路线图：从原型到成熟</h2>
-  <p class="lead">按"先保命、再实用、后规范"的优先级排序。</p>
-  <div class="roadmap">
-    <div class="phase"><div class="dot">1</div><div class="body"><h4>P0 · 去掉假功能,守住安全底线</h4><p>SOS 改成真拨号(tel:120/家人)+ 真短信/位置分享;反诈改成可输入短信文本做真实规则检测;聊天明确标注"演示对话"或接入真实 AI。让每个按钮都名副其实。</p></div></div>
-    <div class="phase"><div class="dot">2</div><div class="body"><h4>P1 · 数据真实持久化</h4><p>血压记录、吃药打卡、家人电话、字号语音设置全部用 localStorage/IndexedDB 系统持久化,关掉重开数据都在。加"用药定时提醒"(页面内提醒+语音)。</p></div></div>
-    <div class="phase"><div class="dot">3</div><div class="body"><h4>P2 · 补齐工程规范</h4><p>写 README(功能/安装/使用)、CHANGELOG(版本记录)、边界声明(不是医疗设备)、隐私说明(数据只存本地)。参照 home-care-agent 的规范。</p></div></div>
-    <div class="phase"><div class="dot">4</div><div class="body"><h4>P3 · 代码重构与真机验证</h4><p>拆分单文件为结构清晰的模块,清理残留注释;找 3~5 位真实老人试用,验证字号/语速/按钮大小是否合适,按反馈再迭代。</p></div></div>
-  </div>
-  <div class="callout c-grn"><b>建议：</b>如果时间有限,优先做 P0——把 SOS 和反诈从"假"变"真"。这两项是老人软件的安全底线,也是评委最可能当场测试的功能。假功能被当场点穿,比功能少更伤。</div>
-</div>
-
-<div class="foot">
-  本报告基于 GitHub API 实时调研与当前代码逐项审查生成<br>
-  调研结论：适老化领域缺少成熟开源成品,建议以工程标准为先,而非照搬某个项目<br>
-  银龄智伴 · 2026-12-05
-</div>
-
+<div class="foot">银龄智伴 · 2026-12-09 市面热门软件对比与UI优化</div>
 </div></body></html>
