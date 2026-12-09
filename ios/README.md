@@ -17,34 +17,25 @@
 3. Call Directory 使用设备上的号码表，不会自动识别名单之外的诈骗号码。苹果 Live Caller ID Lookup 可支持服务器查询，但需要苹果的服务端验证/中继要求和独立后端，当前没有冒称已接入。
 4. 风险规则是辅助筛查，不是反诈权威数据库；“未发现明显风险”不代表安全。转账、验证码、屏幕共享等事项必须再次通过官方渠道核实。
 
-## 项目结构
-
-- App：SwiftUI 界面、共享检测引擎、App Group 号码存储
-- MessageFilter：IdentityLookup 短信过滤扩展
-- CallDirectory：CallKit 来电号码识别扩展
-- ShareExtension：系统分享扩展
-- Tests：诈骗规则单元测试
-- project.yml：XcodeGen 工程定义
-
 ## 本地构建
 
-需要安装 macOS、Xcode 26 或当前 App Store Connect 支持的 Xcode、XcodeGen。
+需要安装 macOS、Xcode 和 XcodeGen。
 
     brew install xcodegen
-    xcodegen generate --spec ios/project.yml --project YinLingZhiBan.xcodeproj
+    xcodegen generate --spec ios/project.yml
     xcodebuild -project ios/YinLingZhiBan.xcodeproj -scheme YinLingZhiBan -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
     xcodebuild -project ios/YinLingZhiBan.xcodeproj -scheme YinLingZhiBan -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO test
 
 ## TestFlight 上线前必须由账号持有人完成
 
 1. 加入 Apple Developer Program，并在 App Store Connect 创建“银龄智伴” iOS App 记录。
-2. 在 Apple Developer 网站注册下列 Bundle ID：com.hvff7821.yinlingzhiban、.MessageFilter、.CallDirectory、.ShareExtension。
+2. 在 Apple Developer 网站注册主 App、MessageFilter、CallDirectory、ShareExtension 的 Bundle ID。
 3. 注册并启用 App Group：group.com.hvff7821.yinlingzhiban，给主 App 和来电识别扩展勾选同一个 App Group。
 4. 确认团队允许 IdentityLookup Message Filter 和 Call Directory 扩展能力；若账号/地区的 entitlement 配置要求额外申请，以 Apple 的审核结果为准。
-5. 在 GitHub 仓库设置 CI/CD Secrets：APPLE_TEAM_ID、APP_STORE_CONNECT_KEY_ID、APP_STORE_CONNECT_ISSUER_ID、APP_STORE_CONNECT_PRIVATE_KEY。私钥只放 GitHub Secrets，不得提交到仓库。
+5. 在 GitHub 仓库设置 Actions Secrets：APPLE_TEAM_ID、APP_STORE_CONNECT_KEY_ID、APP_STORE_CONNECT_ISSUER_ID、APP_STORE_CONNECT_PRIVATE_KEY。私钥只放 GitHub Secrets，不得提交到仓库。
 6. 从 Actions 手动运行 “iOS TestFlight Upload”。上传后仍需在 App Store Connect 等待构建处理，并按苹果要求填写测试信息、完成必要的 Beta App Review，再邀请 TestFlight 测试员。
 
-没有开发者团队、App Store Connect API Key 和已配置的 App ID/App Group，就不能生成可安装到手机的正式 TestFlight 邀请。任何人都不应向聊天发送 Apple 密码或私钥。
+没有开发者团队、App Store Connect API Key 和已配置的 App ID/App Group，就不能生成可安装到手机的正式 TestFlight 邀请。不要向聊天发送 Apple 密码或私钥。
 
 ## 默认标识
 

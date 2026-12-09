@@ -1,18 +1,12 @@
 name: iOS TestFlight Upload
-
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   upload:
     runs-on: macos-26
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-
       - name: Check required Apple secrets
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -24,13 +18,12 @@ jobs:
           test -n "$APP_STORE_CONNECT_KEY_ID"
           test -n "$APP_STORE_CONNECT_ISSUER_ID"
           test -n "$APP_STORE_CONNECT_PRIVATE_KEY"
-
+      - name: Check out source
+        uses: actions/checkout@v4
       - name: Install XcodeGen
         run: brew install xcodegen
-
       - name: Generate Xcode project
-        run: xcodegen generate --spec ios/project.yml --project YinLingZhiBan.xcodeproj
-
+        run: xcodegen generate --spec ios/project.yml
       - name: Prepare App Store Connect API key
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
@@ -39,7 +32,6 @@ jobs:
           KEY_PATH="$RUNNER_TEMP/AuthKey_$APP_STORE_CONNECT_KEY_ID.p8"
           printf '%s' "$APP_STORE_CONNECT_PRIVATE_KEY" > "$KEY_PATH"
           echo "ASC_KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
-
       - name: Archive signed iOS app
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -58,7 +50,6 @@ jobs:
             -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             CODE_SIGN_STYLE=Automatic
-
       - name: Export IPA for App Store Connect
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -83,8 +74,10 @@ jobs:
             -authenticationKeyPath "$ASC_KEY_PATH" \
             -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
             -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID"
-
       - name: Upload IPA to App Store Connect
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: |
           IPA_PATH="$(find "$RUNNER_TEMP/export" -maxdepth 1 -name '*.ipa' -print -quit)"
           if [ -z "$IPA_PATH" ]; then
@@ -92,5 +85,5 @@ jobs:
             exit 1
           fi
           xcrun altool --upload-app --type ios --file "$IPA_PATH" \
-            --apiKey "${{ secrets.APP_STORE_CONNECT_KEY_ID }}" \
-            --apiIssuer "${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}"
+            --apiKey "$APP_STORE_CONNECT_KEY_ID" \
+            --apiIssuer "$APP_STORE_CONNECT_ISSUER_ID"

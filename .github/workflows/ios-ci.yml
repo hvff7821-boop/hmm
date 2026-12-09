@@ -1,5 +1,4 @@
 name: iOS CI
-
 on:
   push:
     branches:
@@ -12,10 +11,8 @@ on:
       - "ios/**"
       - ".github/workflows/ios-ci.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   build-and-test:
     runs-on: macos-26
@@ -25,7 +22,7 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate Xcode project
-        run: xcodegen generate --spec ios/project.yml --project YinLingZhiBan.xcodeproj
+        run: xcodegen generate --spec ios/project.yml
       - name: Build for iOS Simulator
         run: |
           xcodebuild \
