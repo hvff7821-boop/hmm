@@ -48,12 +48,17 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
 .muted{color:var(--muted);font-size:1.05rem}
 .family-link{display:block;text-align:center;margin-top:16px;padding:14px;font-size:1.1rem;font-weight:700;color:var(--od);text-decoration:none}
 .toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(28,25,23,.9);color:#fff;padding:16px 26px;border-radius:14px;z-index:200;font-size:1.15rem;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
-.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 120px - env(safe-area-inset-bottom))}
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 120px - env(safe-area-inset-bottom));background:#fff}
 .chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .bubble{max-width:85%;padding:14px 16px;border-radius:18px;font-size:1.15rem;line-height:1.55;word-break:break-word}
-.bubble.ai{background:var(--card);align-self:flex-start;box-shadow:var(--shadow)}.bubble.me{background:var(--o);color:#fff;align-self:flex-end}
-.chat-rec{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto}
-.chat-rec button{flex-shrink:0;padding:10px 14px;border-radius:14px;background:#FFF8F0;border:1.5px solid #FFD0A8;color:var(--od);font-size:1rem;font-weight:700;white-space:nowrap}
+.bubble.ai{background:#F5F0EA;align-self:flex-start}.bubble.me{background:var(--o);color:#fff;align-self:flex-end}
+.chat-rec-wrap{padding:4px 16px 8px}
+.chat-rec-label{font-size:.9rem;color:#A8A29E;font-weight:600;margin-bottom:10px}
+.chat-rec{display:flex;flex-direction:column;gap:8px}
+.chat-rec button{width:100%;text-align:left;padding:14px 16px;border-radius:999px;background:#F7F7F8;border:1px solid #EFEFEF;color:#1C1917;font-size:1.05rem;font-weight:600;line-height:1.4}
+.chat-rec button:active{background:#EEEEF0}
+.chat-quick-row{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto}
+.chat-quick-row button{flex-shrink:0;padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid #E8E4DF;color:#57534E;font-size:.95rem;font-weight:600;white-space:nowrap}
 .voice-tip{text-align:center;font-size:.95rem;color:var(--muted);padding:4px 16px 8px;font-weight:600}
 .chat-bar{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);align-items:center}
 .chat-bar input{flex:1;padding:14px 16px;border-radius:22px;background:#F5F0EA;font-size:1.15rem;min-width:0}
@@ -114,7 +119,7 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
       <button class="fitem" onclick="go('sos')"><div class="fico" style="background:linear-gradient(145deg,#FF5B5B,#C53030)">🆘</div><b>紧急求助</b><span>多人电话</span></button>
       <button class="fitem" onclick="go('nearby')"><div class="fico" style="background:linear-gradient(145deg,#A78BFA,#7C3AED)">📍</div><b>找附近</b><span>药店医院</span></button>
     </div>
-    <div class="tip-card"><div>💡</div><div><b>温馨提示</b><p>吃药可自定义；聊天可语音；字体已加大方便老人看。</p></div></div>
+    <div class="tip-card"><div>💡</div><div><b>温馨提示</b><p>聊天有「为你推荐」话题，一点就能问。</p></div></div>
     <a class="family-link" href="./family.html">家人看护入口 →</a>
   </div>
 </div>
@@ -122,18 +127,29 @@ button,input{font-family:inherit;border:0;background:none;color:inherit;outline:
 <div class="page" id="p-chat">
   <div class="nav"><button class="back" onclick="go('home')">←</button><h1>陪我聊天</h1></div>
   <div class="chat-wrap">
-    <div class="chat-msgs" id="chatMsgs"><div class="bubble ai">您好呀。可以打字，也可以点蓝色麦克风说话。</div></div>
-    <div class="chat-rec">
-      <button type="button" onclick="recGo('health','我想看看吃药提醒')">💊 吃药提醒</button>
-      <button type="button" onclick="recGo('weather','帮我看看天气')">🌤️ 查天气</button>
-      <button type="button" onclick="recGo('bp','我想量血压')">❤️ 量血压</button>
-      <button type="button" onclick="recGo('sos','我要打电话给家人')">📞 家人电话</button>
-      <button type="button" onclick="recGo('nearby','附近有药店吗')">📍 找附近</button>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="bubble ai">您好呀，我是银龄智伴。有什么我能帮你的吗？</div>
+    </div>
+    <div class="chat-rec-wrap" id="chatRecWrap">
+      <div class="chat-rec-label">为你推荐</div>
+      <div class="chat-rec">
+        <button type="button" onclick="askTopic('我有点孤单，陪我聊聊天吧')">💬 我有点孤单，陪我聊聊天吧</button>
+        <button type="button" onclick="askTopic('今天适合出门吗？帮我看看天气')">🌤️ 今天适合出门吗？帮我看看天气</button>
+        <button type="button" onclick="askTopic('提醒我按时吃药')">💊 提醒我按时吃药</button>
+        <button type="button" onclick="askTopic('怎么识别电话诈骗？')">🛡️ 怎么识别电话诈骗？</button>
+        <button type="button" onclick="askTopic('血压偏高要注意什么？')">❤️ 血压偏高要注意什么？</button>
+      </div>
+    </div>
+    <div class="chat-quick-row">
+      <button type="button" onclick="recGo('health','打开吃药提醒')">💊 吃药</button>
+      <button type="button" onclick="recGo('weather','看看天气')">🌤️ 天气</button>
+      <button type="button" onclick="recGo('sos','打电话给家人')">📞 家人</button>
+      <button type="button" onclick="recGo('nearby','找附近药店')">📍 附近</button>
     </div>
     <div class="voice-tip" id="voiceTip" style="display:none">正在听您说话…</div>
     <div class="chat-bar">
       <button type="button" class="voice" id="voiceBtn" onclick="toggleVoice()">🎤</button>
-      <input id="chatIn" placeholder="说点什么，或点麦克风…" onkeydown="if(event.key==='Enter')sendMsg()">
+      <input id="chatIn" placeholder="发消息或点麦克风说话…" onkeydown="if(event.key==='Enter')sendMsg()">
       <button class="send" onclick="sendMsg()">➤</button>
     </div>
   </div>
@@ -255,26 +271,27 @@ function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clear
 function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang='zh-CN';u.rate=0.92;speechSynthesis.speak(u)}catch(e){}}
+function askTopic(text){$('chatIn').value=text;sendMsg();var w=$('chatRecWrap');if(w)w.style.display='none'}
 function recGo(page,msg){var box=$('chatMsgs');if(msg){box.innerHTML+='<div class="bubble me">'+msg+'</div>';setTimeout(function(){var ans='好的，正在为您打开。';box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans);setTimeout(function(){go(page)},600)},300)}else go(page);box.scrollTop=box.scrollHeight}
 var _rec=null,_listening=false;
-function getRecognizer(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;if(_rec)return _rec;_rec=new SR();_rec.lang='zh-CN';_rec.continuous=false;_rec.interimResults=false;_rec.onresult=function(ev){var text='';try{text=ev.results[0][0].transcript||''}catch(e){}text=(text||'').trim();stopVoiceUI();if(text){$('chatIn').value=text;sendMsg()}else toast('没有听清，请再说一次')};_rec.onerror=function(ev){stopVoiceUI();var e=ev&&ev.error;if(e==='not-allowed')toast('请允许使用麦克风');else if(e==='no-speech')toast('没有听到声音');else if(e!=='aborted')toast('语音识别失败')};_rec.onend=function(){stopVoiceUI()};return _rec}
+function getRecognizer(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;if(_rec)return _rec;_rec=new SR();_rec.lang='zh-CN';_rec.continuous=false;_rec.interimResults=false;_rec.onresult=function(ev){var text='';try{text=ev.results[0][0].transcript||''}catch(e){}text=(text||'').trim();stopVoiceUI();if(text){$('chatIn').value=text;sendMsg()}else toast('没有听清')};_rec.onerror=function(ev){stopVoiceUI();var e=ev&&ev.error;if(e==='not-allowed')toast('请允许麦克风');else if(e!=='aborted')toast('语音失败')};_rec.onend=function(){stopVoiceUI()};return _rec}
 function stopVoiceUI(){_listening=false;var btn=$('voiceBtn'),tip=$('voiceTip');if(btn){btn.classList.remove('rec');btn.textContent='🎤'}if(tip)tip.style.display='none'}
-function toggleVoice(){var rec=getRecognizer();if(!rec){toast('当前浏览器不支持语音，请用打字');return}if(_listening){try{rec.stop()}catch(e){}stopVoiceUI();return}try{_listening=true;var btn=$('voiceBtn'),tip=$('voiceTip');if(btn){btn.classList.add('rec');btn.textContent='⏹'}if(tip)tip.style.display='block';speak('请说');setTimeout(function(){try{rec.start()}catch(e){stopVoiceUI();toast('无法启动麦克风')}},400)}catch(e){stopVoiceUI();toast('无法启动麦克风')}}
+function toggleVoice(){var rec=getRecognizer();if(!rec){toast('请用打字');return}if(_listening){try{rec.stop()}catch(e){}stopVoiceUI();return}try{_listening=true;var btn=$('voiceBtn'),tip=$('voiceTip');if(btn){btn.classList.add('rec');btn.textContent='⏹'}if(tip)tip.style.display='block';speak('请说');setTimeout(function(){try{rec.start()}catch(e){stopVoiceUI()}},400)}catch(e){stopVoiceUI()}}
 var DEFAULT_MEDS=[{id:'m1',name:'降压药',time:'08:00',dose:'一次1片'},{id:'m2',name:'维生素',time:'12:00',dose:'一次1粒'},{id:'m3',name:'钙片',time:'20:00',dose:'一次1片'}];
 function getMeds(){try{var list=JSON.parse(store('medsConfig')||'null');if(Array.isArray(list)&&list.length)return list}catch(e){}return DEFAULT_MEDS.slice()}
 function setMeds(list){store('medsConfig',JSON.stringify(list))}
-function addMed(){var name=($('medName').value||'').trim();var time=$('medTime').value||'08:00';var dose=($('medDose').value||'').trim()||'按医嘱';if(!name){toast('请填写药名');return}var list=getMeds();if(list.length>=12){toast('最多12种药');return}list.push({id:'m_'+Date.now(),name:name,time:time,dose:dose});list.sort(function(a,b){return (a.time||'').localeCompare(b.time||'')});setMeds(list);$('medName').value='';$('medDose').value='';renderMeds();toast('已添加 '+name);speak('已添加'+name)}
-function delMed(id){if(!confirm('确定删除这种药吗？'))return;setMeds(getMeds().filter(function(x){return x.id!==id}));renderMeds();toast('已删除')}
+function addMed(){var name=($('medName').value||'').trim();var time=$('medTime').value||'08:00';var dose=($('medDose').value||'').trim()||'按医嘱';if(!name){toast('请填写药名');return}var list=getMeds();if(list.length>=12){toast('最多12种');return}list.push({id:'m_'+Date.now(),name:name,time:time,dose:dose});list.sort(function(a,b){return (a.time||'').localeCompare(b.time||'')});setMeds(list);$('medName').value='';$('medDose').value='';renderMeds();toast('已添加');speak('已添加'+name)}
+function delMed(id){if(!confirm('确定删除？'))return;setMeds(getMeds().filter(function(x){return x.id!==id}));renderMeds();toast('已删除')}
 function getMedLog(){try{return JSON.parse(store('medLog')||'{}')}catch(e){return{}}}
 function medDoneCount(){var meds=getMeds(),log=getMedLog()[todayKey()]||{},n=0;meds.forEach(function(m){if(log[m.id+'@'+m.time])n++});return n}
 function announceMeds(){var meds=getMeds(),done=medDoneCount(),left=meds.length-done;if(!meds.length){speak('还没有设置药品');return}if(left<=0)speak('今天的药都已经吃完了');else speak('今天还有'+left+'次药需要吃')}
-function renderMeds(){var meds=getMeds(),log=getMedLog()[todayKey()]||{},done=medDoneCount();if($('medSummary'))$('medSummary').textContent='今日已服 '+done+' / '+meds.length;if($('medHint'))$('medHint').textContent=meds.length?('共'+meds.length+'种药'):'请在下方添加药品';var box=$('medList');if(!box)return;if(!meds.length){box.innerHTML='<div class="card muted" style="text-align:center">暂无药品</div>';return}var html='';meds.forEach(function(m){var key=m.id+'@'+m.time,isDone=!!log[key];html+='<div class="med-item"><div class="med-time">'+(m.time||'--')+'</div><div class="med-info"><b>'+String(m.name).replace(/</g,'')+'</b><span>'+(m.dose||'')+'</span></div>';html+=isDone?'<span class="med-btn done">已吃</span>':'<button class="med-btn" onclick="takeOne(\''+key+'\')">确认已吃</button>';html+='<button type="button" class="phone-del" style="margin-left:4px" onclick="delMed(\''+m.id+'\')">删</button></div>'});box.innerHTML=html}
+function renderMeds(){var meds=getMeds(),log=getMedLog()[todayKey()]||{},done=medDoneCount();if($('medSummary'))$('medSummary').textContent='今日已服 '+done+' / '+meds.length;if($('medHint'))$('medHint').textContent=meds.length?('共'+meds.length+'种药'):'请添加药品';var box=$('medList');if(!box)return;if(!meds.length){box.innerHTML='<div class="card muted" style="text-align:center">暂无药品</div>';return}var html='';meds.forEach(function(m){var key=m.id+'@'+m.time,isDone=!!log[key];html+='<div class="med-item"><div class="med-time">'+(m.time||'--')+'</div><div class="med-info"><b>'+String(m.name).replace(/</g,'')+'</b><span>'+(m.dose||'')+'</span></div>';html+=isDone?'<span class="med-btn done">已吃</span>':'<button class="med-btn" onclick="takeOne(\''+key+'\')">确认已吃</button>';html+='<button type="button" class="phone-del" style="margin-left:4px" onclick="delMed(\''+m.id+'\')">删</button></div>'});box.innerHTML=html}
 function takeOne(key){var all=getMedLog(),day=all[todayKey()]||{};day[key]=Date.now();all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('已记录');speak('已记录吃药');renderMeds();refreshHome()}
-function takeAll(){var meds=getMeds(),all=getMedLog(),day=all[todayKey()]||{};meds.forEach(function(m){day[m.id+'@'+m.time]=Date.now()});all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('全部已标记');speak('今天的药都吃完了，真棒');renderMeds();refreshHome()}
+function takeAll(){var meds=getMeds(),all=getMedLog(),day=all[todayKey()]||{};meds.forEach(function(m){day[m.id+'@'+m.time]=Date.now()});all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('全部已标记');speak('今天的药都吃完了');renderMeds();refreshHome()}
 function tick(){var d=new Date(),h=d.getHours();$('greet').textContent=h<11?'早上好':(h<14?'中午好':(h<18?'下午好':'晚上好'));$('dateLine').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'.charAt(d.getDay());$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
-function go(p){document.querySelectorAll('.page').forEach(function(el){el.classList.remove('on')});var page=$('p-'+p);if(page)page.classList.add('on');document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-p')===p)});if(p==='health'){renderMeds();announceMeds()}if(p==='weather'&&typeof loadWeather==='function')loadWeather();if(p==='bp')renderBpHistory();if(p==='sos')renderContacts();if(p==='home')refreshHome();window.scrollTo(0,0)}
+function go(p){document.querySelectorAll('.page').forEach(function(el){el.classList.remove('on')});var page=$('p-'+p);if(page)page.classList.add('on');document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-p')===p)});if(p==='chat'){var w=$('chatRecWrap');if(w)w.style.display='block'}if(p==='health'){renderMeds();announceMeds()}if(p==='weather'&&typeof loadWeather==='function')loadWeather();if(p==='bp')renderBpHistory();if(p==='sos')renderContacts();if(p==='home')refreshHome();window.scrollTo(0,0)}
 function checkIn(){store('checkin_'+todayKey(),String(Date.now()));toast('已报平安');speak('已报平安');refreshHome()}
-var replies=[{k:['孤单'],a:'我在这里陪着您。'},{k:['骗','诈骗'],a:'要转账先打电话给家人。'},{k:['天气'],a:'可以点查天气。'},{k:['药'],a:'请到吃药提醒里查看。'},{k:['好','谢谢'],a:'您今天也很棒。'}];
+var replies=[{k:['孤单','寂寞','陪我'],a:'我在呢。您可以跟我说说今天过得怎么样，或者给家人打个电话聊一聊。'},{k:['出门','天气'],a:'我帮您看看天气。出门前记得多穿一件，注意安全。'},{k:['吃药','服药'],a:'按时吃药很重要。可以打开吃药提醒，对着列表确认。'},{k:['诈骗','防骗','骗'],a:'凡是要转账、要验证码、说中奖的，先挂电话，再打给家人确认。'},{k:['血压'],a:'血压偏高时少吃咸的，按时服药，可以在量血压里记一笔。'},{k:['药店','医院'],a:'可以点找附近，用您现在的位置打开地图。'},{k:['好','谢谢'],a:'您今天也很棒，有需要随时叫我。'}];
 function replyOf(t){for(var i=0;i<replies.length;i++){for(var j=0;j<replies[i].k.length;j++){if(t.indexOf(replies[i].k[j])>=0)return replies[i].a}}return '我听到了，您慢慢说。'}
 function sendMsg(){var t=($('chatIn').value||'').trim();if(!t)return;var box=$('chatMsgs');box.innerHTML+='<div class="bubble me">'+t.replace(/</g,'&lt;')+'</div>';$('chatIn').value='';store('chatCount_'+todayKey(),String(+(store('chatCount_'+todayKey())||0)+1));var ans=replyOf(t);setTimeout(function(){box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans)},400)}
 function getContacts(){try{return JSON.parse(store('familyContacts')||'[]')}catch(e){return[]}}
@@ -284,7 +301,7 @@ function avatarClass(i){return 'c'+((i%4)+1)}
 function avatarLetter(name){return name?name.slice(0,1):'亲'}
 function renderContacts(){var box=$('phoneList');if(!box)return;var list=getContacts();if(!list.length){box.innerHTML='<div class="phone-empty"><div class="big">📞</div>还没有添加家人<br>点下面按钮添加</div>';return}var html='';list.forEach(function(c,i){html+='<div class="phone-row"><div class="phone-avatar '+avatarClass(i)+'">'+avatarLetter(c.name)+'</div><div class="phone-info"><b>'+c.name.replace(/</g,'')+'</b><span>'+c.phone+'</span></div><button type="button" class="phone-call" onclick="dialContact(\''+c.phone.replace(/'/g,'')+'\')">📞</button><button type="button" class="phone-del" onclick="delContact(\''+c.id+'\')">删</button></div>'});box.innerHTML=html}
 function dialContact(phone){if(!phone){toast('号码无效');return}location.href='tel:'+phone}
-function addFamilyContact(){var name=($('pName').value||'').trim();var phone=($('pPhone').value||'').replace(/\s/g,'').replace(/-/g,'');if(!name){toast('请填写称呼');return}if(!phone||phone.length<7){toast('请填写正确号码');return}var list=getContacts();if(list.length>=8){toast('最多8位');return}if(list.some(function(x){return x.phone===phone})){toast('已添加过');return}list.push({id:'c_'+Date.now(),name:name,phone:phone});setContacts(list);$('pName').value='';$('pPhone').value='';renderContacts();toast('已添加 '+name);speak('已添加'+name)}
+function addFamilyContact(){var name=($('pName').value||'').trim();var phone=($('pPhone').value||'').replace(/\s/g,'').replace(/-/g,'');if(!name){toast('请填写称呼');return}if(!phone||phone.length<7){toast('请填写正确号码');return}var list=getContacts();if(list.length>=8){toast('最多8位');return}if(list.some(function(x){return x.phone===phone})){toast('已添加过');return}list.push({id:'c_'+Date.now(),name:name,phone:phone});setContacts(list);$('pName').value='';$('pPhone').value='';renderContacts();toast('已添加 '+name)}
 function delContact(id){if(!confirm('确定删除？'))return;setContacts(getContacts().filter(function(x){return x.id!==id}));renderContacts();toast('已删除')}
 function openMap(keyword){var tip=$('mapTip');if(tip)tip.textContent='正在获取位置…';if(!navigator.geolocation){toast('不支持定位');return}navigator.geolocation.getCurrentPosition(function(pos){if(tip)tip.textContent='已打开';location.href='https://uri.amap.com/search?keyword='+encodeURIComponent(keyword)+'&coordinate='+pos.coords.longitude+','+pos.coords.latitude+'&callnative=1'},function(){if(tip)tip.textContent='定位失败';toast('定位失败')})}
 function bpStatusOf(h,l){if(h>=140||l>=90)return'偏高';if(h<90||l<60)return'偏低';return'正常'}
@@ -292,7 +309,7 @@ function getBpList(){try{return JSON.parse(store('bp')||'[]')}catch(e){return[]}
 function saveBpRecord(h,l){h=+h;l=+l;if(!(h>=60&&h<=250&&l>=40&&l<=150)){toast('请填写合理数值');return false}var st=bpStatusOf(h,l);var d=new Date();var list=getBpList();list.unshift({h:h,l:l,status:st,ts:Date.now(),date:(d.getMonth()+1)+'月'+d.getDate()+'日'});store('bp',JSON.stringify(list.slice(0,30)));toast('已保存 '+h+'/'+l);speak('血压已记录');renderBpHistory();return true}
 function renderBpHistory(){var box=$('bpHistory');if(!box)return;var list=getBpList();box.innerHTML=list.length?list.slice(0,8).map(function(x){return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><span class="muted">'+x.date+'</span><b>'+x.h+'/'+x.l+' '+x.status+'</b></div>'}).join(''):'<div class="muted">暂无记录</div>'}
 var bpConnected=false;
-function bpConnectSim(){var btn=$('bpBleBtn');btn.disabled=true;btn.textContent='正在搜索…';setTimeout(function(){bpConnected=true;btn.textContent='已连接（模拟）';$('bpStatusTitle').textContent='血压仪已连接';$('bpMeasureBtn').disabled=false;toast('已连接');speak('血压仪已连接')},1600)}
+function bpConnectSim(){var btn=$('bpBleBtn');btn.disabled=true;btn.textContent='正在搜索…';setTimeout(function(){bpConnected=true;btn.textContent='已连接（模拟）';$('bpStatusTitle').textContent='血压仪已连接';$('bpMeasureBtn').disabled=false;toast('已连接')},1600)}
 function bpMeasureSim(){if(!bpConnected){toast('请先连接');return}var btn=$('bpMeasureBtn');btn.disabled=true;btn.textContent='测量中…';setTimeout(function(){var h=118+Math.floor(Math.random()*28),l=72+Math.floor(Math.random()*18);$('bpResultBox').style.display='block';$('bpResultVal').textContent=h+'/'+l;saveBpRecord(h,l);btn.disabled=false;btn.textContent='再测一次'},2000)}
 function bpSaveManual(){if(saveBpRecord($('bpSys').value,$('bpDia').value)){$('bpSys').value='';$('bpDia').value=''}}
 function refreshHome(){var checked=!!store('checkin_'+todayKey());$('sgMed').textContent=medDoneCount()+'/'+getMeds().length;$('sgChat').textContent=+(store('chatCount_'+todayKey())||0);$('sgSafe').textContent=checked?'已报':'未报';if(checked){$('sDot').textContent='💚';$('sDot').className='status-ico';$('sTitle').textContent='今日已报平安';$('checkinBtn').classList.add('done');$('checkinBtn').textContent='✓ 今日已报平安'}else{$('sDot').textContent='💛';$('sDot').className='status-ico warn';$('sTitle').textContent='今天还没报平安';$('checkinBtn').classList.remove('done');$('checkinBtn').textContent='💚 今日报平安'}}
