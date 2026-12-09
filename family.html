@@ -5,60 +5,67 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <title>银龄智伴 · 家人看护</title>
 <meta name="theme-color" content="#FF8A3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--orange:#FF8A3D;--orange-d:#E9670F;--bg:#F6F3ED;--card:#fff;--text:#1A1D26;--muted:#6B7280;--shadow:0 4px 20px rgba(80,55,30,.07);--shadow-lg:0 12px 40px rgba(80,55,30,.12);--r:18px;--r-lg:24px;--green:#12A05C;--red:#E03E3E;--blue:#2B6CB0}
+:root{--orange:#FF8A3D;--orange-d:#E05A0C;--orange-soft:#FFF1E6;--bg:#F5F2EC;--card:#fff;--text:#1A1D24;--muted:#6B7280;--green:#0F9C58;--red:#D93838;--blue:#2B6CB0;--shadow:0 2px 12px rgba(60,40,20,.06);--shadow-md:0 8px 28px rgba(60,40,20,.1);--r:16px;--r-lg:22px}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;max-width:480px;margin:0 auto;min-height:100vh;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.5;max-width:480px;margin:0 auto;min-height:100vh;-webkit-font-smoothing:antialiased}
 button,input{font-family:inherit;border:0;background:none;color:inherit}button{cursor:pointer}
-.login{min-height:100vh;display:flex;flex-direction:column;padding:0 22px 40px;background:radial-gradient(600px 280px at 50% -80px,#FFE4C4 0%,transparent 70%),var(--bg)}
-.login-brand{padding-top:calc(48px + env(safe-area-inset-top));text-align:center;margin-bottom:36px}
-.login-logo{width:72px;height:72px;border-radius:22px;margin:0 auto 16px;background:linear-gradient(145deg,#FFA860,#EE6A15);display:grid;place-items:center;box-shadow:0 12px 28px rgba(233,103,15,.35);font-size:2rem}
-.login-brand h1{font-size:1.5rem;font-weight:800}.login-brand p{color:var(--muted);font-size:.95rem;margin-top:6px}
-.login-card{background:#fff;border-radius:var(--r-lg);padding:28px 22px;box-shadow:var(--shadow-lg);border:1px solid #F0EBE3}
-.login-card h2{font-size:1.2rem;font-weight:800;margin-bottom:6px}
-.login-card .desc{color:var(--muted);font-size:.92rem;margin-bottom:22px;line-height:1.6}
-.code-input{width:100%;padding:18px 16px;font-size:1.55rem;font-weight:800;letter-spacing:6px;text-align:center;border:2px solid #E8E1D6;border-radius:16px;background:#FCFAF7;margin-bottom:16px}
+.login{min-height:100vh;display:flex;flex-direction:column;padding:0 20px 36px;background:radial-gradient(520px 240px at 50% -60px,#FFE8CC 0%,transparent 70%),var(--bg)}
+.login-brand{padding-top:calc(44px + env(safe-area-inset-top));text-align:center;margin-bottom:28px}
+.login-logo{width:68px;height:68px;border-radius:20px;margin:0 auto 14px;background:linear-gradient(145deg,#FFA860,#E9670F);display:grid;place-items:center;font-size:1.9rem;box-shadow:0 10px 24px rgba(233,103,15,.32)}
+.login-brand h1{font-size:1.45rem;font-weight:800}.login-brand p{color:var(--muted);font-size:.92rem;margin-top:5px}
+.login-card{background:#fff;border-radius:var(--r-lg);padding:26px 20px;box-shadow:var(--shadow-md);border:1px solid #F0EBE3}
+.login-card h2{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+.login-card .desc{color:var(--muted);font-size:.9rem;margin-bottom:18px;line-height:1.55}
+.code-input{width:100%;padding:16px 14px;font-size:1.5rem;font-weight:800;letter-spacing:5px;text-align:center;border:2px solid #E8E1D6;border-radius:14px;background:#FCFAF7;margin-bottom:14px}
 .code-input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,138,61,.14);background:#fff}
-.code-input::placeholder{letter-spacing:2px;font-weight:600;color:#C4B8A8;font-size:1.1rem}
-.btn-primary{display:block;width:100%;padding:17px;border-radius:16px;font-size:1.12rem;font-weight:800;text-align:center;background:linear-gradient(145deg,#FF9A4F,#EE6A15);color:#fff;box-shadow:0 10px 24px rgba(233,103,15,.28)}
-.btn-primary:active{transform:scale(.98)}
-.btn-secondary{display:block;width:100%;padding:15px;border-radius:16px;font-size:1.05rem;font-weight:700;text-align:center;background:#F3F0E9;color:#5A5145;margin-top:12px}
-.login-foot{text-align:center;margin-top:28px;font-size:.9rem;color:var(--muted)}
+.code-input::placeholder{letter-spacing:1px;font-weight:600;color:#C4B8A8;font-size:1.05rem}
+.btn-main{display:block;width:100%;padding:16px;border-radius:14px;font-size:1.1rem;font-weight:800;text-align:center;background:linear-gradient(145deg,#FF9A4F,#E9670F);color:#fff;box-shadow:0 8px 20px rgba(233,103,15,.26);min-height:54px}
+.btn-main:active{transform:scale(.98)}
+.btn-sub{display:block;width:100%;padding:14px;border-radius:14px;font-size:1rem;font-weight:700;text-align:center;background:#F2EFE8;color:#5A5145;margin-top:10px;min-height:50px}
+.login-foot{text-align:center;margin-top:24px;font-size:.88rem;color:var(--muted)}
 .login-foot a{color:var(--orange-d);font-weight:700;text-decoration:none}
 .main{display:none}.main.show{display:block}
-.header{background:linear-gradient(155deg,#FFA860 0%,#FF8A3D 45%,#E9670F 100%);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 28px 28px;box-shadow:0 12px 32px rgba(233,103,15,.22);position:relative;overflow:hidden}
-.header::after{content:"";position:absolute;right:-90px;top:-120px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 68%);pointer-events:none}
-.header h1{font-size:1.35rem;font-weight:800;position:relative;z-index:1}
-.header .sub{font-size:.88rem;opacity:.88;margin-top:3px;position:relative;z-index:1}
-.status{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:700;margin-top:12px;position:relative;z-index:1}
-.status-dot{width:7px;height:7px;border-radius:50%;background:#fff}.status-dot.on{background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.35)}.status-dot.off{background:#f87171}
-.content{padding:16px 14px 40px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.stat{background:#fff;border-radius:16px;padding:16px 12px;box-shadow:var(--shadow);border:1px solid #F0EBE3;text-align:center}
-.stat-num{font-size:1.55rem;font-weight:900;color:var(--orange-d)}.stat-label{font-size:.8rem;color:var(--muted);margin-top:3px;font-weight:600}
-.card{background:#fff;border-radius:var(--r);padding:18px 16px;box-shadow:var(--shadow);border:1px solid #F0EBE3;margin-bottom:12px}
-.card-title{font-size:1.02rem;font-weight:800;display:flex;align-items:center;gap:7px;margin-bottom:14px}
-.med-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F4F0E8}
-.med-item:last-child{border-bottom:0}.med-item:first-child{padding-top:0}
-.med-time{background:linear-gradient(145deg,#FF9A4F,#EE6A15);color:#fff;border-radius:11px;padding:7px 9px;font-size:.88rem;font-weight:800;min-width:60px;text-align:center;flex-shrink:0}
-.med-body{flex:1}.med-body b{font-size:1rem;font-weight:800;display:block}.med-body span{font-size:.82rem;color:var(--muted);display:block}
-.badge{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;flex-shrink:0}
-.badge.done{background:#E8F7EF;color:#0F9C58}.badge.wait{background:#FFF5E0;color:#A86B00}.badge.miss{background:#FDECEB;color:#C0332C}
-.bp-item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #F4F0E8;font-size:.92rem}
-.bp-item:last-child{border-bottom:0}.bp-val{font-weight:800}
-.bp-tag{font-size:.75rem;padding:3px 8px;border-radius:8px;font-weight:700;margin-left:6px}
-.bp-tag.ok{background:#E8F7EF;color:#0F9C58}.bp-tag.hi{background:#FDECEB;color:#C0332C}.bp-tag.lo{background:#E6F0FB;color:#2B6CB0}
-.loc-card{background:linear-gradient(165deg,#F0F7FF,#E3EFFC);border-color:#C8DFF5}
-.loc-meta{font-size:.85rem;color:#5A7A9A;margin-bottom:6px}.loc-acc{font-size:.9rem;font-weight:700;margin-bottom:10px}
-.loc-btn{display:inline-flex;padding:10px 16px;background:var(--blue);color:#fff;border-radius:12px;font-size:.9rem;font-weight:700;text-decoration:none}
-.feed-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #F4F0E8}
-.feed-item:last-child{border-bottom:0}.feed-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1rem;flex-shrink:0}
-.feed-ico.med{background:#E8F7EF}.feed-ico.sos{background:#FDECEB}.feed-ico.loc{background:#E6F0FB}.feed-ico.bp{background:#FFF5E0}.feed-ico.chat{background:#F0F3FF}
-.feed-body b{font-size:.92rem;font-weight:700}.feed-time{font-size:.78rem;color:var(--muted);margin-top:2px}
-.empty{text-align:center;padding:20px 10px;color:var(--muted);font-size:.9rem}.empty-ico{font-size:1.8rem;margin-bottom:6px;opacity:.7}
-.actions{display:flex;gap:10px;margin-top:6px}
-.btn-ghost{flex:1;padding:14px;border-radius:14px;font-size:.95rem;font-weight:700;background:#fff;color:var(--orange-d);border:1.5px solid #FFC89C;box-shadow:var(--shadow)}
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-120%);background:#1F2430;color:#fff;padding:13px 20px;border-radius:14px;z-index:200;font-size:.95rem;transition:transform .28s;box-shadow:0 12px 32px rgba(0,0,0,.25);max-width:88%;text-align:center}
+.header{background:linear-gradient(155deg,#FFA860 0%,#FF8A3D 48%,#E05A0C 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 24px 24px;box-shadow:0 10px 28px rgba(224,90,12,.2);position:relative;overflow:hidden}
+.header::after{content:"";position:absolute;right:-80px;top:-100px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 68%);pointer-events:none}
+.header h1{font-size:1.28rem;font-weight:800;position:relative;z-index:1}
+.header .sub{font-size:.85rem;opacity:.88;margin-top:2px;position:relative;z-index:1}
+.status-row{display:flex;align-items:center;gap:8px;margin-top:12px;position:relative;z-index:1}
+.status-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:#fff}.dot.on{background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.35)}.dot.off{background:#f87171}
+.content{padding:14px 12px 36px}
+.today-card{background:#fff;border-radius:var(--r-lg);padding:18px 16px;box-shadow:var(--shadow-md);border:1px solid #F0EBE3;margin-bottom:12px}
+.today-title{font-size:.88rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+.today-status{font-size:1.35rem;font-weight:900;margin-bottom:12px}.today-status.ok{color:var(--green)}.today-status.warn{color:#B45309}.today-status.bad{color:var(--red)}
+.today-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.today-item{text-align:center;padding:8px 4px;background:var(--orange-soft);border-radius:12px}
+.today-item .n{font-size:1.25rem;font-weight:900;color:var(--orange-d)}.today-item .l{font-size:.72rem;color:var(--muted);margin-top:2px;font-weight:600}
+.card{background:#fff;border-radius:var(--r);padding:16px 14px;box-shadow:var(--shadow);border:1px solid #F0EBE3;margin-bottom:10px}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:6px}.card-title .ico{font-size:1.1rem}
+.med-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #F4F0E8}
+.med-row:last-child{border-bottom:0}.med-row:first-child{padding-top:0}
+.med-time{background:linear-gradient(145deg,#FF9A4F,#E9670F);color:#fff;border-radius:10px;padding:6px 8px;font-size:.84rem;font-weight:800;min-width:56px;text-align:center;flex-shrink:0}
+.med-body{flex:1;min-width:0}.med-body b{font-size:.95rem;font-weight:800;display:block}.med-body span{font-size:.8rem;color:var(--muted);display:block;margin-top:1px}
+.tag{font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:999px;flex-shrink:0}
+.tag.done{background:#E6F7EE;color:#0F9C58}.tag.wait{background:#FFF6E0;color:#A86B00}.tag.miss{background:#FDECEC;color:#C0332C}
+.bp-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F4F0E8;font-size:.9rem}
+.bp-row:last-child{border-bottom:0}.bp-val{font-weight:800}
+.bp-tag{font-size:.72rem;padding:3px 8px;border-radius:8px;font-weight:700;margin-left:6px}
+.bp-tag.ok{background:#E6F7EE;color:#0F9C58}.bp-tag.hi{background:#FDECEC;color:#C0332C}.bp-tag.lo{background:#E8F0FB;color:#2B6CB0}
+.loc-card{background:linear-gradient(165deg,#F0F7FF,#E4EFFC);border-color:#C8DFF5}
+.loc-meta{font-size:.84rem;color:#5A7A9A;margin-bottom:4px}.loc-acc{font-size:.88rem;font-weight:700;margin-bottom:10px}
+.loc-btn{display:inline-flex;align-items:center;gap:4px;padding:10px 14px;background:var(--blue);color:#fff;border-radius:11px;font-size:.88rem;font-weight:700;text-decoration:none;min-height:42px}
+.feed-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F4F0E8}.feed-row:last-child{border-bottom:0}
+.feed-ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:.95rem;flex-shrink:0}
+.feed-ico.med{background:#E6F7EE}.feed-ico.sos{background:#FDECEC}.feed-ico.loc{background:#E8F0FB}.feed-ico.bp{background:#FFF6E0}.feed-ico.chat{background:#F0F3FF}
+.feed-body b{font-size:.9rem;font-weight:700}.feed-time{font-size:.76rem;color:var(--muted);margin-top:1px}
+.empty{text-align:center;padding:18px 8px;color:var(--muted);font-size:.88rem}.empty-ico{font-size:1.6rem;margin-bottom:4px;opacity:.65}
+.actions{display:flex;gap:8px;margin-top:4px}
+.btn-ghost{flex:1;padding:13px;border-radius:12px;font-size:.92rem;font-weight:700;background:#fff;color:var(--orange-d);border:1.5px solid #FFC89C;box-shadow:var(--shadow);min-height:48px}
+.btn-ghost:active{transform:scale(.98)}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-120%);background:#1F2430;color:#fff;padding:12px 18px;border-radius:12px;z-index:200;font-size:.92rem;transition:transform .28s;box-shadow:0 10px 28px rgba(0,0,0,.22);max-width:88%;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
@@ -67,14 +74,14 @@ button,input{font-family:inherit;border:0;background:none;color:inherit}button{c
   <div class="login-brand">
     <div class="login-logo">👨‍👩‍👧</div>
     <h1>家人看护</h1>
-    <p>银龄智伴 · 随时了解家里老人的情况</p>
+    <p>银龄智伴 · 一眼看到老人今天好不好</p>
   </div>
   <div class="login-card">
     <h2>输入家庭码</h2>
-    <p class="desc">在老人端「提醒」页开启家人看护后，把家庭码告诉您即可连接。</p>
+    <p class="desc">老人在「提醒」页开启家人看护后，把家庭码发给您即可连接。</p>
     <input id="codeInput" class="code-input" type="text" maxlength="8" placeholder="家庭码" autocomplete="off" autocapitalize="characters">
-    <button class="btn-primary" onclick="connectCare()">连接查看</button>
-    <button class="btn-secondary" onclick="enterDemo()">先看演示效果</button>
+    <button class="btn-main" onclick="connectCare()">连接查看</button>
+    <button class="btn-sub" onclick="enterDemo()">先看演示效果</button>
   </div>
   <div class="login-foot">您是老人本人？<a href="./index.html">返回老人端</a></div>
 </div>
@@ -82,20 +89,24 @@ button,input{font-family:inherit;border:0;background:none;color:inherit}button{c
   <div class="header">
     <h1 id="elderName">家里的老人</h1>
     <div class="sub">银龄智伴 · 家人看护</div>
-    <div class="status"><span class="status-dot" id="statusDot"></span><span id="statusText">连接中…</span></div>
+    <div class="status-row"><div class="status-pill"><span class="dot" id="statusDot"></span><span id="statusText">连接中…</span></div></div>
   </div>
   <div class="content">
-    <div class="stats">
-      <div class="stat"><div class="stat-num" id="ovTaken">-</div><div class="stat-label">今日已吃药</div></div>
-      <div class="stat"><div class="stat-num" id="ovTotal">-</div><div class="stat-label">今日应吃药</div></div>
-      <div class="stat"><div class="stat-num" id="ovBp">-</div><div class="stat-label">最近血压</div></div>
-      <div class="stat"><div class="stat-num" id="ovSos">0</div><div class="stat-label">今日求助</div></div>
+    <div class="today-card">
+      <div class="today-title">今日概况</div>
+      <div class="today-status ok" id="todayStatus">今日平安</div>
+      <div class="today-grid">
+        <div class="today-item"><div class="n" id="ovTaken">-</div><div class="l">已吃药</div></div>
+        <div class="today-item"><div class="n" id="ovTotal">-</div><div class="l">应吃药</div></div>
+        <div class="today-item"><div class="n" id="ovBp">-</div><div class="l">血压</div></div>
+        <div class="today-item"><div class="n" id="ovSos">0</div><div class="l">求助</div></div>
+      </div>
     </div>
-    <div class="card"><div class="card-title">💊 今日吃药</div><div id="medList"><div class="empty"><div class="empty-ico">📋</div>暂无提醒数据</div></div></div>
-    <div class="card"><div class="card-title">❤️ 最近血压</div><div id="bpList"><div class="empty"><div class="empty-ico">📈</div>暂无血压记录</div></div></div>
-    <div class="card loc-card" id="locCard" style="display:none"><div class="card-title">📍 最新位置</div><div class="loc-meta" id="locTime">--</div><div class="loc-acc" id="locAcc"></div><a id="locLink" class="loc-btn" href="#" target="_blank" rel="noopener">在地图中查看 →</a></div>
-    <div class="card"><div class="card-title">📢 最近动态</div><div id="feedList"><div class="empty"><div class="empty-ico">🕊️</div>暂无动态</div></div></div>
-    <div class="actions"><button class="btn-ghost" onclick="refreshData()">刷新</button><button class="btn-ghost" onclick="disconnect()">退出</button></div>
+    <div class="card"><div class="card-hd"><div class="card-title"><span class="ico">💊</span>今日吃药</div></div><div id="medList"><div class="empty"><div class="empty-ico">📋</div>暂无提醒数据</div></div></div>
+    <div class="card"><div class="card-hd"><div class="card-title"><span class="ico">❤️</span>最近血压</div></div><div id="bpList"><div class="empty"><div class="empty-ico">📈</div>暂无血压记录</div></div></div>
+    <div class="card loc-card" id="locCard" style="display:none"><div class="card-hd"><div class="card-title"><span class="ico">📍</span>最新位置</div></div><div class="loc-meta" id="locTime">--</div><div class="loc-acc" id="locAcc"></div><a id="locLink" class="loc-btn" href="#" target="_blank" rel="noopener">在地图中查看 →</a></div>
+    <div class="card"><div class="card-hd"><div class="card-title"><span class="ico">📢</span>最近动态</div></div><div id="feedList"><div class="empty"><div class="empty-ico">🕊️</div>暂无动态</div></div></div>
+    <div class="actions"><button class="btn-ghost" onclick="refreshData()">刷新数据</button><button class="btn-ghost" onclick="disconnect()">退出连接</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -110,14 +121,14 @@ function connectCare(){var code=($('codeInput').value||'').trim().toUpperCase().
 function enterDemo(){isDemo=true;currentCode='DEMO';showMain();setStatus('online','演示模式');renderDemoData();toast('已进入演示模式')}
 function showMain(){$('loginPage').style.display='none';$('mainPage').classList.add('show')}
 function disconnect(){if(relay){try{relay.close()}catch(e){}relay=null}currentCode='';isDemo=false;lastSnap=null;$('mainPage').classList.remove('show');$('loginPage').style.display='flex';$('codeInput').value='';toast('已退出')}
-function setStatus(state,text){var dot=$('statusDot');dot.className='status-dot '+(state==='online'?'on':(state==='offline'?'off':''));$('statusText').textContent=text||(state==='online'?'已连接':'未连接')}
-function tryConnectRelay(code){if(typeof YLRelay==='undefined'){setTimeout(function(){setStatus('offline','本地模式（可看演示）')},500);return}try{if(relay){try{relay.close()}catch(e){}}relay=new YLRelay.Relay({role:'family',code:code,onStatus:function(st){if(st==='online')setStatus('online','已连上，实时同步');else if(st==='connecting')setStatus('connecting','正在连接…');else setStatus('offline','信号不好，重试中…')},onEvent:function(ev){if(!ev)return;if(ev.t==='snap'){lastSnap=ev;renderSnapshot(ev)}else handleEvent(ev)}});setTimeout(function(){if(relay&&relay.send)relay.send({t:'req'})},800)}catch(e){setStatus('offline','连接失败')}}
-function loadLocalFallback(){try{var meds=JSON.parse(localStorage.getItem('meds')||'[]');var bp=JSON.parse(localStorage.getItem('bp')||'[]');var medLog=JSON.parse(localStorage.getItem('medLog')||'{}');var lastLoc=JSON.parse(localStorage.getItem('lastLoc')||'null');var careStat=JSON.parse(localStorage.getItem('careStat')||'{}');var feed=JSON.parse(localStorage.getItem('careFeed')||'[]');var day=medLog[todayKey()]||{};var taken=Object.keys(day).map(function(k){var id=k.split('@')[0];var m=meds.find(function(x){return x.id===id});return{k:k,ts:day[k],name:m?m.name:''}});renderSnapshot({t:'snap',ts:Date.now(),name:localStorage.getItem('elderName')||'家里的老人',meds:meds,taken:taken,bp:bp.slice(0,8),loc:lastLoc,feed:feed.slice(0,20)})}catch(e){}}
-function renderSnapshot(snap){if(!snap)return;lastSnap=snap;$('elderName').textContent=snap.name||'家里的老人';var meds=snap.meds||[],takenMap={};(snap.taken||[]).forEach(function(t){takenMap[t.k]=t});var takenCount=0;meds.forEach(function(m){if(takenMap[(m.id||m.name)+'@'+m.time])takenCount++});$('ovTaken').textContent=takenCount;$('ovTotal').textContent=meds.length||'-';var bps=snap.bp||[];$('ovBp').textContent=bps.length?(bps[0].h+'/'+bps[0].l):'-';$('ovSos').textContent=(snap.feed||[]).filter(function(f){return f.t==='sos'}).length;renderMeds(meds,takenMap);renderBP(bps);renderLoc(snap.loc);renderFeed(snap.feed||[])}
-function renderMeds(meds,takenMap){var box=$('medList');if(!meds||!meds.length){box.innerHTML='<div class="empty"><div class="empty-ico">📋</div>暂无提醒数据</div>';return}var html='',now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');meds.forEach(function(m){var key=(m.id||m.name)+'@'+m.time,taken=takenMap[key];var cls='wait',txt='待确认';if(taken){cls='done';txt='已吃 · '+prettyTime(taken.ts)}else if(m.time&&hm>m.time){cls='miss';txt='可能未吃'}html+='<div class="med-item"><div class="med-time">'+esc(m.time)+'</div><div class="med-body"><b>'+esc(m.name)+'</b><span>一次'+esc(m.dose||'')+'</span></div><span class="badge '+cls+'">'+txt+'</span></div>'});box.innerHTML=html}
-function renderBP(list){var box=$('bpList');if(!list||!list.length){box.innerHTML='<div class="empty"><div class="empty-ico">📈</div>暂无血压记录</div>';return}var html='';list.slice(0,6).forEach(function(x){var st=x.status||'',cls=st.indexOf('偏高')>=0?'hi':(st.indexOf('偏低')>=0?'lo':'ok');html+='<div class="bp-item"><span>'+esc(x.date||'')+'</span><span><span class="bp-val">'+esc(x.h)+'/'+esc(x.l)+'</span><span class="bp-tag '+cls+'">'+esc(st||'正常')+'</span></span></div>'});box.innerHTML=html}
+function setStatus(state,text){var dot=$('statusDot');dot.className='dot '+(state==='online'?'on':(state==='offline'?'off':''));$('statusText').textContent=text||(state==='online'?'已连接':'未连接')}
+function tryConnectRelay(code){if(typeof YLRelay==='undefined'){setTimeout(function(){setStatus('offline','本地模式')},500);return}try{if(relay){try{relay.close()}catch(e){}}relay=new YLRelay.Relay({role:'family',code:code,onStatus:function(st){if(st==='online')setStatus('online','已连上，实时同步');else if(st==='connecting')setStatus('connecting','正在连接…');else setStatus('offline','信号不好，重试中…')},onEvent:function(ev){if(!ev)return;if(ev.t==='snap'){lastSnap=ev;renderSnapshot(ev)}else handleEvent(ev)}});setTimeout(function(){if(relay&&relay.send)relay.send({t:'req'})},800)}catch(e){setStatus('offline','连接失败')}}
+function loadLocalFallback(){try{var meds=JSON.parse(localStorage.getItem('meds')||'[]');var bp=JSON.parse(localStorage.getItem('bp')||'[]');var medLog=JSON.parse(localStorage.getItem('medLog')||'{}');var lastLoc=JSON.parse(localStorage.getItem('lastLoc')||'null');var feed=JSON.parse(localStorage.getItem('careFeed')||'[]');var day=medLog[todayKey()]||{};var taken=Object.keys(day).map(function(k){var id=k.split('@')[0];var m=meds.find(function(x){return x.id===id});return{k:k,ts:day[k],name:m?m.name:''}});renderSnapshot({t:'snap',ts:Date.now(),name:localStorage.getItem('elderName')||'家里的老人',meds:meds,taken:taken,bp:bp.slice(0,8),loc:lastLoc,feed:feed.slice(0,20)})}catch(e){}}
+function renderSnapshot(snap){if(!snap)return;lastSnap=snap;$('elderName').textContent=snap.name||'家里的老人';var meds=snap.meds||[],takenMap={};(snap.taken||[]).forEach(function(t){takenMap[t.k]=t});var takenCount=0,missCount=0;var now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');meds.forEach(function(m){var key=(m.id||m.name)+'@'+m.time;if(takenMap[key])takenCount++;else if(m.time&&hm>m.time)missCount++});$('ovTaken').textContent=takenCount;$('ovTotal').textContent=meds.length||'-';var bps=snap.bp||[];$('ovBp').textContent=bps.length?(bps[0].h+'/'+bps[0].l):'-';var sosCount=(snap.feed||[]).filter(function(f){return f.t==='sos'}).length;$('ovSos').textContent=sosCount;var st=$('todayStatus');if(sosCount>0){st.textContent='有紧急求助';st.className='today-status bad'}else if(missCount>0){st.textContent='有药品可能未吃';st.className='today-status warn'}else if(takenCount>0||meds.length===0){st.textContent='今日平安';st.className='today-status ok'}else{st.textContent='等待今日数据';st.className='today-status ok'}renderMeds(meds,takenMap);renderBP(bps);renderLoc(snap.loc);renderFeed(snap.feed||[])}
+function renderMeds(meds,takenMap){var box=$('medList');if(!meds||!meds.length){box.innerHTML='<div class="empty"><div class="empty-ico">📋</div>暂无提醒数据</div>';return}var html='',now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');meds.forEach(function(m){var key=(m.id||m.name)+'@'+m.time,taken=takenMap[key];var cls='wait',txt='待确认';if(taken){cls='done';txt='已吃 · '+prettyTime(taken.ts)}else if(m.time&&hm>m.time){cls='miss';txt='可能未吃'}html+='<div class="med-row"><div class="med-time">'+esc(m.time)+'</div><div class="med-body"><b>'+esc(m.name)+'</b><span>一次'+esc(m.dose||'')+'</span></div><span class="tag '+cls+'">'+txt+'</span></div>'});box.innerHTML=html}
+function renderBP(list){var box=$('bpList');if(!list||!list.length){box.innerHTML='<div class="empty"><div class="empty-ico">📈</div>暂无血压记录</div>';return}var html='';list.slice(0,6).forEach(function(x){var st=x.status||'',cls=st.indexOf('偏高')>=0?'hi':(st.indexOf('偏低')>=0?'lo':'ok');html+='<div class="bp-row"><span>'+esc(x.date||'')+'</span><span><span class="bp-val">'+esc(x.h)+'/'+esc(x.l)+'</span><span class="bp-tag '+cls+'">'+esc(st||'正常')+'</span></span></div>'});box.innerHTML=html}
 function renderLoc(loc){var card=$('locCard');if(!loc||!loc.lat){card.style.display='none';return}card.style.display='block';$('locTime').textContent='更新于 '+prettyTime(loc.ts);var acc='';if(loc.acc){acc=loc.acc<=35?'定位精度：很准':(loc.acc<=120?'定位精度：一般':'定位精度：较差')}$('locAcc').textContent=acc;$('locLink').href='https://uri.amap.com/marker?position='+loc.lng+','+loc.lat+'&name=老人当前位置'}
-function renderFeed(feed){var box=$('feedList');if(!feed||!feed.length){box.innerHTML='<div class="empty"><div class="empty-ico">🕊️</div>暂无动态</div>';return}var html='';feed.slice(0,12).forEach(function(f){var icon='📢',cls='chat',title='动态';if(f.t==='med'){icon='💊';cls='med';title=(f.ok?'已确认吃药：':'提醒：')+(f.name||'')}else if(f.t==='sos'){icon='🆘';cls='sos';title='触发了紧急求助'}else if(f.t==='loc'){icon='📍';cls='loc';title='更新了位置'}else if(f.t==='bp'){icon='❤️';cls='bp';title='记录血压 '+(f.h||'')+'/'+(f.l||'')}else if(f.t==='chat'){icon='💬';cls='chat';title='使用了聊天'}html+='<div class="feed-item"><div class="feed-ico '+cls+'">'+icon+'</div><div class="feed-body"><b>'+esc(title)+'</b><div class="feed-time">'+prettyTime(f.ts)+'</div></div></div>'});box.innerHTML=html}
+function renderFeed(feed){var box=$('feedList');if(!feed||!feed.length){box.innerHTML='<div class="empty"><div class="empty-ico">🕊️</div>暂无动态</div>';return}var html='';feed.slice(0,12).forEach(function(f){var icon='📢',cls='chat',title='动态';if(f.t==='med'){icon='💊';cls='med';title=(f.ok?'已确认吃药：':'提醒：')+(f.name||'')}else if(f.t==='sos'){icon='🆘';cls='sos';title='触发了紧急求助'}else if(f.t==='loc'){icon='📍';cls='loc';title='更新了位置'}else if(f.t==='bp'){icon='❤️';cls='bp';title='记录血压 '+(f.h||'')+'/'+(f.l||'')}else if(f.t==='chat'){icon='💬';cls='chat';title='使用了聊天'}html+='<div class="feed-row"><div class="feed-ico '+cls+'">'+icon+'</div><div class="feed-body"><b>'+esc(title)+'</b><div class="feed-time">'+prettyTime(f.ts)+'</div></div></div>'});box.innerHTML=html}
 function handleEvent(ev){if(!lastSnap)lastSnap={feed:[]};if(ev.t==='med'||ev.t==='sos'||ev.t==='bp'||ev.t==='loc'||ev.t==='chat'){lastSnap.feed=lastSnap.feed||[];lastSnap.feed.unshift(ev);renderFeed(lastSnap.feed);if(ev.t==='sos')toast('⚠️ 老人触发了紧急求助！')}if(ev.t==='snap')renderSnapshot(ev)}
 function renderDemoData(){var now=Date.now();renderSnapshot({name:'王奶奶',meds:[{id:'m1',name:'降压药',time:'08:00',dose:'1片'},{id:'m2',name:'维生素',time:'12:00',dose:'1粒'},{id:'m3',name:'钙片',time:'20:00',dose:'1片'}],taken:[{k:'m1@08:00',ts:now-3*3600*1000,name:'降压药'}],bp:[{date:'今天 09:12',h:128,l:82,status:'正常'},{date:'昨天 08:40',h:135,l:88,status:'正常'},{date:'前天 19:20',h:142,l:91,status:'偏高'}],loc:{lng:108.3661,lat:22.8172,acc:28,ts:now-25*60*1000},feed:[{t:'med',name:'降压药',ok:1,ts:now-3*3600*1000},{t:'bp',h:128,l:82,ts:now-2.8*3600*1000},{t:'loc',ts:now-25*60*1000},{t:'chat',ts:now-5*3600*1000}]})}
 function refreshData(){if(isDemo){renderDemoData();toast('已刷新');return}if(relay&&relay.send){relay.send({t:'req'});toast('已请求最新数据')}else{loadLocalFallback();toast('已刷新本地数据')}}
