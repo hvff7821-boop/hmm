@@ -7,6 +7,10 @@
 <meta name="theme-color" content="#E86B1F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="银龄智伴">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{
   --o:#E86B1F;--od:#C95612;--og:#FFF3E8;
@@ -202,6 +206,23 @@ button{cursor:pointer}
 .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .card{background:var(--card);border-radius:var(--r16);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
 .muted{color:var(--muted);font-size:.9rem}
+.install-bar{
+  margin:12px 0 0;padding:14px 14px;border-radius:16px;
+  background:linear-gradient(135deg,#1C1917,#44403C);color:#fff;
+  display:flex;align-items:center;gap:12px;
+}
+.install-bar .ib-txt{flex:1}
+.install-bar .ib-txt b{display:block;font-size:.95rem;font-weight:800}
+.install-bar .ib-txt span{font-size:.78rem;opacity:.85;margin-top:2px;display:block}
+.install-bar .ib-btn{
+  flex-shrink:0;padding:10px 14px;border-radius:12px;font-size:.88rem;font-weight:800;
+  background:var(--o);color:#fff;
+}
+.install-bar.hidden{display:none}
+.family-link{
+  display:block;text-align:center;margin-top:14px;padding:12px;
+  font-size:.9rem;font-weight:700;color:var(--od);text-decoration:none;
+}
 </style>
 </head>
 <body>
@@ -253,6 +274,12 @@ button{cursor:pointer}
         <p id="tipBody">按时吃药、每日报平安，家人会更放心。有事随时点「紧急求助」。</p>
       </div>
     </div>
+    <div class="install-bar" id="installBar">
+      <div class="ib-txt"><b>安装到手机桌面</b><span>像正式 App 一样打开，更快更稳</span></div>
+      <button class="ib-btn" type="button" id="installBtn" onclick="doInstall()">立即安装</button>
+    </div>
+    <a class="family-link" href="./family.html">家人看护入口 →</a>
+    <a class="family-link" href="./apk/yinling-v4.3.apk" download style="color:var(--muted);font-size:.82rem;margin-top:4px">下载 Android 安装包 (APK)</a>
   </div>
 </div>
 
@@ -534,6 +561,34 @@ function refreshHome(){
   else if(h<14){$('tipTitle').textContent='午间提示';$('tipBody').textContent='中午可以休息一会儿。如果还没报平安，点一下让家人放心。'}
   else if(h<19){$('tipTitle').textContent='下午提示';$('tipBody').textContent='适当活动活动筋骨。有事随时找我聊天，或点紧急求助。'}
   else{$('tipTitle').textContent='晚间提醒';$('tipBody').textContent='晚上记得吃钙片。早点休息，明天继续报平安。'}
+}
+
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();deferredPrompt=e;
+  var bar=$('installBar');if(bar) bar.classList.remove('hidden');
+});
+function doInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(r){
+      deferredPrompt=null;
+      if(r.outcome==='accepted'){toast('安装成功');var b=$('installBar');if(b)b.classList.add('hidden')}
+    });
+  }else{
+    var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(isIOS){
+      toast('请点底部分享 → 添加到主屏幕');
+    }else{
+      toast('请用浏览器菜单「安装应用」或下载 APK');
+    }
+  }
+}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(function(){});
+}
+if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone){
+  var b=$('installBar');if(b)b.classList.add('hidden');
 }
 
 (function(){
