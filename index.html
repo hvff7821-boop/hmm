@@ -4,54 +4,246 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>银龄智伴</title>
-<meta name="theme-color" content="#E67E22">
+<meta name="theme-color" content="#E86B1F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="银龄智伴">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="./big-font.css?v=2">
 <style>
-:root{
-  --o:#E67E22;--od:#D35400;--og:#FFF4E8;
-  --g:#27AE60;--gl:#E8F8EF;--r:#E74C3C;--rl:#FFF0F0;
-  --b:#3498DB;--bl:#EEF3FF;
-  --bg:#FDF8F3;--card:#FFFFFF;--text:#1A1A1A;--muted:#5A5A5A;
-  --line:#F0E6DC;--shadow:0 4px 20px rgba(28,25,23,.06);--shadow2:0 10px 40px rgba(28,25,23,.1);
-  --r16:16px;--r20:20px;--r24:24px;
-}
+:root{--o:#E86B1F;--od:#C95612;--og:#FFF3E8;--g:#12A05C;--gl:#E8F8EF;--r:#E03E3E;--rl:#FFF0F0;--b:#2F6FED;--bl:#EEF3FF;--bg:#F6F1EB;--card:#FFFFFF;--text:#1C1917;--muted:#78716C;--line:#EDE4DA;--shadow:0 4px 20px rgba(28,25,23,.06);--shadow2:0 10px 40px rgba(28,25,23,.1);--r16:16px;--r20:20px}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;
-  min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom));
-  font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;
-}
-/* Optimized UI for elderly: larger fonts, higher contrast, bigger touch targets, warm colors matching market leaders like Huawei Xingdun and WeChat care mode. Full version includes enhanced scam risk visualization with progress bar and levels. See report/ for comparison. */
-.hero{
-  background:linear-gradient(160deg,#E67E22 0%,#F08A3C 55%,#F5A05A 100%);
-  color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 28px;
-  border-radius:0 0 28px 28px;position:relative;overflow:hidden;
-}
-/* ... rest of optimized styles and JS as in local artifacts/index.html ... */
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom));font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit;border:0;background:none;color:inherit;outline:none}button{cursor:pointer}
+.hero{background:linear-gradient(160deg,#E86B1F 0%,#F08A3C 55%,#F5A05A 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 28px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.hello{font-size:1.75rem;font-weight:800}.hello-sub{font-size:1.05rem;opacity:.9;margin-top:4px}
+.clock{font-size:2.7rem;font-weight:800;margin-top:14px;position:relative;z-index:1}
+.weather-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);padding:8px 14px;border-radius:999px;font-size:1rem;font-weight:700;margin-top:10px;position:relative;z-index:1}
+.page{display:none}.page.on{display:block}
+.pad{padding:16px 16px 8px}
+.status-card{background:var(--card);border-radius:var(--r20);padding:18px 16px;box-shadow:var(--shadow);margin-top:-18px;position:relative;z-index:2}
+.status-main{display:flex;align-items:center;gap:14px}
+.status-dot{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;flex-shrink:0}
+.status-dot.ok{background:var(--gl)}.status-dot.warn{background:#FFF6E0}
+.status-txt b{display:block;font-size:1.28rem;font-weight:800}.status-txt span{font-size:1rem;color:var(--muted);margin-top:3px;display:block}
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sg{text-align:center;background:#FAF7F3;border-radius:12px;padding:10px 4px}.sg b{display:block;font-size:1.28rem;font-weight:800;color:var(--o)}.sg span{font-size:.88rem;color:var(--muted);font-weight:600}
+.checkin{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;padding:17px;border-radius:16px;font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,#12A05C,#0D8A4E);color:#fff;box-shadow:0 6px 18px rgba(18,160,92,.28)}
+.checkin.done{background:linear-gradient(135deg,#A8E6C0,#7BC99A);color:#0B7A45;box-shadow:none}
+.sec-title{font-size:.95rem;font-weight:700;color:var(--muted);margin:18px 0 10px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fitem{background:var(--card);border-radius:var(--r16);padding:18px 8px 16px;text-align:center;box-shadow:var(--shadow);min-height:118px}
+.fico{width:54px;height:54px;border-radius:16px;margin:0 auto 10px;display:grid;place-items:center;font-size:1.6rem;color:#fff}
+.fitem b{display:block;font-size:1.08rem;font-weight:800}.fitem span{font-size:.85rem;color:var(--muted);margin-top:3px;display:block}
+.tip-card{margin-top:14px;background:linear-gradient(135deg,#FFF8F0,#FFEFE0);border:1.5px solid #FFD9B0;border-radius:var(--r16);padding:14px 16px;display:flex;gap:12px}
+.tip-card b{font-size:1.08rem;font-weight:800;display:block}.tip-card p{font-size:.98rem;color:#8B5E34;margin-top:4px;line-height:1.55}
+.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:rgba(255,255,255,.94);display:flex;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:50}
+.tab{flex:1;text-align:center;padding:8px 0;color:#A8A29E;font-size:.82rem;font-weight:700}.tab .ico{font-size:1.5rem;display:block}.tab.on{color:var(--o)}
+.nav{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav .back{width:36px;height:36px;border-radius:10px;background:#F5F0EA;display:grid;place-items:center;font-size:1.1rem;font-weight:700;color:var(--o)}.nav h1{font-size:1.3rem;font-weight:800;flex:1}
+.sub-pad{padding:16px}
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 130px - env(safe-area-inset-bottom))}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:85%;padding:14px 16px;border-radius:18px;font-size:1.12rem;line-height:1.6;word-break:break-word}
+.bubble.ai{background:var(--card);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:var(--shadow)}.bubble.me{background:var(--o);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-quick{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto}
+.chat-quick button{flex-shrink:0;padding:10px 16px;border-radius:999px;background:var(--card);border:1.5px solid #FFD0A8;color:var(--od);font-size:.95rem;font-weight:700;white-space:nowrap}
+.chat-bar{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.chat-bar input{flex:1;padding:14px 16px;border-radius:22px;background:#F5F0EA;font-size:1.1rem;min-width:0}
+.chat-bar .send{width:46px;height:46px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-size:1.15rem;flex-shrink:0}
+.med-progress{background:var(--card);border-radius:var(--r20);padding:18px;box-shadow:var(--shadow);margin-bottom:14px;display:flex;align-items:center;gap:16px}
+.ring{width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--g) 0%,#EDE4DA 0%);display:grid;place-items:center;flex-shrink:0;position:relative}
+.ring::before{content:"";position:absolute;inset:8px;background:var(--card);border-radius:50%}.ring span{position:relative;z-index:1;font-size:1.05rem;font-weight:900;color:var(--g)}
+.med-item{background:var(--card);border-radius:var(--r16);padding:14px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.med-time{width:62px;text-align:center;background:var(--og);color:var(--od);border-radius:12px;padding:10px 4px;font-weight:900;font-size:1.05rem;flex-shrink:0}
+.med-info{flex:1}.med-info b{font-size:1.18rem;font-weight:800;display:block}.med-info span{font-size:.95rem;color:var(--muted)}
+.med-btn{padding:10px 16px;border-radius:999px;font-size:.95rem;font-weight:800;flex-shrink:0;background:var(--gl);color:var(--g)}.med-btn.wait{background:var(--og);color:var(--od)}.med-btn.done{background:#E8F8EF;color:var(--g)}
+.sos-area{text-align:center;padding:20px 0}
+.sos-circle{width:170px;height:170px;border-radius:50%;margin:0 auto 20px;background:linear-gradient(145deg,#FF5B5B,#D92E2E);color:#fff;display:grid;place-items:center;font-size:2.4rem;font-weight:900;box-shadow:0 12px 40px rgba(217,46,46,.4);border:8px solid #fff}
+.sos-btns a,.sos-btns button{display:block;width:100%;padding:18px;border-radius:16px;margin-bottom:12px;font-size:1.2rem;font-weight:800;color:#fff;text-decoration:none;text-align:center}
+.scam-box textarea{width:100%;min-height:120px;padding:14px;border-radius:14px;background:#FAF7F3;border:2px solid var(--line);font-size:1rem;resize:vertical}
+.result-box{margin-top:12px;padding:14px;border-radius:14px;display:none}.result-box.show{display:block}.result-box.risk{background:var(--rl);border:2px solid #F5A0A0}.result-box.safe{background:var(--gl);border:2px solid #A8E6C0}
+.big-btn{display:block;width:100%;padding:18px;border-radius:16px;margin-bottom:10px;font-size:1.18rem;font-weight:800;color:#fff;text-align:center;text-decoration:none}.big-btn:disabled{opacity:.45}
+.w-card{background:linear-gradient(160deg,#2F6FED,#5B8DEF);color:#fff;border-radius:var(--r20);padding:24px 20px;text-align:center;box-shadow:var(--shadow2)}
+.w-card .t{font-size:3.5rem;font-weight:900;margin:8px 0 4px}.w-card .d{font-size:1.3rem;font-weight:700}.w-card .a{margin-top:14px;background:rgba(255,255,255,.18);border-radius:12px;padding:14px;font-size:1.08rem;line-height:1.6}
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);background:rgba(28,25,23,.88);color:#fff;padding:16px 26px;border-radius:14px;z-index:200;font-size:1.12rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:80%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.card{background:var(--card);border-radius:var(--r16);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.muted{color:var(--muted);font-size:1.02rem}
+.install-bar{margin:12px 0 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1C1917,#44403C);color:#fff;display:flex;align-items:center;gap:12px}
+.install-bar .ib-txt{flex:1}.install-bar .ib-txt b{display:block;font-size:1.08rem;font-weight:800}.install-bar .ib-txt span{font-size:.9rem;opacity:.9;margin-top:3px;display:block}
+.install-bar .ib-btn{flex-shrink:0;padding:12px 16px;border-radius:12px;font-size:1rem;font-weight:800;background:var(--o);color:#fff}
+.family-link{display:block;text-align:center;margin-top:14px;padding:14px;font-size:1.05rem;font-weight:700;color:var(--od);text-decoration:none}
 </style>
 </head>
 <body>
 <div class="page on" id="p-home">
   <div class="hero">
-    <div class="hello">优化版本已就绪</div>
-    <div class="hello-sub">对标市面热门软件的UI优化已应用</div>
+    <div class="hero-row"><div><div class="hello" id="greet">早上好</div><div class="hello-sub" id="dateLine">12月9日</div></div><div style="text-align:right;font-size:.8rem;opacity:.85;font-weight:600">银龄智伴</div></div>
+    <div class="clock" id="clock">--:--</div>
+    <div class="weather-pill" id="wPill" onclick="go('weather')">⛅ 点此查看天气</div>
   </div>
   <div class="pad">
     <div class="status-card">
-      <b>请查看 report/对比分析报告.html 了解对比详情</b>
-      <p>完整优化代码已在本地准备，可拉取更新。</p>
+      <div class="status-main"><div class="status-dot ok" id="sDot">💚</div><div class="status-txt"><b id="sTitle">今天还没报平安</b><span id="sSub">点下面按钮，家人就放心了</span></div></div>
+      <div class="status-grid"><div class="sg"><b id="sgMed">0/3</b><span>已吃药</span></div><div class="sg"><b id="sgChat">0</b><span>聊天次数</span></div><div class="sg"><b id="sgSafe">未报</b><span>报平安</span></div></div>
+      <button class="checkin" id="checkinBtn" onclick="checkIn()">💚 今日报平安</button>
+    </div>
+    <div class="sec-title">常用功能</div>
+    <div class="fgrid">
+      <button class="fitem" onclick="go('chat')"><div class="fico" style="background:linear-gradient(135deg,#6C8CFF,#4A6BE8)">💬</div><b>陪我聊天</b><span>随时说话</span></button>
+      <button class="fitem" onclick="go('health')"><div class="fico" style="background:linear-gradient(135deg,#12A05C,#0D8A4E)">💊</div><b>吃药提醒</b><span>按时服药</span></button>
+      <button class="fitem" onclick="go('bp')"><div class="fico" style="background:linear-gradient(135deg,#E03E3E,#C53030)">❤️</div><b>量血压</b><span>蓝牙/记录</span></button>
+      <button class="fitem" onclick="go('scam')"><div class="fico" style="background:linear-gradient(135deg,#F08A3C,#E86B1F)">🛡️</div><b>防诈骗</b><span>识别风险</span></button>
+      <button class="fitem" onclick="go('sos')"><div class="fico" style="background:linear-gradient(135deg,#E03E3E,#C53030)">🆘</div><b>紧急求助</b><span>一键呼叫</span></button>
+      <button class="fitem" onclick="go('nearby')"><div class="fico" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED)">📍</div><b>找附近</b><span>药店医院</span></button>
+    </div>
+    <div class="tip-card"><div class="ti">💡</div><div><b id="tipTitle">温馨提示</b><p id="tipBody">按时吃药、每日报平安，家人会更放心。</p></div></div>
+    <div class="install-bar" id="installBar"><div class="ib-txt"><b>安装到手机桌面</b><span>像正式 App 一样打开</span></div><button class="ib-btn" type="button" onclick="doInstall()">立即安装</button></div>
+    <a class="family-link" href="./family.html">家人看护入口 →</a>
+    <a class="family-link" href="./apk/yinling-v4.3.apk" download style="color:var(--muted);font-size:.82rem;margin-top:4px">下载 Android 安装包 (APK)</a>
+  </div>
+</div>
+
+<div class="page" id="p-chat">
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>陪我聊天</h1></div>
+  <div class="chat-wrap">
+    <div class="chat-msgs" id="chatMsgs"><div class="bubble ai">您好呀，我是银龄智伴。想聊什么都可以。</div></div>
+    <div class="chat-quick"><button onclick="quickAsk('我有点孤单')">有点孤单</button><button onclick="quickAsk('怎么防诈骗')">怎么防诈骗</button><button onclick="quickAsk('血压怎么办')">血压怎么办</button></div>
+    <div class="chat-bar"><input id="chatIn" placeholder="说点什么…" onkeydown="if(event.key==='Enter')sendMsg()"><button class="send" onclick="sendMsg()">➤</button></div>
+  </div>
+</div>
+
+<div class="page" id="p-health">
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>吃药提醒</h1></div>
+  <div class="sub-pad">
+    <div class="med-progress"><div class="ring" id="medRing"><span id="medPct">0%</span></div><div><b style="font-size:1.1rem;font-weight:800" id="medTitle">今日服药</b><p class="muted" id="medSub" style="margin-top:4px">还没有记录</p></div></div>
+    <div id="medList"></div>
+    <button class="big-btn" style="background:linear-gradient(135deg,#12A05C,#0D8A4E)" onclick="takeAll()">全部标记为已吃</button>
+  </div>
+</div>
+
+<div class="page" id="p-bp">
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>量血压</h1></div>
+  <div class="sub-pad">
+    <div class="card" style="text-align:center;padding:20px 16px">
+      <div id="bpStatusIco" style="font-size:2.8rem;margin-bottom:8px">🩺</div>
+      <b id="bpStatusTitle" style="font-size:1.2rem;display:block;margin-bottom:6px">还没有连接血压仪</b>
+      <p class="muted" id="bpStatusSub" style="margin-bottom:14px">可先模拟测量；真机蓝牙协议后续接入</p>
+      <div id="bpResultBox" style="display:none;margin:12px 0 16px;padding:16px;border-radius:16px;background:var(--gl)">
+        <div style="font-size:.95rem;color:var(--muted);margin-bottom:4px">本次测量</div>
+        <div style="font-size:2.2rem;font-weight:900;color:var(--g)" id="bpResultVal">--/--</div>
+        <div class="muted" id="bpResultPulse" style="margin-top:4px"></div>
+      </div>
+      <button class="big-btn" style="background:linear-gradient(135deg,#E03E3E,#C53030)" id="bpBleBtn" onclick="bpConnectSim()">📡 连接血压仪（模拟）</button>
+      <button class="big-btn" style="background:linear-gradient(135deg,#12A05C,#0D8A4E)" id="bpMeasureBtn" onclick="bpMeasureSim()" disabled>开始测量（模拟）</button>
+    </div>
+    <div class="card">
+      <b style="font-size:1.08rem;font-weight:800">手动记录</b>
+      <p class="muted" style="margin:8px 0 12px">看血压仪屏幕后直接填写</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input id="bpSys" type="number" inputmode="numeric" placeholder="高压" style="flex:1;padding:14px;border-radius:12px;background:#FAF7F3;border:2px solid var(--line);font-size:1.15rem;font-weight:700;text-align:center">
+        <span style="align-self:center;font-size:1.3rem;font-weight:800">/</span>
+        <input id="bpDia" type="number" inputmode="numeric" placeholder="低压" style="flex:1;padding:14px;border-radius:12px;background:#FAF7F3;border:2px solid var(--line);font-size:1.15rem;font-weight:700;text-align:center">
+      </div>
+      <input id="bpPulse" type="number" inputmode="numeric" placeholder="脉搏（可选）" style="width:100%;padding:14px;border-radius:12px;background:#FAF7F3;border:2px solid var(--line);font-size:1.05rem;text-align:center;margin-bottom:12px">
+      <button class="big-btn" style="background:linear-gradient(135deg,#E86B1F,#C95612)" onclick="bpSaveManual()">保存血压</button>
+    </div>
+    <div class="card"><b style="font-size:1.08rem;font-weight:800">最近记录</b><div id="bpHistory" style="margin-top:10px"><div class="muted">暂无记录</div></div></div>
+    <p class="muted" style="text-align:center;margin-top:8px">数据会写入本地，家人端可读取</p>
+  </div>
+</div>
+
+<div class="page" id="p-scam">
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>防诈骗助手</h1></div>
+  <div class="sub-pad">
+    <div class="card"><p class="muted" style="margin-bottom:10px">把短信或对方说的话贴进来</p>
+      <div class="scam-box"><textarea id="scamIn" placeholder="例如：您的医保卡异常，请点击链接…"></textarea></div>
+      <button class="big-btn" style="background:linear-gradient(135deg,#E86B1F,#C95612);margin-top:12px" onclick="checkScam()">帮我检查</button>
+      <div class="result-box" id="scamOut"></div>
     </div>
   </div>
 </div>
+
+<div class="page" id="p-sos">
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>紧急求助</h1></div>
+  <div class="sub-pad"><div class="sos-area">
+    <p class="muted" style="margin-bottom:8px">身体不适或遇到危险，马上呼叫</p>
+    <button class="sos-circle" onclick="location.href='tel:120'">120</button>
+    <div class="sos-btns">
+      <a href="tel:120" style="background:linear-gradient(135deg,#FF5B5B,#D92E2E)">拨打 120 急救</a>
+      <a href="tel:110" style="background:linear-gradient(135deg,#2F6FED,#1A56DB)">拨打 110 报警</a>
+      <button onclick="callFamily()" style="background:linear-gradient(135deg,#E86B1F,#C95612)">打电话给家人</button>
+    </div>
+  </div></div>
+</div>
+
+<div class="page" id="p-weather">
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>查天气</h1></div>
+  <div class="sub-pad">
+    <div class="w-card"><div style="font-size:.95rem;opacity:.9" id="wCity">正在定位…</div><div class="t" id="wTemp">--°</div><div class="d" id="wDesc">--</div><div class="a" id="wAdvice">请允许定位后查看</div></div>
+    <button class="big-btn" style="background:var(--b);margin-top:14px" onclick="loadWeather()">重新获取</button>
+  </div>
+</div>
+
+<div class="page" id="p-nearby">
+  <div class="nav"><button class="back" onclick="go('home')">←</button><h1>找附近</h1></div>
+  <div class="sub-pad"><div class="card">
+    <p style="margin-bottom:14px">用您现在的位置打开地图，找附近药店/医院。</p>
+    <button class="big-btn" style="background:linear-gradient(135deg,#12A05C,#0D8A4E)" onclick="openMap('药店')">📍 找附近药店</button>
+    <button class="big-btn" style="background:linear-gradient(135deg,#2F6FED,#1A56DB)" onclick="openMap('医院')">🏥 找附近医院</button>
+    <a class="big-btn" href="tel:120" style="background:linear-gradient(135deg,#FF5B5B,#D92E2E)">紧急情况打 120</a>
+    <p class="muted" id="mapTip" style="margin-top:8px;text-align:center">点按钮后请允许定位</p>
+  </div></div>
+</div>
+
+<div class="tabbar">
+  <button class="tab on" data-p="home" onclick="go('home')"><span class="ico">🏠</span>首页</button>
+  <button class="tab" data-p="chat" onclick="go('chat')"><span class="ico">💬</span>聊天</button>
+  <button class="tab" data-p="health" onclick="go('health')"><span class="ico">💊</span>吃药</button>
+  <button class="tab" data-p="sos" onclick="go('sos')"><span class="ico">🆘</span>求助</button>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
-console.log('UI optimized for market comparison');
+var meds=[{id:'m1',name:'降压药',time:'08:00',dose:'一次1片'},{id:'m2',name:'维生素',time:'12:00',dose:'一次1粒'},{id:'m3',name:'钙片',time:'20:00',dose:'一次1片'}];
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show')},2200)}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function tick(){var d=new Date(),h=d.getHours();$('greet').textContent=h<11?'早上好':(h<14?'中午好':(h<18?'下午好':'晚上好'));$('dateLine').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'.charAt(d.getDay());$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function go(p){document.querySelectorAll('.page').forEach(function(el){el.classList.remove('on')});var page=$('p-'+p);if(page)page.classList.add('on');document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-p')===p)});if(p==='health')renderMeds();if(p==='weather')loadWeather();if(p==='bp')renderBpHistory();if(p==='home')refreshHome();window.scrollTo(0,0)}
+function checkIn(){store('checkin_'+todayKey(),String(Date.now()));toast('已报平安，家人会看到');speak('已报平安');refreshHome()}
+function getMedLog(){try{return JSON.parse(store('medLog')||'{}')}catch(e){return{}}}
+function medDoneCount(){var log=getMedLog()[todayKey()]||{},n=0;meds.forEach(function(m){if(log[m.id+'@'+m.time])n++});return n}
+function renderMeds(){var log=getMedLog()[todayKey()]||{},done=medDoneCount(),pct=Math.round(done/meds.length*100);$('medPct').textContent=pct+'%';$('medRing').style.background='conic-gradient(var(--g) '+pct+'%,#EDE4DA '+pct+'%)';$('medTitle').textContent='今日已服 '+done+' / '+meds.length;$('medSub').textContent=done===meds.length?'今天药都吃完了':'还有 '+(meds.length-done)+' 次待确认';var html='';meds.forEach(function(m){var key=m.id+'@'+m.time,isDone=!!log[key];html+='<div class="med-item"><div class="med-time">'+m.time+'</div><div class="med-info"><b>'+m.name+'</b><span>'+m.dose+'</span></div>';html+=isDone?'<span class="med-btn done">已吃</span>':'<button class="med-btn wait" onclick="takeOne(\''+key+'\')">确认已吃</button>';html+='</div>'});$('medList').innerHTML=html}
+function takeOne(key){var all=getMedLog(),day=all[todayKey()]||{};day[key]=Date.now();all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('已记录');speak('已记录吃药');renderMeds();refreshHome()}
+function takeAll(){var all=getMedLog(),day=all[todayKey()]||{};meds.forEach(function(m){day[m.id+'@'+m.time]=Date.now()});all[todayKey()]=day;store('medLog',JSON.stringify(all));toast('全部已标记');speak('今天的药都吃完了');renderMeds();refreshHome()}
+var replies=[{k:['吃','饭'],a:'清淡一些最好，多喝热水。'},{k:['孤单','寂寞'],a:'我在这里陪着您，也可以给家人打电话。'},{k:['骗','诈骗'],a:'要转账或要验证码，先打电话给家人。'},{k:['药','吃药'],a:'按时吃药很重要，可在吃药提醒里查看。'},{k:['血压'],a:'可以在「量血压」里记录，也可以模拟连接血压仪。'},{k:['好','谢谢'],a:'您今天也很棒，有需要随时叫我。'}];
+function replyOf(t){for(var i=0;i<replies.length;i++){for(var j=0;j<replies[i].k.length;j++){if(t.indexOf(replies[i].k[j])>=0)return replies[i].a}}return '我听到了，您慢慢说。'}
+function quickAsk(t){$('chatIn').value=t;sendMsg()}
+function sendMsg(){var t=($('chatIn').value||'').trim();if(!t)return;var box=$('chatMsgs');box.innerHTML+='<div class="bubble me">'+t.replace(/</g,'&lt;')+'</div>';$('chatIn').value='';var n=+(store('chatCount_'+todayKey())||0)+1;store('chatCount_'+todayKey(),String(n));var ans=replyOf(t);setTimeout(function(){box.innerHTML+='<div class="bubble ai">'+ans+'</div>';box.scrollTop=box.scrollHeight;speak(ans)},450);box.scrollTop=box.scrollHeight}
+function checkScam(){var t=($('scamIn').value||'').trim(),box=$('scamOut');box.className='result-box show';if(!t){box.className='result-box show risk';box.innerHTML='<b style="color:var(--r)">请先贴上内容</b>';return}var bad=['转账','验证码','点击链接','公检法','冻结','中奖','医保卡异常','汇款'];var hits=bad.filter(function(w){return t.indexOf(w)>=0});if(hits.length){box.className='result-box show risk';box.innerHTML='<b style="color:var(--r)">可能有风险</b><p>检测到：'+hits.join('、')+'。请先打电话给家人确认。</p>';speak('可能有风险')}else{box.className='result-box show safe';box.innerHTML='<b style="color:var(--g)">暂未发现明显诈骗词</b><p>仍建议提高警惕。</p>'}}
+function callFamily(){var p=store('familyPhone');if(p)location.href='tel:'+p;else{var n=prompt('请输入家人电话');if(n&&n.replace(/\s/g,'').length>=7){store('familyPhone',n.replace(/\s/g,''));location.href='tel:'+n}else toast('请先设置家人电话')}}
+function openMap(keyword){var tip=$('mapTip');tip.textContent='正在获取位置…';if(!navigator.geolocation){tip.textContent='不支持定位';return}navigator.geolocation.getCurrentPosition(function(pos){tip.textContent='已打开「'+keyword+'」';location.href='https://uri.amap.com/search?keyword='+encodeURIComponent(keyword)+'&coordinate='+pos.coords.longitude+','+pos.coords.latitude+'&callnative=1'},function(err){var m=err&&err.code===1?'请允许定位':'定位失败';tip.textContent=m;toast(m)},{enableHighAccuracy:true,timeout:12000})}
+function loadWeather(){$('wCity').textContent='正在定位…';if(!navigator.geolocation){$('wAdvice').textContent='无法定位';return}navigator.geolocation.getCurrentPosition(function(pos){fetch('https://api.open-meteo.com/v1/forecast?latitude='+pos.coords.latitude+'&longitude='+pos.coords.longitude+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1').then(function(r){return r.json()}).then(function(d){var t=Math.round(d.current.temperature_2m),code=d.current.weather_code;var desc=code===0?'晴朗':(code<=3?'多云':(code<=67?'有雨':'天气一般'));var max=d.daily?Math.round(d.daily.temperature_2m_max[0]):t;var min=d.daily?Math.round(d.daily.temperature_2m_min[0]):t;$('wTemp').textContent=t+'°';$('wDesc').textContent=desc;$('wCity').textContent='您所在的位置';$('wAdvice').textContent='最高'+max+'° / 最低'+min+'°。'+(t<=10?'较冷，注意保暖。':(t>=30?'较热，注意防暑。':'气温适宜。'));$('wPill').textContent=(code===0?'☀️ ':code<=3?'⛅ ':'🌧️ ')+t+'° '+desc}).catch(function(){$('wCity').textContent='获取失败'})},function(){$('wCity').textContent='定位失败'})}
+function bpStatusOf(h,l){if(h>=140||l>=90)return'偏高';if(h<90||l<60)return'偏低';return'正常'}
+function getBpList(){try{return JSON.parse(store('bp')||'[]')}catch(e){return[]}}
+function saveBpRecord(h,l,pulse,source){h=+h;l=+l;pulse=pulse?+pulse:0;if(!(h>=60&&h<=250&&l>=40&&l<=150)){toast('请填写合理的高压和低压');return false}var st=bpStatusOf(h,l);var d=new Date();var rec={h:h,l:l,pulse:pulse||'',status:st,source:source||'manual',ts:Date.now(),date:(d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};var list=getBpList();list.unshift(rec);if(list.length>30)list=list.slice(0,30);store('bp',JSON.stringify(list));try{var feed=JSON.parse(store('careFeed')||'[]');feed.unshift({t:'bp',h:h,l:l,status:st,ts:rec.ts});store('careFeed',JSON.stringify(feed.slice(0,40)))}catch(e){}toast('已保存 '+h+'/'+l+'（'+st+'）');speak('血压已记录，高压'+h+'，低压'+l+'，'+st);renderBpHistory();return true}
+function renderBpHistory(){var box=$('bpHistory');if(!box)return;var list=getBpList();if(!list.length){box.innerHTML='<div class="muted">暂无记录</div>';return}box.innerHTML=list.slice(0,8).map(function(x){var color=x.status==='偏高'?'var(--r)':(x.status==='偏低'?'var(--b)':'var(--g)');return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><span class="muted">'+(x.date||'')+'</span><span style="font-weight:800">'+x.h+'/'+x.l+' <span style="color:'+color+';font-size:.9rem">'+x.status+'</span></span></div>'}).join('')}
+var bpConnected=false;
+function bpConnectSim(){var btn=$('bpBleBtn');btn.disabled=true;btn.textContent='正在搜索…';$('bpStatusIco').textContent='📡';$('bpStatusTitle').textContent='正在搜索血压仪…';$('bpStatusSub').textContent='模拟模式：约 2 秒后连接成功';setTimeout(function(){bpConnected=true;btn.textContent='✓ 已连接（模拟设备）';$('bpStatusIco').textContent='✅';$('bpStatusTitle').textContent='血压仪已连接';$('bpStatusSub').textContent='请佩戴袖带，然后点「开始测量」';$('bpMeasureBtn').disabled=false;toast('模拟血压仪已连接');speak('血压仪已连接，可以开始测量')},1800)}
+function bpMeasureSim(){if(!bpConnected){toast('请先连接血压仪');return}var btn=$('bpMeasureBtn');btn.disabled=true;btn.textContent='测量中…';$('bpStatusTitle').textContent='正在测量…';$('bpStatusSub').textContent='请保持安静';speak('正在测量，请保持安静');setTimeout(function(){var h=118+Math.floor(Math.random()*28);var l=72+Math.floor(Math.random()*18);var p=68+Math.floor(Math.random()*20);$('bpResultBox').style.display='block';$('bpResultVal').textContent=h+'/'+l;$('bpResultPulse').textContent='脉搏 '+p+' 次/分 · '+bpStatusOf(h,l);saveBpRecord(h,l,p,'ble-sim');btn.disabled=false;btn.textContent='再测一次（模拟）';$('bpStatusTitle').textContent='测量完成';$('bpStatusSub').textContent='数据已保存，家人端可看到'},2200)}
+function bpSaveManual(){var h=$('bpSys').value,l=$('bpDia').value,p=$('bpPulse').value;if(saveBpRecord(h,l,p,'manual')){$('bpSys').value='';$('bpDia').value='';$('bpPulse').value=''}}
+function refreshHome(){var checked=!!store('checkin_'+todayKey());var done=medDoneCount();var chats=+(store('chatCount_'+todayKey())||0);$('sgMed').textContent=done+'/'+meds.length;$('sgChat').textContent=chats;$('sgSafe').textContent=checked?'已报':'未报';if(checked){$('sDot').textContent='💚';$('sDot').className='status-dot ok';$('sTitle').textContent='今日已报平安';$('sSub').textContent='家人已经看到';var btn=$('checkinBtn');btn.classList.add('done');btn.textContent='✓ 今日已报平安'}else{$('sDot').textContent='💛';$('sDot').className='status-dot warn';$('sTitle').textContent='今天还没报平安';$('sSub').textContent='点下面按钮，家人就放心了';var btn=$('checkinBtn');btn.classList.remove('done');btn.textContent='💚 今日报平安'}}
+var deferredPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e});
+function doInstall(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(r){deferredPrompt=null;if(r.outcome==='accepted')toast('安装成功')})}else{toast(/iphone|ipad/i.test(navigator.userAgent)?'请点分享 → 添加到主屏幕':'请用浏览器安装或下载 APK')}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){})}
+(function(){tick();setInterval(tick,1000);refreshHome()})();
 </script>
 </body>
 </html>
