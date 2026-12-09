@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>银龄智伴 · 家人看护</title>
 <meta name="theme-color" content="#FF8A3D">
 <style>
-:root{--orange:#FF8A3D;--orange-d:#E05A0C;--orange-soft:#FFF1E6;--bg:#F5F2EE;--card:#fff;--text:#1C1917;--muted:#78716C;--line:#EDE4DA;--g:#12A05C;--r:#E03E3E}
+:root{--orange:#FF8A3D;--orange-d:#E05A0C;--bg:#F5F2EE;--card:#fff;--text:#1C1917;--muted:#78716C;--line:#EDE4DA;--g:#12A05C;--r:#E03E3E}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;min-height:100vh;font-size:18px;line-height:1.55}
 .login{padding:calc(40px + env(safe-area-inset-top)) 24px 40px;text-align:center}
@@ -16,33 +16,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .login-card{background:var(--card);border-radius:20px;padding:24px 20px;text-align:left;box-shadow:0 4px 20px rgba(0,0,0,.06)}
 .login-card h2{font-size:1.2rem;font-weight:800;margin-bottom:8px}
 .login-card .desc{font-size:.95rem;color:var(--muted);margin-bottom:16px;line-height:1.5}
-.code-input{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);font-size:1.2rem;font-weight:700;text-align:center;margin-bottom:12px;letter-spacing:2px}
+.code-input{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);font-size:1.2rem;font-weight:700;text-align:center;margin-bottom:12px}
 .btn-main{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(135deg,#FF8A3D,#E05A0C);color:#fff;font-size:1.1rem;font-weight:800;margin-bottom:10px}
 .btn-sub{width:100%;padding:14px;border:0;border-radius:14px;background:#F5F0EA;color:var(--orange-d);font-size:1rem;font-weight:700}
 .login-foot{margin-top:24px;color:var(--muted);font-size:.95rem}
 .login-foot a{color:var(--orange-d);font-weight:700;text-decoration:none}
-.main{display:none}
-.main.on{display:block}
+.main{display:none}.main.on{display:block}
 .header{background:linear-gradient(155deg,#FF8A3D,#E05A0C);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 24px;border-radius:0 0 24px 24px}
-.header h1{font-size:1.4rem;font-weight:800}
-.header .sub{opacity:.9;margin-top:4px;font-size:.95rem}
-.status-row{margin-top:12px}
-.status-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:.9rem;font-weight:600}
+.header h1{font-size:1.4rem;font-weight:800}.header .sub{opacity:.9;margin-top:4px;font-size:.95rem}
+.status-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:.9rem;font-weight:600;margin-top:12px}
 .status-pill .dot{width:8px;height:8px;border-radius:50%;background:#A8E6C0}
 .content{padding:16px}
 .today-card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.06);margin-bottom:14px}
 .today-title{font-size:.95rem;color:var(--muted);font-weight:700;margin-bottom:8px}
-.today-status{font-size:1.3rem;font-weight:800;margin-bottom:14px}
-.today-status.ok{color:var(--g)}.today-status.warn{color:var(--orange-d)}
+.today-status{font-size:1.3rem;font-weight:800;margin-bottom:14px;color:var(--g)}
+.today-status.warn{color:var(--orange-d)}
 .today-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .today-item{text-align:center;background:#FAF7F3;border-radius:12px;padding:10px 4px}
 .today-item .n{font-size:1.15rem;font-weight:800;color:var(--orange-d)}
 .today-item .l{font-size:.8rem;color:var(--muted);margin-top:2px}
 .card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.06);margin-bottom:14px}
-.card-hd{margin-bottom:12px}
-.card-title{font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:6px}
+.card-title{font-size:1.1rem;font-weight:800;margin-bottom:12px}
 .empty{text-align:center;padding:20px;color:var(--muted)}
-.empty-ico{font-size:2rem;margin-bottom:6px}
 .toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(28,25,23,.9);color:#fff;padding:14px 22px;border-radius:12px;z-index:99;opacity:0;transition:opacity .2s;font-weight:600}
 .toast.show{opacity:1}
 </style>
@@ -54,24 +49,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   <p>银龄智伴 · 一眼看到老人今天好不好</p>
   <div class="login-card">
     <h2>输入家庭码</h2>
-    <p class="desc">老人端开启家人看护后，把家庭码发给您即可连接。演示可直接点下面按钮。</p>
-    <input id="codeInput" class="code-input" type="text" maxlength="8" placeholder="家庭码" autocomplete="off">
+    <p class="desc">演示可直接点下面按钮。同一手机打开时，药单与老人端同步。</p>
+    <input id="codeInput" class="code-input" type="text" maxlength="8" placeholder="家庭码">
     <button class="btn-main" onclick="connectCare()">连接查看</button>
     <button class="btn-sub" onclick="enterDemo()">先看演示效果</button>
   </div>
   <div class="login-foot">您是老人本人？<a href="./index.html">返回老人端</a></div>
 </div>
-
 <div id="mainPage" class="main">
   <div class="header">
-    <h1 id="elderName">家里的老人</h1>
+    <h1>家里的老人</h1>
     <div class="sub">银龄智伴 · 家人看护</div>
-    <div class="status-row"><div class="status-pill"><span class="dot" id="statusDot"></span><span id="statusText">连接中…</span></div></div>
+    <div class="status-pill"><span class="dot"></span><span id="statusText">已连接</span></div>
   </div>
   <div class="content">
     <div class="today-card">
       <div class="today-title">今日概况</div>
-      <div class="today-status ok" id="todayStatus">今日平安</div>
+      <div class="today-status" id="todayStatus">今日平安</div>
       <div class="today-grid">
         <div class="today-item"><div class="n" id="ovCheck">-</div><div class="l">报平安</div></div>
         <div class="today-item"><div class="n" id="ovTaken">-</div><div class="l">已吃药</div></div>
@@ -79,15 +73,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         <div class="today-item"><div class="n" id="ovSos">0</div><div class="l">求助</div></div>
       </div>
     </div>
-
     <div class="card">
-      <div class="card-hd"><div class="card-title"><span class="ico">💊</span>今日吃药</div></div>
-      <div id="medList"><div class="empty"><div class="empty-ico">📋</div>暂无服药记录</div></div>
+      <div class="card-title">💊 今日吃药</div>
+      <div id="medList"><div class="empty">暂无服药记录</div></div>
     </div>
-
     <div class="card">
-      <div class="card-hd"><div class="card-title"><span class="ico">✏️</span>药品管理（可改）</div></div>
-      <p style="color:#78716C;font-size:.95rem;line-height:1.5;margin:0 0 12px">在此增删药名和时间。与老人使用同一手机时，老人端会直接同步；也可让老人在吃药页自己添加。</p>
+      <div class="card-title">✏️ 药品管理（家属可改）</div>
+      <p style="color:#78716C;font-size:.95rem;line-height:1.5;margin:0 0 12px">增删药名与时间后，老人端（同一手机）打开「吃药提醒」即可看到。</p>
       <div id="famMedList"></div>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid #EDE4DA">
         <input id="fmName" type="text" placeholder="药名，如：降压药" maxlength="20" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid #EDE4DA;font-size:1.05rem;margin-bottom:8px;background:#FAF7F3;box-sizing:border-box">
@@ -98,15 +90,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         <button type="button" class="btn-main" onclick="famAddMed()" style="margin:0">添加药品到老人药单</button>
       </div>
     </div>
-
     <div class="card">
-      <div class="card-hd"><div class="card-title"><span class="ico">❤️</span>最近血压</div></div>
-      <div id="bpList"><div class="empty"><div class="empty-ico">📈</div>暂无血压记录</div></div>
+      <div class="card-title">❤️ 最近血压</div>
+      <div id="bpList"><div class="empty">暂无血压记录</div></div>
     </div>
-
     <div style="text-align:center;padding:16px;color:var(--muted);font-size:.9rem">
       <a href="./index.html" style="color:var(--orange-d);font-weight:700;text-decoration:none">打开老人端</a>
-      · <button type="button" onclick="logout()" style="border:0;background:none;color:var(--muted);font-weight:600;font-size:.9rem">退出看护</button>
+      · <button type="button" onclick="logout()" style="border:0;background:none;color:var(--muted);font-weight:600">退出看护</button>
     </div>
   </div>
 </div>
@@ -115,36 +105,32 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 function $(id){return document.getElementById(id)}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2000)}
 function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function showMain(){try{renderFamMeds()}catch(e){}$('loginPage').style.display='none';$('mainPage').classList.add('on');refreshFromLocal()}
+function showMain(){$('loginPage').style.display='none';$('mainPage').classList.add('on');refreshFromLocal();renderFamMeds()}
 function logout(){$('mainPage').classList.remove('on');$('loginPage').style.display='block'}
-function setStatus(online,text){$('statusText').textContent=text||(online?'已连接':'未连接')}
-function connectCare(){var code=($('codeInput').value||'').trim().toUpperCase();if(!code){toast('请输入家庭码');return}localStorage.setItem('careCode',code);setStatus(true,'已连接 '+code);showMain();toast('已连接')}
-function enterDemo(){setStatus(true,'演示模式');showMain();renderDemoData();toast('已进入演示模式')}
-function renderDemoData(){$('ovCheck').textContent='已报';$('ovTaken').textContent='2/3';$('ovBp').textContent='128/82';$('todayStatus').textContent='今日平安';$('todayStatus').className='today-status ok';$('medList').innerHTML='<div style="padding:8px 0"><b>08:00 降压药</b> · 已吃</div><div style="padding:8px 0"><b>12:00 维生素</b> · 已吃</div><div style="padding:8px 0;color:#78716C"><b>20:00 钙片</b> · 待确认</div>'}
+function connectCare(){var code=($('codeInput').value||'').trim();if(!code){toast('请输入家庭码');return}$('statusText').textContent='已连接 '+code;showMain();toast('已连接')}
+function enterDemo(){$('statusText').textContent='演示模式';showMain();toast('已进入演示')}
+function famGetMeds(){try{var list=JSON.parse(localStorage.getItem('medsConfig')||'null');if(Array.isArray(list)&&list.length)return list}catch(e){}return[{id:'m1',name:'降压药',time:'08:00',dose:'一次1片'},{id:'m2',name:'维生素',time:'12:00',dose:'一次1粒'},{id:'m3',name:'钙片',time:'20:00',dose:'一次1片'}]}
+function famSetMeds(list){localStorage.setItem('medsConfig',JSON.stringify(list));try{var feed=JSON.parse(localStorage.getItem('careFeed')||'[]');feed.unshift({t:'meds_update',n:list.length,ts:Date.now()});localStorage.setItem('careFeed',JSON.stringify(feed.slice(0,40)))}catch(e){}renderFamMeds();refreshFromLocal()}
+function renderFamMeds(){var box=$('famMedList');if(!box)return;var list=famGetMeds();if(!list.length){box.innerHTML='<div style="color:#78716C;padding:8px 0">暂无药品</div>';return}box.innerHTML=list.map(function(m){return '<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #F0EBE4"><div style="width:56px;text-align:center;font-weight:800;color:#E05A0C;background:#FFF1E6;border-radius:10px;padding:8px 4px">'+m.time+'</div><div style="flex:1"><b style="font-size:1.08rem">'+m.name+'</b><div style="color:#78716C;font-size:.9rem">'+(m.dose||'')+'</div></div><button type="button" onclick="famDelMed(\''+m.id+'\')" style="padding:8px 12px;border-radius:10px;border:0;background:#FFF0F0;color:#E03E3E;font-weight:700">删除</button></div>'}).join('')}
+function famAddMed(){var name=($('fmName').value||'').trim();var time=$('fmTime').value||'08:00';var dose=($('fmDose').value||'').trim()||'按医嘱';if(!name){toast('请填写药名');return}var list=famGetMeds();if(list.length>=12){toast('最多12种');return}list.push({id:'m_'+Date.now(),name:name,time:time,dose:dose});list.sort(function(a,b){return (a.time||'').localeCompare(b.time||'')});famSetMeds(list);$('fmName').value='';$('fmDose').value='';toast('已添加到药单')}
+function famDelMed(id){if(!confirm('确定删除这种药吗？'))return;famSetMeds(famGetMeds().filter(function(x){return x.id!==id}));toast('已删除')}
 function refreshFromLocal(){
   try{
     var checked=!!localStorage.getItem('checkin_'+todayKey());
     $('ovCheck').textContent=checked?'已报':'未报';
-    var meds=famGetMeds();var log={};try{log=JSON.parse(localStorage.getItem('medLog')||'{}')[todayKey()]||{}}catch(e){}
+    var meds=famGetMeds();var log={};try{log=(JSON.parse(localStorage.getItem('medLog')||'{}')[todayKey()]||{})}catch(e){}
     var done=0;meds.forEach(function(m){if(log[m.id+'@'+m.time])done++});
     $('ovTaken').textContent=done+'/'+meds.length;
     var bp=[];try{bp=JSON.parse(localStorage.getItem('bp')||'[]')}catch(e){}
-    if(bp.length)$('ovBp').textContent=bp[0].h+'/'+bp[0].l;else $('ovBp').textContent='-';
+    $('ovBp').textContent=bp.length?(bp[0].h+'/'+bp[0].l):'-';
     $('todayStatus').textContent=checked?'今日平安':'今日尚未报平安';
-    $('todayStatus').className='today-status '+(checked?'ok':'warn');
-    // med taken list
+    $('todayStatus').className='today-status'+(checked?'':' warn');
     var html='';meds.forEach(function(m){var ok=!!log[m.id+'@'+m.time];html+='<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F0EBE4"><span><b>'+m.time+' '+m.name+'</b></span><span style="color:'+(ok?'#12A05C':'#78716C')+';font-weight:700">'+(ok?'已吃':'待确认')+'</span></div>'});
     $('medList').innerHTML=html||'<div class="empty">暂无药品</div>';
-    // bp
-    if(bp.length){$('bpList').innerHTML=bp.slice(0,5).map(function(x){return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F0EBE4"><span>'+(x.date||'')+'</span><b>'+x.h+'/'+x.l+' '+(x.status||'')+'</b></div>'}).join('')}else $('bpList').innerHTML='<div class="empty"><div class="empty-ico">📈</div>暂无血压记录</div>';
+    if(bp.length)$('bpList').innerHTML=bp.slice(0,5).map(function(x){return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F0EBE4"><span>'+(x.date||'')+'</span><b>'+x.h+'/'+x.l+'</b></div>'}).join('');
+    else $('bpList').innerHTML='<div class="empty">暂无血压记录</div>';
   }catch(e){}
-  renderFamMeds();
 }
-function famGetMeds(){try{var list=JSON.parse(localStorage.getItem('medsConfig')||'null');if(Array.isArray(list)&&list.length)return list}catch(e){}return[{id:'m1',name:'降压药',time:'08:00',dose:'一次1片'},{id:'m2',name:'维生素',time:'12:00',dose:'一次1粒'},{id:'m3',name:'钙片',time:'20:00',dose:'一次1片'}]}
-function famSetMeds(list){localStorage.setItem('medsConfig',JSON.stringify(list));try{var feed=JSON.parse(localStorage.getItem('careFeed')||'[]');feed.unshift({t:'meds_update',n:list.length,ts:Date.now()});localStorage.setItem('careFeed',JSON.stringify(feed.slice(0,40)})}catch(e){}renderFamMeds();refreshFromLocal()}
-function renderFamMeds(){var box=$('famMedList');if(!box)return;var list=famGetMeds();if(!list.length){box.innerHTML='<div style="color:#78716C;padding:8px 0">暂无药品</div>';return}box.innerHTML=list.map(function(m){return '<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #F0EBE4"><div style="width:56px;text-align:center;font-weight:800;color:#E05A0C;background:#FFF1E6;border-radius:10px;padding:8px 4px;font-size:.95rem">'+m.time+'</div><div style="flex:1"><b style="font-size:1.08rem">'+m.name+'</b><div style="color:#78716C;font-size:.9rem;margin-top:2px">'+(m.dose||'')+'</div></div><button type="button" onclick="famDelMed(\''+m.id+'\')" style="padding:8px 12px;border-radius:10px;border:0;background:#FFF0F0;color:#E03E3E;font-weight:700">删除</button></div>'}).join('')}
-function famAddMed(){var name=($('fmName').value||'').trim();var time=$('fmTime').value||'08:00';var dose=($('fmDose').value||'').trim()||'按医嘱';if(!name){toast('请填写药名');return}var list=famGetMeds();if(list.length>=12){toast('最多12种');return}list.push({id:'m_'+Date.now(),name:name,time:time,dose:dose});list.sort(function(a,b){return (a.time||'').localeCompare(b.time||'')});famSetMeds(list);$('fmName').value='';$('fmDose').value='';toast('已添加到药单')}
-function famDelMed(id){if(!confirm('确定删除这种药吗？'))return;famSetMeds(famGetMeds().filter(function(x){return x.id!==id}));toast('已删除')}
 </script>
 </body>
 </html>
