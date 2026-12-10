@@ -1,17 +1,25 @@
-/* 银龄智伴 · 适老大字体 */
-html{font-size:18px !important}
-body{font-size:22px !important;line-height:1.6 !important}
-button,input,textarea,select{font-size:1.05em !important}
-.hello{font-size:1.85rem !important}
-.clock{font-size:3.2rem !important}
-.nav h1,.sec-title{font-size:1.2rem !important}
-.fitem b{font-size:1.12rem !important}
-.fitem span{font-size:.9rem !important}
-.bubble{font-size:1.15rem !important}
-.big-btn{font-size:1.22rem !important}
-.tab{font-size:.88rem !important}
-.tab .ico{font-size:1.55rem !important}
-.med-info b,.phone-info b{font-size:1.22rem !important}
-.status-txt b{font-size:1.3rem !important}
-.w-temp{font-size:5.2rem !important}
-.w-city{font-size:1.5rem !important}
+/* 银龄智伴 · 适老大字体 v4.2 对标市面热门软件优化 */
+html{font-size:20px !important}
+body{font-size:24px !important;line-height:1.65 !important}
+button,input,textarea,select{font-size:1.1em !important;min-height:56px}
+.hello{font-size:2rem !important}
+.clock{font-size:3.4rem !important}
+.nav h1,.sec-title{font-size:1.35rem !important}
+.fitem b{font-size:1.25rem !important}
+.fitem span{font-size:1rem !important}
+.bubble{font-size:1.2rem !important}
+.big-btn{font-size:1.3rem !important;min-height:60px}
+.tab{font-size:0.95rem !important;font-weight:700}
+.tab .ico{font-size:1.7rem !important}
+.med-info b,.phone-info b{font-size:1.3rem !important}
+.status-txt b{font-size:1.4rem !important}
+.w-temp{font-size:5.5rem !important}
+.w-city{font-size:1.6rem !important}
+/* 更高对比度 */
+:root{--muted:#4A453F !important}
+.muted{color:#4A453F !important;font-weight:600}
+/* SOS 更醒目 */
+.sos-circle{width:170px !important;height:170px !important;font-size:2.6rem !important}
+/* 功能卡片更大触控 */
+.fitem{min-height:130px !important;padding:20px 8px 18px !important}
+.fico{width:62px !important;height:62px !important;font-size:1.8rem !important}
