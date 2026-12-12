@@ -1,25 +1,30 @@
-/* 银龄智伴 · 适老大字体 v4.2 对标市面热门软件优化 */
-html{font-size:20px !important}
-body{font-size:24px !important;line-height:1.65 !important}
-button,input,textarea,select{font-size:1.1em !important;min-height:56px}
-.hello{font-size:2rem !important}
-.clock{font-size:3.4rem !important}
-.nav h1,.sec-title{font-size:1.35rem !important}
-.fitem b{font-size:1.25rem !important}
-.fitem span{font-size:1rem !important}
-.bubble{font-size:1.2rem !important}
-.big-btn{font-size:1.3rem !important;min-height:60px}
-.tab{font-size:0.95rem !important;font-weight:700}
-.tab .ico{font-size:1.7rem !important}
-.med-info b,.phone-info b{font-size:1.3rem !important}
-.status-txt b{font-size:1.4rem !important}
-.w-temp{font-size:5.5rem !important}
-.w-city{font-size:1.6rem !important}
-/* 更高对比度 */
-:root{--muted:#4A453F !important}
-.muted{color:#4A453F !important;font-weight:600}
+/* 银龄智伴 · 适老大字体 v4.3 对标市面热门软件优化 (2026-12-12) */
+html{font-size:22px !important}
+body{font-size:26px !important;line-height:1.7 !important;font-weight:500}
+button,input,textarea,select{font-size:1.15em !important;min-height:60px !important;padding:12px 16px}
+.hello{font-size:2.1rem !important}
+.clock{font-size:3.8rem !important}
+.nav h1,.sec-title{font-size:1.45rem !important}
+.fitem b{font-size:1.35rem !important}
+.fitem span{font-size:1.05rem !important}
+.bubble{font-size:1.25rem !important}
+.big-btn{font-size:1.4rem !important;min-height:68px !important;border-radius:18px}
+.tab{font-size:1.05rem !important;font-weight:700}
+.tab .ico{font-size:1.85rem !important}
+.med-info b,.phone-info b{font-size:1.4rem !important}
+.status-txt b{font-size:1.5rem !important}
+.w-temp{font-size:5.8rem !important}
+.w-city{font-size:1.7rem !important}
+/* 更高对比度 - 符合 WCAG AAA 倾向 */
+:root{--muted:#3A3530 !important;--text:#1A1714 !important}
+.muted{color:#3A3530 !important;font-weight:600}
 /* SOS 更醒目 */
-.sos-circle{width:170px !important;height:170px !important;font-size:2.6rem !important}
-/* 功能卡片更大触控 */
-.fitem{min-height:130px !important;padding:20px 8px 18px !important}
-.fico{width:62px !important;height:62px !important;font-size:1.8rem !important}
+.sos-circle{width:180px !important;height:180px !important;font-size:2.8rem !important;border-width:10px}
+/* 功能卡片更大触控与间距 */
+.fitem{min-height:145px !important;padding:24px 10px 22px !important;border-radius:22px}
+.fico{width:68px !important;height:68px !important;font-size:2rem !important}
+/* 底部导航更高 */
+.tabbar{padding:12px 6px calc(12px + env(safe-area-inset-bottom)) !important}
+/* 状态卡片更突出 */
+.status-card{border-radius:26px !important;padding:22px 18px !important}
+.checkin{min-height:66px !important;font-size:1.35rem !important}
