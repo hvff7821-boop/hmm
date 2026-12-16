@@ -1,49 +1,54 @@
-/* 银龄智伴 · 适老大字体 v4.5 对标市面热门软件进一步优化 (2026-12-15)
+/* 银龄智伴 · 适老大字体 v4.6 进一步优化 (2026-12-16)
    依据：工信部《移动互联网应用适老化通用设计规范》
-   主要文字 ≥18-30pt，触控焦点 ≥60×60dp，对比度 ≥4.5:1 (大字 ≥3:1)，WCAG 2.2 AA/AAA
+   主要文字 ≥30pt，触控焦点 ≥72×72dp，对比度 ≥4.5:1 (大字 ≥3:1)，WCAG 2.2 AA/AAA
    参考：微信关怀模式、支付宝长辈版/关爱版、国家反诈中心/国家反诈AI长者版、华为鸿蒙星盾/亲情守护、高德长辈地图、云闪付关爱版
+   本次：字号再提升、触控区域更大、间距更宽松、对比度更高、SOS更醒目、按压反馈更强
 */
-html{font-size:24px !important}
-body{font-size:29px !important;line-height:1.8 !important;font-weight:500;letter-spacing:0.015em}
-button,input,textarea,select{font-size:1.25em !important;min-height:72px !important;padding:16px 20px;border-radius:18px}
-.hello{font-size:2.4rem !important;font-weight:800}
-.clock{font-size:4.4rem !important;font-weight:200}
-.nav h1,.sec-title{font-size:1.6rem !important;font-weight:800}
-.fitem b{font-size:1.5rem !important}
-.fitem span{font-size:1.2rem !important}
-.bubble{font-size:1.4rem !important;line-height:1.65}
-.big-btn{font-size:1.55rem !important;min-height:76px !important;border-radius:22px;font-weight:800}
-.tab{font-size:1.2rem !important;font-weight:700}
-.tab .ico{font-size:2.1rem !important}
-.med-info b,.phone-info b{font-size:1.55rem !important}
-.status-txt b{font-size:1.7rem !important}
-.w-temp{font-size:6.4rem !important}
-.w-city{font-size:1.9rem !important}
+html{font-size:26px !important}
+body{font-size:32px !important;line-height:1.85 !important;font-weight:500;letter-spacing:0.02em}
+button,input,textarea,select{font-size:1.3em !important;min-height:80px !important;padding:18px 22px;border-radius:20px}
+.hello{font-size:2.6rem !important;font-weight:800}
+.clock{font-size:4.8rem !important;font-weight:200}
+.nav h1,.sec-title{font-size:1.75rem !important;font-weight:800}
+.fitem b{font-size:1.65rem !important}
+.fitem span{font-size:1.3rem !important}
+.bubble{font-size:1.5rem !important;line-height:1.7}
+.big-btn{font-size:1.65rem !important;min-height:84px !important;border-radius:24px;font-weight:800}
+.tab{font-size:1.3rem !important;font-weight:700}
+.tab .ico{font-size:2.3rem !important}
+.med-info b,.phone-info b{font-size:1.65rem !important}
+.status-txt b{font-size:1.85rem !important}
+.w-temp{font-size:7rem !important}
+.w-city{font-size:2.1rem !important}
 /* 更高对比度 - 深色文字，暖色背景友好 */
-:root{--muted:#2A2521 !important;--text:#12100E !important}
-.muted{color:#2A2521 !important;font-weight:600}
+:root{--muted:#1F1B18 !important;--text:#0F0D0C !important}
+.muted{color:#1F1B18 !important;font-weight:600}
 /* SOS 超大醒目 */
-.sos-circle{width:210px !important;height:210px !important;font-size:3.4rem !important;border-width:14px}
+.sos-circle{width:230px !important;height:230px !important;font-size:3.8rem !important;border-width:16px;box-shadow:0 16px 50px rgba(217,46,46,.5) !important}
 /* 功能卡片更大触控与间距，减少误触 */
-.fitem{min-height:170px !important;padding:32px 14px 28px !important;border-radius:26px;gap:10px}
-.fico{width:80px !important;height:80px !important;font-size:2.3rem !important}
+.fitem{min-height:190px !important;padding:36px 16px 32px !important;border-radius:28px;gap:12px}
+.fico{width:90px !important;height:90px !important;font-size:2.5rem !important}
 /* 底部导航更高更易点 */
-.tabbar{padding:16px 8px calc(16px + env(safe-area-inset-bottom)) !important;height:auto}
+.tabbar{padding:18px 10px calc(18px + env(safe-area-inset-bottom)) !important;height:auto}
 /* 状态卡片更突出 */
-.status-card{border-radius:30px !important;padding:28px 22px !important}
-.checkin{min-height:76px !important;font-size:1.5rem !important;font-weight:800}
+.status-card{border-radius:32px !important;padding:32px 24px !important}
+.checkin{min-height:84px !important;font-size:1.65rem !important;font-weight:800}
 /* 额外适老：增加按钮间距、避免密集 */
-.fgrid{gap:18px !important}
-.status-grid{gap:14px !important}
+.fgrid{gap:22px !important}
+.status-grid{gap:16px !important}
 /* 语音相关提示更醒目 */
-.voice-tip{font-size:1.25rem !important;font-weight:700;color:#C53030}
+.voice-tip{font-size:1.35rem !important;font-weight:700;color:#C53030}
 /* 焦点可见性，提升无障碍 */
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 3px solid #E67E22 !important;
-  outline-offset: 3px !important;
+  outline: 4px solid #E67E22 !important;
+  outline-offset: 4px !important;
 }
 /* 更强的按压反馈 */
 button:active, .fitem:active, .big-btn:active, .checkin:active {
-  transform: scale(0.96) !important;
-  transition: transform 0.1s ease;
+  transform: scale(0.94) !important;
+  transition: transform 0.08s ease;
+}
+/* 更好的卡片阴影与层次 */
+.fitem, .status-card, .card {
+  box-shadow: 0 6px 24px rgba(28,25,23,.09) !important;
 }
