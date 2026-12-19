@@ -1,1 +1,89 @@
-PLACEHOLDER_INDEX
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>银龄智伴</title>
+<meta name="theme-color" content="#E67E22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./big-font.css?v=8">
+<style>
+:root{--o:#E67E22;--od:#D35400;--og:#FFF3E8;--g:#12A05C;--gl:#E8F8EF;--r:#E03E3E;--bg:#F4F0EB;--card:#FFFFFF;--text:#1C1917;--muted:#4A453F;--line:#EDE4DA;--shadow:0 4px 18px rgba(28,25,23,.07)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom));font-size:22px;line-height:1.6}
+button,input,textarea{font-family:inherit;border:0;background:none;color:inherit;outline:none}button{cursor:pointer}button:active{transform:scale(.97)}
+.hero{background:linear-gradient(155deg,#E86B1F,#F08A3C 50%,#F5A66A);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 32px;border-radius:0 0 32px 32px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start}
+.hello{font-size:1.85rem;font-weight:800}.hello-sub{font-size:1.05rem;opacity:.9;margin-top:4px}
+.brand{font-size:.82rem;font-weight:700;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:999px}
+.clock{font-size:3.2rem;font-weight:200;margin-top:12px;line-height:1}
+.weather-pill{display:inline-flex;background:rgba(255,255,255,.22);padding:10px 16px;border-radius:999px;font-size:1.05rem;font-weight:700;margin-top:14px}
+.page{display:none}.page.on{display:block}
+.pad{padding:16px}
+.status-card{background:var(--card);border-radius:22px;padding:18px 16px;box-shadow:var(--shadow);margin-top:-20px;position:relative;z-index:2}
+.status-main{display:flex;align-items:center;gap:14px}
+.status-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.55rem;background:var(--gl)}
+.status-ico.warn{background:#FFF6E0}
+.status-txt b{display:block;font-size:1.3rem;font-weight:800}.status-txt span{font-size:1.05rem;color:var(--muted);margin-top:3px;display:block}
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sg{text-align:center;background:#FAF7F3;border-radius:14px;padding:12px 4px}.sg b{display:block;font-size:1.3rem;font-weight:800;color:var(--o)}.sg span{font-size:.9rem;color:var(--muted);font-weight:600}
+.checkin{width:100%;margin-top:14px;padding:18px;border-radius:16px;font-size:1.22rem;font-weight:800;background:linear-gradient(135deg,#12A05C,#0D8A4E);color:#fff}
+.checkin.done{background:linear-gradient(135deg,#A8E6C0,#7BC99A);color:#0B7A45}
+.sec-title{font-size:1rem;font-weight:700;color:var(--muted);margin:20px 0 12px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fitem{background:var(--card);border-radius:20px;padding:18px 6px 16px;text-align:center;box-shadow:var(--shadow);min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fico{width:56px;height:56px;border-radius:18px;margin:0 auto 10px;display:grid;place-items:center;font-size:1.65rem;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);position:relative}
+.fico::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.28),transparent 50%);pointer-events:none}
+.fitem b{display:block;font-size:1.12rem;font-weight:800}.fitem span{font-size:.9rem;color:var(--muted);margin-top:3px;display:block}
+.tip-card{margin-top:16px;background:linear-gradient(135deg,#FFF8F0,#FFEFE0);border:1.5px solid #FFD9B0;border-radius:18px;padding:14px 16px;display:flex;gap:12px}
+.tip-card b{font-size:1.1rem;font-weight:800;display:block}.tip-card p{font-size:1rem;color:#8B5E34;margin-top:4px}
+.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);display:flex;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:50}
+.tab{flex:1;text-align:center;padding:6px 0 4px;color:#A8A29E;font-size:.88rem;font-weight:700;position:relative}.tab .ico{font-size:1.55rem;display:block}.tab.on{color:var(--o)}.tab.on::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:99px;background:var(--o)}
+.nav{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav .back{width:40px;height:40px;border-radius:12px;background:#F5F0EA;display:grid;place-items:center;font-weight:700;color:var(--o)}.nav h1{font-size:1.35rem;font-weight:800;flex:1}
+.sub-pad{padding:16px}
+.big-btn{display:block;width:100%;padding:18px;border-radius:16px;margin-bottom:10px;font-size:1.22rem;font-weight:800;color:#fff;text-align:center;text-decoration:none}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.muted{color:var(--muted);font-size:1.05rem}
+.family-link{display:block;text-align:center;margin-top:16px;padding:14px;font-size:1.1rem;font-weight:700;color:var(--od);text-decoration:none}
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(28,25,23,.9);color:#fff;padding:16px 26px;border-radius:14px;z-index:200;font-size:1.15rem;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="page on" id="p-home">
+  <div class="hero">
+    <div class="hero-top"><div><div class="hello" id="greet">早上好</div><div class="hello-sub" id="dateLine">12月19日</div></div><div class="brand">银龄智伴</div></div>
+    <div class="clock" id="clock">--:--</div>
+    <div class="weather-pill" id="wPill" onclick="go('weather')">⛅ 点此查看本地天气</div>
+  </div>
+  <div class="pad">
+    <div class="status-card">
+      <div class="status-main"><div class="status-ico" id="sDot">💚</div><div class="status-txt"><b id="sTitle">今天还没报平安</b><span id="sSub">点下面按钮，家人就放心了</span></div></div>
+      <div class="status-grid"><div class="sg"><b id="sgMed">0/3</b><span>已吃药</span></div><div class="sg"><b id="sgChat">0</b><span>聊天</span></div><div class="sg"><b id="sgSafe">未报</b><span>报平安</span></div></div>
+      <button class="checkin" id="checkinBtn" onclick="checkIn()">💚 今日报平安</button>
+    </div>
+    <div class="sec-title">常用功能</div>
+    <div class="fgrid">
+      <button class="fitem" onclick="go('chat')"><div class="fico" style="background:linear-gradient(145deg,#7B9BFF,#4A6BE8)">💬</div><b>陪我聊天</b><span>可语音</span></button>
+      <button class="fitem" onclick="go('health')"><div class="fico" style="background:linear-gradient(145deg,#2ECF7A,#12A05C)">💊</div><b>吃药提醒</b><span>可自定义</span></button>
+      <button class="fitem" onclick="go('bp')"><div class="fico" style="background:linear-gradient(145deg,#FF6B6B,#E03E3E)">❤️</div><b>量血压</b><span>记录</span></button>
+      <button class="fitem" onclick="go('weather')"><div class="fico" style="background:linear-gradient(145deg,#5B9BFF,#2F6FED)">🌤️</div><b>查天气</b><span>本地</span></button>
+      <button class="fitem" onclick="go('sos')"><div class="fico" style="background:linear-gradient(145deg,#FF5B5B,#C53030)">🆘</div><b>紧急求助</b><span>多人电话</span></button>
+      <button class="fitem" onclick="go('scam')"><div class="fico" style="background:linear-gradient(145deg,#FF8A65,#E05A0C)">🛡️</div><b>防诈骗</b><span>短信电话</span></button>
+      <button class="fitem" onclick="go('nearby')"><div class="fico" style="background:linear-gradient(145deg,#A78BFA,#7C3AED)">📍</div><b>找附近</b><span>药店医院</span></button>
+    </div>
+    <div class="tip-card"><div>💡</div><div><b>温馨提示</b><p>收到可疑短信，可打开「防诈骗」粘贴检测。</p></div></div>
+    <a class="family-link" href="./family.html">家人看护入口 →</a>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById('p-'+page)?.classList.add('on');}
+function checkIn(){const btn=document.getElementById('checkinBtn');btn.classList.add('done');btn.textContent='✅ 已报平安';document.getElementById('sTitle').textContent='今天已报平安';document.getElementById('sgSafe').textContent='已报';showToast('已报平安，家人放心了');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');const h=now.getHours();document.getElementById('greet').textContent=h<12?'早上好':h<18?'下午好':'晚上好';}
+setInterval(updateClock,1000);updateClock();
+</script>
+</body>
+</html>
