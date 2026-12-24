@@ -1,63 +1,51 @@
-/* 银龄智伴 · 适老大字体 v5.1 进一步优化 (2026-12-23)
+/* 银龄智伴 · 适老大字体 v5.2 进一步优化 (2026-12-24)
    依据：工信部《移动互联网应用适老化通用设计规范》（主要文字≥30pt）、GB/T 47523-2026、WCAG 2.2 AA/AAA
-   参考2026市面：微信关怀模式、支付宝长辈版/温暖守护、国家反诈中心 + 国家反诈AI长者版、华为鸿蒙星盾AI防诈+亲情守护（AI换脸检测约92%）、高德长辈地图、云闪付关爱版、系统级简易模式、手机厂商AI反诈（小米/红米等）
-   本次：字号再微调、触控区域更大、SOS更醒目、对比度更高、焦点/按压反馈强化、暖橙主题保持、风险进度条优化、增加高对比辅助、家属端适配
+   参考市面：微信关怀模式、支付宝长辈版/温暖守护、国家反诈中心 + 国家反诈AI长者版（大字体、极简操作界面）、华为鸿蒙星盾AI防诈+亲情守护、高德长辈地图、云闪付关爱版等
+   本次：首页改双列大卡片布局、SOS 跨列超醒目、字号与触控再强化、对比度提升、更强视觉层次与操作反馈
 */
-html{font-size:36px !important}
-body{font-size:42px !important;line-height:2.1 !important;font-weight:540;letter-spacing:0.04em}
-button,input,textarea,select{font-size:1.55em !important;min-height:120px !important;padding:28px 36px;border-radius:30px}
-.hello{font-size:3.6rem !important;font-weight:800}
-.clock{font-size:6.8rem !important;font-weight:200}
-.nav h1,.sec-title{font-size:2.3rem !important;font-weight:800}
-.fitem b{font-size:2.15rem !important}
-.fitem span{font-size:1.6rem !important}
-.bubble{font-size:1.8rem !important;line-height:1.95}
-.big-btn{font-size:2.15rem !important;min-height:130px !important;border-radius:34px;font-weight:800}
-.tab{font-size:1.65rem !important;font-weight:700}
-.tab .ico{font-size:3.2rem !important}
-.med-info b,.phone-info b{font-size:2.15rem !important}
-.status-txt b{font-size:2.4rem !important}
-.w-temp{font-size:9.5rem !important}
-.w-city{font-size:2.7rem !important}
-:root{--muted:#050403 !important;--text:#010100 !important;--o:#E67E22 !important;--od:#B45309 !important}
-.muted{color:#050403 !important;font-weight:700}
+html{font-size:38px !important}
+body{font-size:44px !important;line-height:2.15 !important;font-weight:550;letter-spacing:0.035em}
+button,input,textarea,select{font-size:1.6em !important;min-height:130px !important;padding:32px 40px;border-radius:32px}
+.hello{font-size:3.8rem !important;font-weight:800}
+.clock{font-size:7.2rem !important;font-weight:200}
+.nav h1,.sec-title{font-size:2.5rem !important;font-weight:800}
+.fitem b{font-size:2.3rem !important}
+.fitem span{font-size:1.7rem !important}
+.big-btn{font-size:2.3rem !important;min-height:140px !important;border-radius:36px;font-weight:800}
+.tab{font-size:1.75rem !important;font-weight:700}
+.tab .ico{font-size:3.4rem !important}
+.status-txt b{font-size:2.6rem !important}
+.w-temp{font-size:10rem !important}
+:root{--muted:#040302 !important;--text:#010100 !important;--o:#E67E22 !important;--od:#B45309 !important}
+.muted{color:#040302 !important;font-weight:700}
 /* SOS 超大醒目 */
-.sos-circle{width:340px !important;height:340px !important;font-size:6rem !important;border-width:26px;box-shadow:0 36px 100px rgba(217,46,46,.8) !important}
+.sos-circle,.sos-special{min-height:160px !important}
+.sos-special b{font-size:2.8rem !important}
 /* 功能卡片更大触控与间距 */
-.fitem{min-height:290px !important;padding:60px 30px 54px !important;border-radius:40px;gap:22px}
-.fico{width:140px !important;height:140px !important;font-size:3.8rem !important}
+.fitem{min-height:220px !important;padding:40px 20px 36px !important;border-radius:36px}
+.fico{width:110px !important;height:110px !important;font-size:3.4rem !important}
 /* 底部导航更高 */
-.tabbar{padding:36px 20px calc(36px + env(safe-area-inset-bottom)) !important;height:auto}
+.tabbar{padding:28px 12px calc(28px + env(safe-area-inset-bottom)) !important}
 /* 状态卡片 */
-.status-card{border-radius:44px !important;padding:52px 40px !important}
-.checkin{min-height:130px !important;font-size:2.15rem !important;font-weight:800}
+.status-card{border-radius:40px !important;padding:40px 28px !important}
+.checkin{min-height:100px !important;font-size:2.3rem !important;font-weight:800}
 /* 间距加大，减少误触 */
-.fgrid{gap:40px !important}
-.status-grid{gap:32px !important}
-/* 语音提示更醒目 */
-.voice-tip{font-size:1.8rem !important;font-weight:800;color:#991B1B}
+.fgrid{gap:24px !important}
+.status-grid{gap:16px !important}
 /* 焦点可见性强化 */
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 10px solid #E67E22 !important;
-  outline-offset: 12px !important;
+  outline: 12px solid #E67E22 !important;
+  outline-offset: 8px !important;
 }
 /* 更强按压反馈 */
 button:active, .fitem:active, .big-btn:active, .checkin:active {
-  transform: scale(0.84) !important;
-  transition: transform 0.05s ease;
+  transform: scale(0.92) !important;
+  transition: transform 0.08s ease;
 }
 /* 卡片阴影增强层次 */
 .fitem, .status-card, .card {
-  box-shadow: 0 16px 46px rgba(28,25,23,.18) !important;
+  box-shadow: 0 14px 40px rgba(28,25,23,.16) !important;
 }
-/* 风险等级提示优化 + 进度条 */
-.scam-result .lv{font-size:2.1rem !important;font-weight:800}
-.risk-bar{height:32px;border-radius:16px;background:#EDE4DA;overflow:hidden;margin:14px 0}
-.risk-bar > span{display:block;height:100%;border-radius:16px;background:linear-gradient(90deg,#12A05C,#E67E22,#E03E3E);transition:width .5s}
-/* 家属端适配（大字高对比） */
-.login h1,.header h1{font-size:2rem !important}
-.today-status{font-size:1.7rem !important}
-.card-title{font-size:1.4rem !important}
 /* 高对比辅助类（可按需切换） */
 .high-contrast{--bg:#000;--card:#111;--text:#FFF;--muted:#EEE;background:#000 !important;color:#FFF !important}
-.high-contrast .fitem,.high-contrast .status-card,.high-contrast .card{background:#222 !important;border:2px solid #FFF}
+.high-contrast .fitem,.high-contrast .status-card,.high-contrast .card{background:#222 !important;border:3px solid #FFF}
