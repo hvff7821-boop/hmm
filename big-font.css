@@ -1,50 +1,50 @@
-/* 银龄智伴 · 适老大字体 v5.2 进一步优化 (2026-12-24)
+/* 银龄智伴 · 适老大字体 v5.3 进一步优化 (2026-12-25)
    依据：工信部《移动互联网应用适老化通用设计规范》（主要文字≥30pt）、GB/T 47523-2026、WCAG 2.2 AA/AAA
    参考市面：微信关怀模式、支付宝长辈版/温暖守护、国家反诈中心 + 国家反诈AI长者版（大字体、极简操作界面）、华为鸿蒙星盾AI防诈+亲情守护、高德长辈地图、云闪付关爱版等
-   本次：首页改双列大卡片布局、SOS 跨列超醒目、字号与触控再强化、对比度提升、更强视觉层次与操作反馈
+   本次：SOS 超大醒目再强化、触控与间距优化、对比度与焦点提升、视觉层次增强
 */
-html{font-size:38px !important}
-body{font-size:44px !important;line-height:2.15 !important;font-weight:550;letter-spacing:0.035em}
-button,input,textarea,select{font-size:1.6em !important;min-height:130px !important;padding:32px 40px;border-radius:32px}
-.hello{font-size:3.8rem !important;font-weight:800}
-.clock{font-size:7.2rem !important;font-weight:200}
-.nav h1,.sec-title{font-size:2.5rem !important;font-weight:800}
-.fitem b{font-size:2.3rem !important}
-.fitem span{font-size:1.7rem !important}
-.big-btn{font-size:2.3rem !important;min-height:140px !important;border-radius:36px;font-weight:800}
-.tab{font-size:1.75rem !important;font-weight:700}
-.tab .ico{font-size:3.4rem !important}
-.status-txt b{font-size:2.6rem !important}
-.w-temp{font-size:10rem !important}
-:root{--muted:#040302 !important;--text:#010100 !important;--o:#E67E22 !important;--od:#B45309 !important}
-.muted{color:#040302 !important;font-weight:700}
+html{font-size:40px !important}
+body{font-size:46px !important;line-height:2.2 !important;font-weight:560;letter-spacing:0.04em}
+button,input,textarea,select{font-size:1.65em !important;min-height:140px !important;padding:36px 44px;border-radius:36px}
+.hello{font-size:4rem !important;font-weight:800}
+.clock{font-size:7.6rem !important;font-weight:200}
+.nav h1,.sec-title{font-size:2.6rem !important;font-weight:800}
+.fitem b{font-size:2.4rem !important}
+.fitem span{font-size:1.75rem !important}
+.big-btn{font-size:2.4rem !important;min-height:150px !important;border-radius:40px;font-weight:800}
+.tab{font-size:1.8rem !important;font-weight:700}
+.tab .ico{font-size:3.6rem !important}
+.status-txt b{font-size:2.7rem !important}
+.w-temp{font-size:10.5rem !important}
+:root{--muted:#030201 !important;--text:#000 !important;--o:#E67E22 !important;--od:#B45309 !important}
+.muted{color:#030201 !important;font-weight:700}
 /* SOS 超大醒目 */
-.sos-circle,.sos-special{min-height:160px !important}
-.sos-special b{font-size:2.8rem !important}
+.sos-circle,.sos-special{min-height:180px !important;border:4px solid #fff;box-shadow:0 16px 48px rgba(192,48,48,.45) !important}
+.sos-special b{font-size:3rem !important}
 /* 功能卡片更大触控与间距 */
-.fitem{min-height:220px !important;padding:40px 20px 36px !important;border-radius:36px}
-.fico{width:110px !important;height:110px !important;font-size:3.4rem !important}
+.fitem{min-height:240px !important;padding:44px 24px 40px !important;border-radius:40px}
+.fico{width:120px !important;height:120px !important;font-size:3.6rem !important}
 /* 底部导航更高 */
-.tabbar{padding:28px 12px calc(28px + env(safe-area-inset-bottom)) !important}
+.tabbar{padding:32px 16px calc(32px + env(safe-area-inset-bottom)) !important}
 /* 状态卡片 */
-.status-card{border-radius:40px !important;padding:40px 28px !important}
-.checkin{min-height:100px !important;font-size:2.3rem !important;font-weight:800}
+.status-card{border-radius:44px !important;padding:44px 32px !important}
+.checkin{min-height:110px !important;font-size:2.4rem !important;font-weight:800}
 /* 间距加大，减少误触 */
-.fgrid{gap:24px !important}
-.status-grid{gap:16px !important}
+.fgrid{gap:28px !important}
+.status-grid{gap:18px !important}
 /* 焦点可见性强化 */
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 12px solid #E67E22 !important;
-  outline-offset: 8px !important;
+  outline: 14px solid #E67E22 !important;
+  outline-offset: 10px !important;
 }
 /* 更强按压反馈 */
 button:active, .fitem:active, .big-btn:active, .checkin:active {
-  transform: scale(0.92) !important;
+  transform: scale(0.9) !important;
   transition: transform 0.08s ease;
 }
 /* 卡片阴影增强层次 */
 .fitem, .status-card, .card {
-  box-shadow: 0 14px 40px rgba(28,25,23,.16) !important;
+  box-shadow: 0 16px 48px rgba(28,25,23,.18) !important;
 }
 /* 高对比辅助类（可按需切换） */
 .high-contrast{--bg:#000;--card:#111;--text:#FFF;--muted:#EEE;background:#000 !important;color:#FFF !important}
