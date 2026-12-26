@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#E67E22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.json">
-<link rel="stylesheet" href="./big-font.css?v=5.2">
+<link rel="stylesheet" href="./big-font.css?v=5.4">
 <style>
 :root{--o:#E67E22;--od:#D35400;--og:#FFF3E8;--g:#12A05C;--gl:#E8F8EF;--r:#E03E3E;--bg:#F4F0EB;--card:#FFFFFF;--text:#1C1917;--muted:#4A453F;--line:#EDE4DA;--shadow:0 8px 28px rgba(28,25,23,.12)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -40,9 +40,11 @@ button,input,textarea{font-family:inherit;border:0;background:none;color:inherit
 .tab{flex:1;text-align:center;padding:8px 0;color:#A8A29E;font-size:1rem;font-weight:700}.tab .ico{font-size:2rem;display:block}.tab.on{color:var(--o)}
 .page{display:none}.page.on{display:block}
 .toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(28,25,23,.92);color:#fff;padding:20px 32px;border-radius:18px;z-index:200;font-size:1.3rem;opacity:0;pointer-events:none;transition:opacity .2s;font-weight:700}.toast.show{opacity:1}
+.hc-toggle{position:fixed;top:12px;right:12px;z-index:100;background:rgba(0,0,0,.7);color:#fff;padding:12px 18px;border-radius:999px;font-size:1.1rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
+<button class="hc-toggle" onclick="toggleHC()">高对比</button>
 <div class="page on" id="p-home">
   <div class="hero">
     <div class="hello" id="greet">早上好</div>
@@ -148,6 +150,10 @@ function updateClock(){
   const h=now.getHours();
   document.getElementById('greet').textContent=h<12?'早上好':h<18?'下午好':'晚上好';
   document.getElementById('dateLine').textContent=(now.getMonth()+1)+'月'+now.getDate()+'日';
+}
+function toggleHC(){
+  document.body.classList.toggle('high-contrast');
+  showToast(document.body.classList.contains('high-contrast') ? '已开启高对比模式' : '已关闭高对比模式');
 }
 setInterval(updateClock,1000);updateClock();
 </script>
