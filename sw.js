@@ -4,11 +4,12 @@
        静态资源仍「缓存优先」，保证离线可用。
    v5.6：恢复完整老人端；预缓存加入 weather/care/ocr/get.html。
 */
-const CACHE = 'ylzb-v47';
+const CACHE = 'ylzb-v48';
 const SHELL = [
   './', './index.html', './family.html', './get.html',
   './js/geo.js', './js/relay.js', './js/care.js', './js/ocr.js',
-  './weather.js',
+  './weather.js', './install.html',
+  './assets/qr-app.png', './assets/qr-family.png',
   './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
