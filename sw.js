@@ -4,7 +4,7 @@
        静态资源仍「缓存优先」，保证离线可用。
    v5.6：恢复完整老人端；预缓存加入 weather/care/ocr/get.html。
 */
-const CACHE = 'ylzb-v48';
+const CACHE = 'ylzb-v49';
 const SHELL = [
   './', './index.html', './family.html', './get.html',
   './js/geo.js', './js/relay.js', './js/care.js', './js/ocr.js',
@@ -12,7 +12,11 @@ const SHELL = [
   './assets/qr-app.png', './assets/qr-family.png',
   './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png',
-  './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
+  './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
+  './icons/splash-750x1334.png', './icons/splash-828x1792.png',
+  './icons/splash-1125x2436.png', './icons/splash-1170x2532.png',
+  './icons/splash-1179x2556.png', './icons/splash-1284x2778.png',
+  './icons/splash-1290x2796.png'
 ];
 const TAG_PREFIX = 'ylzb-remind-';
 
