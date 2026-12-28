@@ -11,7 +11,7 @@
 <style>
 :root{--o:#E86B1F;--od:#C95612;--og:#FFF3E8;--g:#12A05C;--gl:#E8F8EF;--r:#E03E3E;--bg:#F4F0EB;--card:#FFFFFF;--text:#1C1917;--muted:#78716C;--line:#EDE4DA;--shadow:0 4px 18px rgba(28,25,23,.07)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom));font-size:22px;line-height:1.6}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom));font-size:24px;line-height:1.6}
 button,input,textarea{font-family:inherit;border:0;background:none;color:inherit;outline:none}button{cursor:pointer}button:active{transform:scale(.97)}
 .hero{background:linear-gradient(155deg,#E86B1F,#F08A3C 50%,#F5A66A);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 32px;border-radius:0 0 32px 32px}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start}
@@ -31,11 +31,11 @@ button,input,textarea{font-family:inherit;border:0;background:none;color:inherit
 .checkin{width:100%;margin-top:14px;padding:18px;border-radius:16px;font-size:1.22rem;font-weight:800;background:linear-gradient(135deg,#12A05C,#0D8A4E);color:#fff}
 .checkin.done{background:linear-gradient(135deg,#A8E6C0,#7BC99A);color:#0B7A45}
 .sec-title{font-size:1rem;font-weight:700;color:var(--muted);margin:20px 0 12px}
-.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.fitem{background:var(--card);border-radius:20px;padding:18px 6px 16px;text-align:center;box-shadow:var(--shadow);min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.fico{width:56px;height:56px;border-radius:18px;margin:0 auto 10px;display:grid;place-items:center;font-size:1.65rem;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);position:relative}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fitem{background:var(--card);border-radius:22px;padding:22px 10px 20px;text-align:center;box-shadow:var(--shadow);min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fico{width:72px;height:72px;border-radius:22px;margin:0 auto 12px;display:grid;place-items:center;font-size:2rem;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.15);position:relative}
 .fico::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.28),transparent 50%);pointer-events:none}
-.fitem b{display:block;font-size:1.12rem;font-weight:800}.fitem span{font-size:.9rem;color:var(--muted);margin-top:3px;display:block}
+.fitem b{display:block;font-size:1.25rem;font-weight:800}.fitem span{font-size:1rem;color:var(--muted);margin-top:4px;display:block}
 .tip-card{margin-top:16px;background:linear-gradient(135deg,#FFF8F0,#FFEFE0);border:1.5px solid #FFD9B0;border-radius:18px;padding:14px 16px;display:flex;gap:12px}
 .tip-card b{font-size:1.1rem;font-weight:800;display:block}.tip-card p{font-size:1rem;color:#8B5E34;margin-top:4px}
 .tabbar{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);display:flex;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:50}
@@ -111,6 +111,12 @@ body.high-contrast{--bg:#FFFFFF;--card:#FFFFFF;--text:#000;--muted:#2F2A26;--lin
 .high-contrast .muted,.high-contrast .fitem span{color:#2F2A26}
 .hc-toggle{position:fixed;top:12px;right:12px;z-index:100;background:rgba(28,25,23,.72);color:#fff;padding:10px 14px;border-radius:999px;font-size:.95rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .scan-text{font-size:1.45rem;line-height:1.8;font-weight:700;white-space:pre-wrap;word-break:break-word}
+
+.sos-home-btn{grid-column:1/-1;background:linear-gradient(145deg,#FF5B5B,#C53030);color:#fff;border-radius:24px;padding:28px 20px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(197,48,48,.35);position:relative;overflow:hidden;animation:sosPulse 2s infinite}
+.sos-home-btn .fico{background:transparent;box-shadow:none;width:80px;height:80px;font-size:2.8rem;margin-bottom:8px}
+.sos-home-btn b{font-size:1.6rem;color:#fff}
+.sos-home-btn span{color:rgba(255,255,255,.9)}
+@keyframes sosPulse{0%,100%{transform:scale(1);box-shadow:0 12px 32px rgba(197,48,48,.35)}50%{transform:scale(1.02);box-shadow:0 16px 48px rgba(197,48,48,.5)}}
 </style>
 </head>
 <body>
@@ -129,11 +135,12 @@ body.high-contrast{--bg:#FFFFFF;--card:#FFFFFF;--text:#000;--muted:#2F2A26;--lin
     </div>
     <div class="sec-title">常用功能</div>
     <div class="fgrid">
+      <button class="fitem sos-home-btn" onclick="go('sos')"><div class="fico">🆘</div><b>紧急求助</b><span>一键拨打 120 / 家人</span></button>
       <button class="fitem" onclick="go('chat')"><div class="fico" style="background:linear-gradient(145deg,#7B9BFF,#4A6BE8)">💬</div><b>陪我聊天</b><span>可语音</span></button>
       <button class="fitem" onclick="go('health')"><div class="fico" style="background:linear-gradient(145deg,#2ECF7A,#12A05C)">💊</div><b>吃药提醒</b><span>可自定义</span></button>
       <button class="fitem" onclick="go('bp')"><div class="fico" style="background:linear-gradient(145deg,#FF6B6B,#E03E3E)">❤️</div><b>量血压</b><span>记录</span></button>
       <button class="fitem" onclick="go('weather')"><div class="fico" style="background:linear-gradient(145deg,#5B9BFF,#2F6FED)">🌤️</div><b>查天气</b><span>本地</span></button>
-      <button class="fitem" onclick="go('sos')"><div class="fico" style="background:linear-gradient(145deg,#FF5B5B,#C53030)">🆘</div><b>紧急求助</b><span>多人电话</span></button>
+      
       <button class="fitem" onclick="go('scam')"><div class="fico" style="background:linear-gradient(145deg,#FF8A65,#E05A0C)">🛡️</div><b>防诈骗</b><span>短信电话</span></button>
       <button class="fitem" onclick="go('scan')"><div class="fico" style="background:linear-gradient(145deg,#F5A623,#E8890C)">📷</div><b>拍照读字</b><span>念给您听</span></button>
       <button class="fitem" onclick="go('care')"><div class="fico" style="background:linear-gradient(145deg,#34C0AA,#0E9488)">👨‍👩‍👧</div><b>家人看护</b><span>给家人看</span></button>
