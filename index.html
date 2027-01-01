@@ -1,1 +1,210 @@
-PLACEHOLDER_WILL_REPLACE
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>银龄智伴 · 暖心陪伴</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#E67E22">
+<style>
+:root {
+  --bg: #FFF8F0;
+  --card: #FFFFFF;
+  --text: #1C1917;
+  --muted: #57534E;
+  --o: #E67E22;
+  --od: #C2410C;
+  --g: #16A34A;
+  --r: #DC2626;
+  --radius: 28px;
+  --shadow: 0 12px 32px rgba(28,25,23,.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1.6;
+  font-weight: 500;
+  min-height: 100vh;
+  padding-bottom: 120px;
+}
+.high-contrast {
+  --bg: #000; --card: #111; --text: #FFF; --muted: #EEE;
+  background: #000 !important; color: #FFF !important;
+}
+.high-contrast .card, .high-contrast .func-card { background: #1a1a1a !important; border: 3px solid #FFF; }
+header {
+  background: linear-gradient(160deg, #E67E22, #C2410C);
+  color: #fff;
+  padding: 28px 20px 32px;
+  border-radius: 0 0 36px 36px;
+  text-align: center;
+  position: relative;
+}
+.hello { font-size: 32px; font-weight: 800; margin-bottom: 6px; }
+.clock { font-size: 48px; font-weight: 200; letter-spacing: 2px; margin: 8px 0; }
+.date { font-size: 18px; opacity: .95; }
+.sos-btn {
+  display: block;
+  width: calc(100% - 40px);
+  margin: 20px auto 0;
+  background: linear-gradient(145deg, #EF4444, #B91C1C);
+  color: #fff;
+  border: none;
+  border-radius: 36px;
+  padding: 28px 20px;
+  font-size: 28px;
+  font-weight: 800;
+  min-height: 100px;
+  box-shadow: 0 16px 40px rgba(220,38,38,.45);
+  animation: pulse 2.2s ease-in-out infinite;
+  cursor: pointer;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); box-shadow: 0 16px 40px rgba(220,38,38,.45); }
+  50% { transform: scale(1.03); box-shadow: 0 20px 50px rgba(220,38,38,.6); }
+}
+.sos-btn:active { transform: scale(0.96); }
+main { padding: 20px 16px; }
+.section-title { font-size: 24px; font-weight: 800; margin: 24px 0 16px; color: var(--od); }
+.func-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.func-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .12s;
+  border: 2px solid transparent;
+}
+.func-card:active { transform: scale(0.94); }
+.func-card .ico { font-size: 56px; margin-bottom: 12px; line-height: 1; }
+.func-card b { font-size: 22px; font-weight: 800; display: block; }
+.func-card span { font-size: 16px; color: var(--muted); margin-top: 6px; }
+.tabbar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--card);
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 8px calc(12px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 24px rgba(0,0,0,.08);
+  z-index: 100;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 16px;
+}
+.tab.active { color: var(--od); background: #FFF4E8; }
+.tab .ico { font-size: 28px; display: block; margin-bottom: 4px; }
+.hc-toggle {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: rgba(255,255,255,.25);
+  border: none;
+  color: #fff;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.page { display: none; }
+.page.active { display: block; }
+button:focus-visible, .func-card:focus-visible {
+  outline: 4px solid var(--o);
+  outline-offset: 4px;
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="hc-toggle" id="hcBtn">高对比</button>
+  <div class="hello" id="hello">早上好</div>
+  <div class="clock" id="clock">--:--</div>
+  <div class="date" id="date">--</div>
+  <button class="sos-btn" onclick="sos()">🆘 紧急求助</button>
+</header>
+<main>
+  <div class="page active" id="home">
+    <div class="section-title">常用功能</div>
+    <div class="func-grid">
+      <div class="func-card" onclick="showPage('ocr')"><div class="ico">📷</div><b>拍照读字</b><span>药盒/单据朗读</span></div>
+      <div class="func-card" onclick="showPage('chat')"><div class="ico">💬</div><b>陪我聊天</b><span>暖心话术</span></div>
+      <div class="func-card" onclick="showPage('remind')"><div class="ico">⏰</div><b>到点提醒</b><span>吃药提醒</span></div>
+      <div class="func-card" onclick="showPage('antifraud')"><div class="ico">🛡️</div><b>反诈助手</b><span>短信/来电检测</span></div>
+      <div class="func-card" onclick="showPage('weather')"><div class="ico">🌤️</div><b>查天气</b><span>穿衣建议</span></div>
+      <div class="func-card" onclick="showPage('nearby')"><div class="ico">📍</div><b>找附近</b><span>药店医院</span></div>
+      <div class="func-card" onclick="location.href='family.html'"><div class="ico">👨‍👩‍👧</div><b>家人看护</b><span>家庭码看板</span></div>
+      <div class="func-card" onclick="showPage('more')"><div class="ico">⚙️</div><b>更多</b><span>设置与说明</span></div>
+    </div>
+  </div>
+  <div class="page" id="ocr"><div class="section-title">拍照读字</div><p style="font-size:20px;padding:20px">点击下方按钮打开相机（需 HTTPS）。识别后大字显示并语音朗读。</p><button style="width:100%;min-height:80px;font-size:24px;border-radius:24px;background:var(--o);color:#fff;border:none" onclick="alert('请在真实浏览器中使用相机功能')">打开相机</button></div>
+  <div class="page" id="chat"><div class="section-title">陪我聊天</div><p style="padding:20px;font-size:20px">今天心情怎么样？我可以陪您说说话。</p></div>
+  <div class="page" id="antifraud"><div class="section-title">反诈助手</div><textarea style="width:100%;height:120px;font-size:20px;padding:16px;border-radius:16px;border:2px solid #ddd" placeholder="粘贴短信或来电号码..."></textarea><button style="width:100%;margin-top:12px;min-height:70px;font-size:22px;background:var(--o);color:#fff;border:none;border-radius:20px" onclick="checkFraud()">检测风险</button><div id="fraudResult" style="margin-top:16px;font-size:20px"></div></div>
+  <div class="page" id="more"><div class="section-title">更多</div><p style="padding:16px"><a href="install.html" style="font-size:22px;color:var(--od)">安装指引</a> · <a href="边界声明.md" style="font-size:22px;color:var(--od)">边界声明</a></p></div>
+</main>
+<nav class="tabbar">
+  <div class="tab active" onclick="showPage('home')"><span class="ico">🏠</span>首页</div>
+  <div class="tab" onclick="showPage('antifraud')"><span class="ico">🛡️</span>防诈</div>
+  <div class="tab" onclick="sos()"><span class="ico">🆘</span>求助</div>
+  <div class="tab" onclick="location.href='family.html'"><span class="ico">👨‍👩‍👧</span>家人</div>
+</nav>
+<script>
+function updateTime() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toTimeString().slice(0,5);
+  document.getElementById('date').textContent = now.toLocaleDateString('zh-CN', {weekday:'long', month:'long', day:'numeric'});
+  const h = now.getHours();
+  document.getElementById('hello').textContent = h<12 ? '早上好' : h<18 ? '下午好' : '晚上好';
+}
+updateTime(); setInterval(updateTime, 10000);
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  if (id === 'home') document.querySelector('.tab').classList.add('active');
+}
+
+function sos() {
+  if (confirm('确定要紧急求助吗？将尝试拨打 120 / 110 / 家人电话。')) {
+    alert('已模拟求助（真实环境会拨号并通知家人）。请保持冷静。');
+  }
+}
+
+function checkFraud() {
+  const t = document.querySelector('#antifraud textarea').value;
+  const result = document.getElementById('fraudResult');
+  if (!t.trim()) { result.innerHTML = '<b style="color:var(--od)">请先粘贴内容</b>'; return; }
+  const high = /验证码|转账|公检法|屏幕共享|投资|刷单|中奖/.test(t);
+  result.innerHTML = high
+    ? '<b style="color:var(--r);font-size:24px">⚠️ 高风险</b><br>检测到常见诈骗话术，请勿转账、勿提供验证码。建议立即拨打 110 或联系家人。'
+    : '<b style="color:var(--g)">低风险</b><br>未发现明显诈骗特征，但仍请谨慎。结果仅供参考。';
+}
+
+document.getElementById('hcBtn').onclick = () => document.body.classList.toggle('high-contrast');
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
